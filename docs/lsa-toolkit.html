@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LSA literacy and numeracy toolkit</title>
+<meta name="claude:search" content="A toolkit for learning support assistants and teaching assistants running literacy and numeracy catch-up with secondary students. Pick a student and a 25-minute session plan with a timed script, generate fresh practice questions with answers, run short diagnostic checks, and log progress in a simple tracker. Styled like a school exercise book: blue cover band, ruled paper and a red margin line.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Lexend:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--cover:light-dark(#1c4fa0,#173f82);--cover2:light-dark(#163f80,#102f62);
+--paper:light-dark(#ffffff,#0e1626);--card:light-dark(#f3f7fd,#152038);
+--ink:light-dark(#14213d,#e9eefb);--mute:light-dark(#4b5a78,#a9b6d3);
+--rule:light-dark(#d5e3f4,#24324f);--red:light-dark(#d62839,#ff6b78);
+--hi:#ffe45c;--ok:light-dark(#1b7f4b,#5fd39a);--line:light-dark(#c4d3e8,#2c3b5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",Verdana,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Lexend,"Atkinson Hyperlegible",system-ui,sans-serif;line-height:1.1;margin:0 0 .4em}
+h1{font-size:clamp(28px,4.4vw,46px);font-weight:700}
+h2{font-size:clamp(24px,3vw,32px)}h3{font-size:20px}h4{font-size:17px}
+p{margin:0 0 .8em}a{color:inherit}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--cover);color:#fff;padding-bottom:0}
+header .wrap{display:grid;gap:18px}
+.label{background:#fff;color:#14213d;border-radius:14px;padding:16px 22px 12px;max-width:720px;box-shadow:0 3px 0 var(--cover2)}
+.label h1{margin:0 0 6px}
+.label .ln{display:flex;gap:10px;border-bottom:2px solid #c9d6ea;padding:4px 0;font-size:15px;color:#4b5a78}
+.label .ln b{color:#14213d;font-weight:700}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:0;scrollbar-width:thin}
+nav a{flex:none;text-decoration:none;color:#fff;padding:12px 16px;border-radius:12px 12px 0 0;font-family:Lexend,sans-serif;font-weight:500;font-size:16px;min-height:44px}
+nav a:hover{background:var(--cover2)}
+nav a[aria-current=page]{background:var(--paper);color:var(--ink)}
+main section{display:none}main section.on{display:block}
+.intro{max-width:70ch;color:var(--mute)}
+button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--cover);background:var(--paper);color:var(--ink);cursor:pointer;font-weight:700}
+button.p{background:var(--cover);color:#fff}
+button.r{border-color:var(--red);color:var(--red)}
+button.sm{min-height:36px;padding:4px 10px;font-size:15px}
+button:hover{filter:brightness(1.08)}
+button[aria-pressed=true]{background:var(--hi);color:#14213d;border-color:#c9a400}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+select,input,textarea{min-height:44px;padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:var(--paper)}
+textarea{width:100%;min-height:110px}
+label{display:grid;gap:4px;font-weight:700;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.grid2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+@media(min-width:861px){.side{position:sticky;top:16px}}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.paper{background-color:var(--paper);background-image:linear-gradient(90deg,transparent 0 30px,var(--red) 30px 32px,transparent 32px),repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px);border:2px solid var(--line);border-radius:14px;padding:20px 20px 20px 50px}
+.card{background:var(--card);border-radius:14px;padding:18px 20px;border:1px solid var(--line)}
+.muted{color:var(--mute)}.small{font-size:15px}
+.tag{display:inline-block;font-size:14px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--hi);color:#14213d}
+.tag.n{background:var(--cover);color:#fff}
+.phase{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.phase .m{font-family:Lexend,sans-serif;font-weight:700;font-size:22px;line-height:1}
+.phase .m small{display:block;font-size:13px;color:var(--mute);font-weight:500}
+.phase.now{background:color-mix(in srgb,var(--hi) 45%,transparent);border-radius:10px;padding-inline:8px}
+.say{border-left:4px solid var(--red);padding:2px 0 2px 10px;font-style:italic;margin-top:4px}
+.bar{display:flex;height:16px;border-radius:8px;overflow:hidden;margin:10px 0 4px;background:var(--rule)}
+.bar i{display:block;height:100%;border-right:2px solid var(--paper)}
+.timer{font-family:Lexend,sans-serif;font-size:clamp(40px,7vw,64px);font-weight:700;line-height:1}
+ol.qs{margin:0;padding-left:1.8em;display:grid;gap:8px}
+ol.qs li{padding:4px 0}
+ol.qs .a{display:none;color:var(--ok);font-weight:700;margin-left:6px}
+.showa ol.qs .a{display:inline}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.ladder{display:grid;gap:8px}
+.ladder div{border-radius:10px;padding:12px 14px;color:#fff}
+.ladder b{font-family:Lexend,sans-serif}
+.prog{display:grid;gap:6px}
+.prog .r{display:grid;grid-template-columns:9em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:15px}
+.prog .t{height:18px;background:var(--rule);border-radius:9px;overflow:hidden}
+.prog .t i{display:block;height:100%;background:var(--cover)}
+.prog .t i.lo{background:var(--red)}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
+.item .btns{display:flex;gap:6px}
+.item .ans{font-size:14px;color:var(--mute)}
+.mk{min-width:44px}
+.mk.y[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+.mk.n[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.spark{display:flex;gap:3px;align-items:end;height:40px}
+.spark i{flex:1;max-width:14px;background:var(--cover);border-radius:3px 3px 0 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.scroll{overflow-x:auto}
+details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--card)}
+summary{cursor:pointer;font-weight:700;min-height:32px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:12px;display:none;gap:10px;align-items:center;z-index:30}
+#toast button{border-color:var(--paper);color:var(--paper);background:transparent;min-height:36px}
+#sv{position:fixed;inset:0;z-index:20;display:none;flex-direction:column;background:#fff;color:#111;padding:16px max(4vw,16px)}
+#sv.on{display:flex}
+#sv .q{flex:1;display:grid;place-items:center;text-align:center;font-size:clamp(28px,5.5vw,56px);line-height:1.3;font-family:"Atkinson Hyperlegible",Verdana,sans-serif;padding:20px}
+#sv .q .a{display:block;font-size:.7em;color:#1b7f4b;margin-top:.4em}
+#sv button{border-color:#1c4fa0;background:#fff;color:#111}
+#sv .row{justify-content:center}
+.ov{width:44px;height:44px;border-radius:50%;border:2px solid #333;padding:0}
+.note{font-size:14px;color:var(--mute);margin-top:8px}
+.big{font-family:Lexend,sans-serif;font-size:36px;font-weight:700;line-height:1}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin:12px 0}
+.stat div{background:var(--card);border-radius:12px;padding:12px;border:1px solid var(--line)}
+.passage{font-size:19px;line-height:1.8;max-width:68ch}
+footer{background:var(--cover);color:#fff;font-size:15px}
+footer a{color:#fff}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}.paper{padding-left:42px}.prog .r{grid-template-columns:7em minmax(0,1fr) 3em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div class="label">
+   <h1>LSA literacy and numeracy toolkit</h1>
+   <div class="ln"><b>For:</b> learning support assistants and TAs, Key Stage 3 catch-up, SEND and EAL</div>
+   <div class="ln"><b>Inside:</b> session plans, diagnostic checks, practice generators, strategies, progress tracker</div>
+  </div>
+  <nav id="nav" aria-label="Toolkit sections">
+   <a href="#session">Run a session</a>
+   <a href="#checks">Diagnostic checks</a>
+   <a href="#practice">Practice generator</a>
+   <a href="#literacy">Literacy plans</a>
+   <a href="#numeracy">Numeracy plans</a>
+   <a href="#strategies">How to support</a>
+   <a href="#tracker">Progress tracker</a>
+  </nav>
+ </div>
+</header>
+
+<main>
+<!-- RUN A SESSION -->
+<section id="v-session" class="band"><div class="wrap">
+ <div class="row" style="margin-bottom:18px">
+  <label>Student<select id="s-stu"></select></label>
+  <label>Session plan<select id="s-plan"></select></label>
+  <label>Level<select id="s-lvl"><option value="1">1 · secure the basics</option><option value="2" selected>2 · core</option><option value="3">3 · stretch</option></select></label>
+ </div>
+ <div class="grid2">
+  <div class="paper" id="s-planbox"></div>
+  <div style="display:grid;gap:18px;align-content:start">
+   <div class="card">
+    <div class="row" style="justify-content:space-between;align-items:center">
+     <div><div class="timer" id="s-time">25:00</div><div class="small muted" id="s-phase">Press start when the student is ready</div></div>
+     <div class="row"><button class="p" id="s-start">Start</button><button id="s-reset">Reset</button></div>
+    </div>
+    <div class="bar" id="s-bar"></div>
+   </div>
+   <div class="card" id="s-practice">
+    <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px">
+     <h3 style="margin:0">Practice for this session</h3>
+     <div class="row"><button class="sm" id="s-new">New set</button><button class="sm" id="s-ans" aria-pressed="false">Answers</button><button class="sm" id="s-sv">Student view</button></div>
+    </div>
+    <ol class="qs" id="s-qs"></ol>
+   </div>
+   <form class="card" id="s-log">
+    <h3>Log this session</h3>
+    <div class="row">
+     <label>Score<input id="l-score" type="number" min="0" inputmode="numeric" style="width:6em"></label>
+     <label>Out of<input id="l-total" type="number" min="1" inputmode="numeric" style="width:6em" value="8"></label>
+     <label>Minutes<input id="l-mins" type="number" min="1" inputmode="numeric" style="width:6em" value="25"></label>
+     <label>WCPM (reading)<input id="l-wcpm" type="number" min="0" inputmode="numeric" style="width:7em"></label>
+    </div>
+    <label style="margin-top:10px">Note for the teacher (what went well, the next step)<textarea id="l-note" placeholder="Can now chunk prefix and suffix independently. Still guesses at -tion words. Next: -tion/-sion sort."></textarea></label>
+    <div class="row" style="margin-top:10px"><button class="p" type="submit">Save to tracker</button><span class="small muted" id="l-msg"></span></div>
+   </form>
+  </div>
+ </div>
+</div></section>
+
+<!-- DIAGNOSTICS -->
+<section id="v-checks" class="band"><div class="wrap">
+ <h2>Diagnostic checks</h2>
+ <p class="intro">Short baseline checks to find where to start. Mark each item as the student answers. The profile on the right updates as you go and points you to the right session plans. Repeat the same check after a half-term block to see progress. These checks are for planning support only: they are not standardised tests, so pass any concerns to the SENCo.</p>
+ <div class="row" style="margin-bottom:16px">
+  <button id="c-num" aria-pressed="true">Numeracy check</button>
+  <button id="c-lit" aria-pressed="false">Literacy check</button>
+  <label>Student<select id="c-stu"></select></label>
+ </div>
+ <div class="grid2">
+  <div id="c-items"></div>
+  <div class="side" style="display:grid;gap:18px;align-content:start">
+   <div class="card"><h3>Profile</h3><div class="prog" id="c-prof"></div><div id="c-extra"></div></div>
+   <div class="card"><h3>Start with</h3><div id="c-rec" class="small"></div>
+    <div class="row" style="margin-top:12px"><button class="p" id="c-save">Save result to tracker</button><button id="c-clear">Clear marks</button></div>
+    <div class="small muted" id="c-msg"></div>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<!-- PRACTICE -->
+<section id="v-practice" class="band"><div class="wrap">
+ <h2>Practice generator</h2>
+ <p class="intro">Fresh questions every time, with answers. Use them for warm-ups, retrieval sprints or homework slips. Student view shows one question at a time in large print, with a choice of background colours.</p>
+ <div class="grid2">
+  <div>
+   <h4>Numeracy</h4><div class="chips" id="p-num"></div>
+   <h4 style="margin-top:14px">Literacy</h4><div class="chips" id="p-lit"></div>
+   <div class="row" style="margin-top:16px">
+    <label>Level<select id="p-lvl"><option value="1">1 · secure the basics</option><option value="2" selected>2 · core</option><option value="3">3 · stretch</option></select></label>
+    <label>Questions<select id="p-n"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></label>
+   </div>
+   <div class="row" style="margin-top:12px">
+    <button class="p" id="p-new">New set</button><button id="p-ans" aria-pressed="false">Answers</button><button id="p-sv">Student view</button><button id="p-copy">Copy</button>
+   </div>
+   <div class="card" style="margin-top:18px">
+    <h4>Sprint timer</h4>
+    <div class="row" style="align-items:center"><div class="timer" id="p-time" style="font-size:40px">1:00</div>
+     <button class="sm" data-t="60">1 min</button><button class="sm" data-t="120">2 min</button><button class="sm" data-t="300">5 min</button><button class="sm" id="p-stop">Stop</button></div>
+    <p class="note">Students race their own last score, never each other.</p>
+   </div>
+  </div>
+  <div class="paper"><h3 id="p-title"></h3><p class="small muted" id="p-hint"></p><ol class="qs" id="p-qs"></ol></div>
+ </div>
+</div></section>
+
+<!-- PLANS -->
+<section id="v-literacy" class="band"><div class="wrap">
+ <h2>Literacy session plans</h2>
+ <p class="intro">Each plan is a 25-minute structured session for one to three students, built on explicit teaching: retrieve, model (I do), practise together (we do), practise alone (you do), review. Run the same plan three times a week for six to ten weeks, and agree it with the class teacher so the session links back to lessons.</p>
+ <div class="cards" id="lit-plans"></div>
+</div></section>
+<section id="v-numeracy" class="band"><div class="wrap">
+ <h2>Numeracy session plans</h2>
+ <p class="intro">Use the methods, models and vocabulary your maths department uses, so the student sees one way of doing things. Move from concrete (counters, bars) to pictures to numbers, and keep asking the student to explain what they did.</p>
+ <div class="cards" id="num-plans"></div>
+</div></section>
+
+<!-- STRATEGIES -->
+<section id="v-strategies" class="band"><div class="wrap">
+ <h2>How to support: what the evidence says</h2>
+ <div class="grid2" style="margin-top:12px">
+  <div>
+   <div class="card" style="margin-bottom:18px">
+    <h3>The big picture</h3>
+    <p>The Education Endowment Foundation (EEF) finds that structured, well-planned TA interventions add <b>about four months' progress</b> over a year, on average, with moderate-strength evidence from 65 studies. General in-class help on its own has a much weaker record. What matters is how support is used, not how much there is.</p>
+    <ul>
+     <li><b>Add to the teacher, don't replace them.</b> Students who struggle most still need their full share of the teacher's time.</li>
+     <li><b>Build independence.</b> Aim to need you less each week. Sitting beside one student every lesson can breed dependence.</li>
+     <li><b>Be prepared.</b> Know the lesson objective, key words and method before the lesson starts.</li>
+     <li><b>Run structured interventions well.</b> Short, regular, planned sessions following a clear routine, with progress checked.</li>
+     <li><b>Link back to class.</b> Tell the teacher what was covered and what the student can now do.</li>
+    </ul>
+    <p class="note">Sources: EEF, <a href="https://educationendowmentfoundation.org.uk/education-evidence/guidance-reports/teaching-assistants">Deployment of teaching assistants guidance report</a>, which updated the 2015 Making best use of TAs report, and the <a href="https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/teaching-assistant-interventions">Teaching and Learning Toolkit: teaching assistant interventions</a>. Read the reports for the exact recommendations.</p>
+   </div>
+   <div class="card">
+    <h3>Before, during and after</h3>
+    <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))">
+     <div><h4>Before</h4><ul class="small"><li>Two-minute check-in with the teacher: objective, key words, method, who to target.</li><li>Pre-teach one or two words or steps the student will meet.</li><li>Have resources ready: bar model sheet, word mat, number line.</li></ul></div>
+     <div><h4>During</h4><ul class="small"><li>Let the student start first; give the least help that works.</li><li>Wait three to five seconds after a question.</li><li>Note misconceptions in the student's own words.</li><li>Never do the work for them, even when time is short.</li></ul></div>
+     <div><h4>After</h4><ul class="small"><li>Log score and a two-line note in the tracker.</li><li>Tell the teacher one success and one next step.</li><li>Plan the warm-up for next session from today's errors.</li></ul></div>
+    </div>
+   </div>
+  </div>
+  <div>
+   <div class="card">
+    <h3>The scaffolding ladder</h3>
+    <p class="small">Start at the top. Step down only as far as needed, then climb back up so the student finishes with as little help as possible.</p>
+    <div class="ladder" id="ladder"></div>
+    <p class="note">The framework comes from the Maximising the Impact of Teaching Assistants programme (Webster, Russell and Blatchford) and appears in the EEF's TA guidance. See EEF: <a href="https://educationendowmentfoundation.org.uk/news/what-goes-up-must-come-down-promoting-pupil-independence-through-scaffolding">What goes up, must come down</a>.</p>
+   </div>
+  </div>
+ </div>
+ <h3 style="margin-top:28px">Supporting particular needs</h3>
+ <p class="intro small">Follow the student's support plan or EHCP and the SENCo's advice first. These are general starting points, not diagnoses.</p>
+ <div class="cards" id="needs"></div>
+ <h3 style="margin-top:28px">Useful phrases</h3>
+ <div class="cards" id="phrases"></div>
+ <h3 style="margin-top:28px">Further reading</h3>
+ <ul>
+  <li>EEF, <a href="https://dera.ioe.ac.uk/33777/1/EEF_KS3_KS4_LITERACY_GUIDANCE.pdf">Improving literacy in secondary schools</a> (Quigley and Coleman). Covers vocabulary, reading strategies such as reciprocal reading, writing and struggling readers.</li>
+  <li>EEF, <a href="https://educationendowmentfoundation.org.uk/tools/guidance-reports/maths-ks-2-3/">Improving mathematics in Key Stages 2 and 3</a> (2017). Covers manipulatives and representations, misconceptions and problem solving.</li>
+  <li>EEF, <a href="https://educationendowmentfoundation.org.uk/projects-and-evaluation/promising-programmes/fft-reciprocal-reading">FFT Reciprocal Reading</a>. The targeted version is rated a promising programme.</li>
+ </ul>
+</div></section>
+
+<!-- TRACKER -->
+<section id="v-tracker" class="band"><div class="wrap">
+ <h2>Progress tracker</h2>
+ <p class="intro small">Records stay in this browser on this device only and are never sent anywhere. Use initials, not full names, and follow your school's data protection policy. Copy a backup regularly and keep it somewhere your school approves.</p>
+ <div class="grid2">
+  <div>
+   <div id="t-stu" class="cards" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))"></div>
+   <h3 style="margin-top:24px">Session log</h3>
+   <div class="row" style="margin-bottom:8px"><label>Show<select id="t-filter"><option value="">All students</option></select></label></div>
+   <div class="scroll"><table class="stack" id="t-log"><thead><tr><th>Date</th><th>Student</th><th>Session</th><th>Result</th><th>Note</th><th></th></tr></thead><tbody></tbody></table></div>
+  </div>
+  <div style="display:grid;gap:18px;align-content:start">
+   <form class="card" id="t-add">
+    <h3>Add a student</h3>
+    <div class="row">
+     <label>Initials<input id="a-name" required maxlength="12" placeholder="e.g. KD" style="width:7em"></label>
+     <label>Year<select id="a-year"><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select></label>
+    </div>
+    <label style="margin-top:10px">Needs or notes<input id="a-needs" placeholder="e.g. EAL (Polish), dyslexia screening"></label>
+    <label style="margin-top:10px">Current focus<input id="a-focus" placeholder="e.g. fractions of amounts"></label>
+    <button class="p" style="margin-top:12px" type="submit">Add student</button>
+   </form>
+   <div class="card">
+    <h3>Backup and export</h3>
+    <div class="row"><button id="t-csv">Copy log as CSV</button><button id="t-json">Copy backup</button></div>
+    <label style="margin-top:12px">Restore: paste a backup here<textarea id="t-in"></textarea></label>
+    <div class="row" style="margin-top:8px"><button id="t-restore">Restore backup</button><button class="r" id="t-samples">Remove sample data</button></div>
+    <div class="small muted" id="t-msg"></div>
+   </div>
+  </div>
+ </div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+ <p>Part of Staffroom Reference. Session plans and practice items are original and free to adapt. Evidence summaries were checked in December 2026; follow the links for the current versions.</p>
+</div></footer>
+
+<div id="sv" role="dialog" aria-modal="true" aria-label="Student view">
+ <div class="row" style="justify-content:space-between;align-items:center">
+  <div class="row" style="align-items:center">
+   <span style="font-weight:700">Background</span>
+   <button class="ov" data-bg="#ffffff" style="background:#fff" aria-label="White"></button>
+   <button class="ov" data-bg="#fdf6e3" style="background:#fdf6e3" aria-label="Cream"></button>
+   <button class="ov" data-bg="#fff7b3" style="background:#fff7b3" aria-label="Yellow"></button>
+   <button class="ov" data-bg="#d9ecff" style="background:#d9ecff" aria-label="Blue"></button>
+   <button class="ov" data-bg="#ffe0ea" style="background:#ffe0ea" aria-label="Pink"></button>
+   <button class="ov" data-bg="#dff5e3" style="background:#dff5e3" aria-label="Green"></button>
+  </div>
+  <div class="row"><button id="sv-sm" aria-label="Smaller text">A−</button><button id="sv-lg" aria-label="Larger text">A+</button><button id="sv-x">Close</button></div>
+ </div>
+ <div class="q" id="sv-q"></div>
+ <div class="row"><button id="sv-prev">Previous</button><button id="sv-say">Read aloud</button><button id="sv-show">Show answer</button><button id="sv-next" style="background:#1c4fa0;color:#fff">Next</button></div>
+ <p style="text-align:center;margin-top:8px" id="sv-n"></p>
+</div>
+<div id="toast" role="status"><span id="toast-t"></span><button id="toast-u" class="sm">Undo</button></div>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const nf=n=>Number(Number(n).toFixed(6)).toLocaleString('en-GB',{maximumFractionDigits:6});
+const gbp=n=>'£'+Number(n).toFixed(2);
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const neg=n=>n<0?'−'+Math.abs(n):String(n);
+
+/* ---------- speech ---------- */
+let tts=null;
+if(window.claude?.use) window.claude.use('tts').then(t=>{tts=t}).catch(()=>{});
+function speak(text){
+ if(tts){tts.speak(text,{language:'en',rate:.9}).catch(()=>browserSpeak(text));return}
+ browserSpeak(text);
+}
+function browserSpeak(text){
+ try{const s=window.speechSynthesis;if(!s)return toast('Read-aloud is not available here: read it yourself.');
+  s.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-GB';u.rate=.85;
+  const v=s.getVoices().find(v=>v.lang==='en-GB');if(v)u.voice=v;s.speak(u)}catch(e){toast('Read-aloud is not available here: read it yourself.')}
+}
+
+/* ---------- word data ---------- */
+const SPELL={
+1:[["stopped","The bus stopped outside the school."],["running","They were running late for maths."],["hoping","I am hoping it stays dry."],["hopping","The rabbit was hopping across the field."],["because","We stayed in because it was raining."],["friend","My friend sat next to me."],["which","Which bag is yours?"],["would","I would like a drink of water."],["happily","The dog wagged its tail happily."],["beautiful","It was a beautiful morning."],["argued","The brothers argued about the game."],["carried","She carried the box upstairs."],["different","Everyone had a different answer."],["thought","I thought about it all day."]],
+2:[["information","The leaflet has information about the trip."],["decision","It was a hard decision to make."],["dangerous","The cliff path is dangerous in the rain."],["famous","She wants to be a famous scientist."],["disappear","The sun will disappear behind the cloud."],["misspell","It is easy to misspell long words."],["immature","That was an immature thing to say."],["irregular","The shape has irregular sides."],["comfortable","This chair is very comfortable."],["invisible","The ink was invisible until it was heated."],["description","Write a description of the castle."],["confusion","There was confusion about the time."],["completely","The room was completely silent."],["knowledge","Her knowledge of history is impressive."]],
+3:[["necessary","Is it necessary to bring a calculator?"],["separate","Keep the two liquids separate."],["definitely","I will definitely be there."],["environment","We must protect the environment."],["government","The government announced a new law."],["rhythm","The song has a strong rhythm."],["embarrass","Please don't embarrass me."],["accommodate","The hall can accommodate three hundred people."],["occurred","The accident occurred at night."],["beginning","The beginning of the film was slow."],["believe","I believe you."],["receive","Did you receive my message?"],["immediately","Come here immediately."],["parliament","Parliament meets in Westminster."],["conscience","He had a guilty conscience."],["independent","She is an independent learner."]]};
+const CHUNK={
+1:["pic-nic","rab-bit","sun-set","nap-kin","kit-ten","con-test","hel-met","in-sect","bas-ket","gob-lin","trum-pet","prob-lem","plas-tic","nor-mal"],
+2:["fan-tas-tic","im-por-tant","re-mem-ber","De-cem-ber","ad-ven-ture","con-sid-er","in-vest-ment","Sep-tem-ber","un-com-mon","dis-ap-point","com-pu-ter","re-port-er","per-form-ance","un-help-ful"],
+3:["in-for-ma-tion","un-be-liev-a-ble","con-ver-sa-tion","trans-por-ta-tion","re-spon-si-bil-i-ty","tem-per-a-ture","in-de-pend-ent","com-mu-ni-ca-tion","pho-to-syn-the-sis","en-vi-ron-men-tal","ap-prox-i-mate-ly","char-ac-ter-is-tic","dis-ap-pear-ance","mis-un-der-stand-ing"]};
+const MORPH={
+1:[["un","not","unhappy, unkind"],["re","again or back","redo, return"],["pre","before","preview, prehistoric"],["dis","not, or the opposite of","disagree, disappear"],["mis","wrongly","misspell, mislead"],["sub","under","submarine, subway"],["inter","between","international, interrupt"],["anti","against","antibiotic, antisocial"],["super","above or beyond","superhuman, supermarket"],["trans","across","transport, transfer"],["ex","out","exit, export"],["co / con","together","cooperate, connect"]],
+2:[["port","carry","transport, portable"],["spect","look","inspect, spectator"],["dict","say","predict, dictionary"],["scrib / script","write","describe, script"],["graph","write or draw","autograph, graph"],["tele","far","telephone, television"],["aud","hear","audio, audience"],["vis / vid","see","visible, video"],["struct","build","construct, structure"],["rupt","break","erupt, interrupt"],["aqua","water","aquarium, aquatic"],["bio","life","biology, biography"],["geo","earth","geography, geology"],["chron","time","chronological, synchronise"],["therm","heat","thermometer, thermal"],["phon","sound","phonics, microphone"],["micro","small","microscope, microchip"],["meter / metre","measure","thermometer, centimetre"]],
+3:[["-ful","full of; makes an adjective","hopeful, careful"],["-less","without; makes an adjective","hopeless, careless"],["-ness","a state or quality; makes a noun","kindness, darkness"],["-ment","an action or result; makes a noun","movement, payment"],["-tion / -sion","an action or state; makes a noun","creation, decision"],["-ise / -ify","to make; makes a verb","modernise, simplify"],["-ology","the study of","biology, psychology"],["-ous","full of or having; makes an adjective","dangerous, famous"],["-able / -ible","can be done; makes an adjective","readable, visible"],["-ly","in a certain way; makes an adverb","quickly, quietly"],["-er / -or","a person who does it","teacher, actor"],["-ist","a person who does or studies something","scientist, artist"]]};
+const HOMO={
+1:[["The students left ___ bags by the door.","there / their / they're","their"],["___ going to be late for lunch.","There / Their / They're","They're"],["Put the books over ___.","there / their / they're","there"],["I want ___ come too.","to / too / two","to"],["That bag is ___ heavy.","to / too / two","too"],["She has ___ brothers.","to / too / two","two"],["Is this ___ coat?","your / you're","your"],["___ next on the list.","Your / You're","You're"]],
+2:[["___ were you yesterday?","Where / Were / Wear","Where"],["We ___ going to the park.","where / were / wear","were"],["The dog wagged ___ tail.","its / it's","its"],["___ raining again.","Its / It's","It's"],["I ___ a new coat in the sale.","bought / brought","bought"],["She ___ her sister to the party.","bought / brought","brought"],["Everyone came ___ Jamie.","accept / except","except"],["Please ___ my apology.","accept / except","accept"]],
+3:[["The weather will ___ the match.","affect / effect","affect"],["The new rule had a big ___.","affect / effect","effect"],["I need to ___ my lines for the play.","practice / practise","practise (verb)"],["Football ___ is on Thursday.","practice / practise","practice (noun)"],["We walked ___ the park.","passed / past","past"],["The car ___ us at speed.","passed / past","passed"],["Don't ___ your ticket.","loose / lose","lose"],["This tooth is ___.","loose / lose","loose"],["The office ordered pens and other ___.","stationary / stationery","stationery"],["The traffic was ___ for an hour.","stationary / stationery","stationary"]]};
+const BBS=[
+["Plants need sunlight","they use it to make their food","some plants grow well in shade","most houseplants are kept near a window"],
+["The Romans built straight roads","they needed to move soldiers quickly","many have since been built over","some modern roads follow the same routes"],
+["Water expands when it freezes","its molecules form an open structure as ice","most substances shrink when they become solid","pipes can burst in very cold weather"],
+["Many people try to recycle plastic","it takes hundreds of years to break down","some plastic cannot be recycled","councils provide separate bins"],
+["In Romeo and Juliet, the two families are enemies","of an ancient grudge","Romeo and Juliet fall in love","the lovers have to marry in secret"],
+["Exercise is good for your heart","it makes the heart muscle stronger","too much without rest can cause injury","doctors recommend being active most days"],
+["Volcanoes can be dangerous","they can erupt with little warning","millions of people live near them","scientists monitor them closely"],
+["Fractions can be written as decimals","both show parts of a whole","some decimals go on forever, like one third","one half is the same as 0.5"],
+["Many schools ban mobile phones in lessons","phones can distract students","some parents want to contact their children","students hand them in at the start of the day"],
+["Earthworms are important to farmers","they mix and loosen the soil","many people find them unpleasant","farmers try not to harm them"],
+["The Great Fire of London spread quickly","most houses were made of wood","few people died","much of the city had to be rebuilt"],
+["Sound travels faster in water than in air","the particles in water are closer together","light travels faster still","whales can hear each other over long distances"]];
+const PUNCT={
+1:[["the dog ran across the park it was chasing a ball","The dog ran across the park. It was chasing a ball."],["my sister lives in leeds","My sister lives in Leeds."],["on monday we have maths and science","On Monday we have maths and science."],["i forgot my homework i will bring it tomorrow","I forgot my homework. I will bring it tomorrow."],["the river thames flows through london","The River Thames flows through London."],["we went to the shop it was closed","We went to the shop. It was closed."],["mr khan teaches us history on friday","Mr Khan teaches us history on Friday."]],
+2:[["we need eggs flour sugar and butter","We need eggs, flour, sugar and butter."],["the dogs bowl was empty","The dog's bowl was empty."],["dont forget your coat","Don't forget your coat."],["sams bike has a flat tyre","Sam's bike has a flat tyre."],["after lunch we played football","After lunch, we played football."],["its going to rain later","It's going to rain later."],["she couldnt find her pen pencil or ruler","She couldn't find her pen, pencil or ruler."]],
+3:[["where are you going asked mum","“Where are you going?” asked Mum."],["it was late everyone had gone home","It was late; everyone had gone home."],["the boys coats were left in the hall (more than one boy)","The boys' coats were left in the hall."],["however the plan did not work","However, the plan did not work."],["you need three things a pen a ruler and a calculator","You need three things: a pen, a ruler and a calculator."],["stop shouted the teacher","“Stop!” shouted the teacher."],["the childrens playground which was new had a zip wire","The children's playground, which was new, had a zip wire."]]};
+const VOCAB={
+1:[["describe","say what something is like","Describe the setting of the story."],["explain","give reasons why or how something happens","Explain why ice melts in the sun."],["compare","say how things are similar and different","Compare the two poems."],["identify","pick out or name something","Identify the noun in the sentence."],["summarise","give the main points briefly","Summarise the chapter in three sentences."],["evaluate","judge how good or important something is, using evidence","Evaluate how well the plan worked."],["estimate","find a sensible rough answer","Estimate 49 × 21 as 50 × 20."],["justify","give reasons that support your answer","Justify your choice with two reasons."]],
+2:[["significant","important, or big enough to notice","There was a significant rise in prices."],["consequence","a result of an action","Missing the bus had one consequence: I was late."],["evidence","information that shows whether something is true","The footprints were evidence that someone had been there."],["infer","work something out from clues","From his frown, I infer he is unhappy."],["approximately","close to, but not exactly","The trip takes approximately two hours."],["analyse","examine something closely, part by part","Analyse the results of the experiment."],["sufficient","enough","We have sufficient time to finish."],["contrast","a clear difference between things","There is a contrast between the calm sea and the storm."],["method","a way of doing something","Show your method, not just the answer."],["impact","a strong effect","The new park had a big impact on the town."]],
+3:[["reluctant","unwilling, not keen","He was reluctant to leave the party."],["inevitable","certain to happen","After weeks of rain, flooding was inevitable."],["ambiguous","able to be understood in more than one way","The ending of the story is ambiguous."],["hypothesis","a prediction that can be tested","My hypothesis is that plants grow faster in light."],["perspective","a point of view","The story is told from the dog's perspective."],["substantial","large in amount or importance","She made a substantial donation."],["diminish","become smaller or weaker","The pain will diminish over time."],["interpret","explain the meaning of","How do you interpret the last line?"],["fluctuate","rise and fall unpredictably","Temperatures fluctuate in spring."],["deduce","reach a conclusion by reasoning","From the clues, we can deduce who did it."]]};
+
+/* ---------- generators ---------- */
+const G={
+tables:{a:'num',n:'Times tables',h:'Say the whole fact aloud: seven eights are fifty-six.',f:l=>{
+ const ts=l==1?[2,3,4,5,10]:l==2?[3,4,6,7,8,9]:[6,7,8,9,11,12];const a=pick(ts),b=R(2,12),t=R(0,l==3?2:l==2?1:0);
+ return t==0?[`${a} × ${b}`,a*b]:t==1?[`${a*b} ÷ ${a}`,b]:[`? × ${a} = ${a*b}`,b]}},
+bonds:{a:'num',n:'Number bonds',h:'Use known bonds: if 7 + 3 = 10, then 70 + 30 = 100.',f:l=>{
+ if(l==1){const t=pick([10,20]),a=R(1,t-1);return[`${a} + ? = ${t}`,t-a]}
+ if(l==2){const a=R(1,99);return[`${a} + ? = 100`,100-a]}
+ if(Math.random()<.5){const a=R(1,999);return[`${a} + ? = 1000`,1000-a]}
+ const a=R(1,99)/100;return[`${nf(a)} + ? = 1`,nf(1-a)]}},
+pv:{a:'num',n:'× and ÷ by 10, 100, 1000',h:'The digits move; the decimal point stays still.',f:l=>{
+ const p=pick(l==1?[10,100]:[10,100,1000]);const op=l==1?'×':pick(['×','÷']);
+ const x=l==1?R(2,99):l==2?R(2,999):R(11,999)/10;
+ return[`${nf(x)} ${op} ${nf(p)}`,nf(op=='×'?x*p:x/p)]}},
+round:{a:'num',n:'Rounding',h:'Find the deciding digit; 5 or more rounds up.',f:l=>{
+ if(l==1){const t=pick([10,100]),x=R(11,999);return[`Round ${x} to the nearest ${t}`,nf(Math.round(x/t)*t)]}
+ if(l==2){if(Math.random()<.5){const x=R(1001,9999);return[`Round ${nf(x)} to the nearest 1000`,nf(Math.round(x/1000)*1000)]}
+  const x=R(101,9999)/100;return[`Round ${nf(x)} to 1 decimal place`,(Math.round(x*10)/10).toFixed(1)]}
+ if(Math.random()<.5){const x=R(1001,99999)/1000;return[`Round ${x.toFixed(3)} to 2 decimal places`,(Math.round(x*100)/100).toFixed(2)]}
+ const x=R(11,9999);const m=10**(String(x).length-1);return[`Round ${nf(x)} to 1 significant figure`,nf(Math.round(x/m)*m)]}},
+addsub:{a:'num',n:'Column + and −',h:'Estimate first. Check by using the inverse.',f:l=>{
+ const add=Math.random()<.5;
+ if(l==3){let a=R(100,9999)/100,b=R(10,999)/10;if(!add&&b>a)[a,b]=[b,a];return[`${nf(a)} ${add?'+':'−'} ${nf(b)}`,nf(add?a+b:a-b)]}
+ const hi=l==1?99:9999,lo=l==1?10:100;let a=R(lo,hi),b=R(lo,hi);if(!add&&b>a)[a,b]=[b,a];
+ return[`${nf(a)} ${add?'+':'−'} ${nf(b)}`,nf(add?a+b:a-b)]}},
+mult:{a:'num',n:'Multiplication',h:'Estimate first: 48 × 7 is about 50 × 7 = 350.',f:l=>{
+ const a=l==1?R(12,99):l==2?R(102,999):R(12,99),b=l==3?R(12,49):R(3,9);return[`${a} × ${b}`,nf(a*b)]}},
+div:{a:'num',n:'Division',h:'Use times-table facts. Check by multiplying back.',f:l=>{
+ const d=R(3,9);if(l==3){const q=R(12,150),r=R(1,d-1);return[`${q*d+r} ÷ ${d}`,`${q} r ${r}`]}
+ const q=l==1?R(3,15):R(21,150);return[`${q*d} ÷ ${d}`,q]}},
+fracamt:{a:'num',n:'Fractions of amounts',h:'Divide by the bottom, multiply by the top. Draw the bar.',f:l=>{
+ const d=l==1?pick([2,4,3,5,10]):l==2?pick([3,4,5,8,10]):pick([6,7,8,9,12]);const n=l==1?1:R(2,d-1);const k=R(2,l==3?15:12);
+ return[`${n}/${d} of ${d*k}`,n*k]}},
+fraceq:{a:'num',n:'Equivalent fractions',h:'Multiply or divide the top and bottom by the same number.',f:l=>{
+ if(l==1){const d=pick([2,3,4,5]),n=R(1,d-1),m=R(2,5);return[`${n}/${d} = ?/${d*m}`,n*m]}
+ if(l==2){let d=R(3,10),n=R(1,d-1);const g=gcd(n,d);n/=g;d/=g;const m=R(2,6);return[`Simplify ${n*m}/${d*m}`,`${n}/${d}`]}
+ let a,b,c,d;do{b=R(3,9);a=R(1,b-1);d=R(3,9);c=R(1,d-1)}while(a*d==b*c);
+ return[`Which is larger: ${a}/${b} or ${c}/${d}?`,a*d>b*c?`${a}/${b}`:`${c}/${d}`]}},
+fdp:{a:'num',n:'Percentages and decimals',h:'Find 10% by dividing by 10, then build up.',f:l=>{
+ if(l==1){const p=pick([10,50,25]),x=R(2,20)*20;return[`${p}% of ${x}`,nf(x*p/100)]}
+ if(l==2){const p=pick([5,15,20,30,35,40,60,75]),x=R(2,20)*20;return[`${p}% of ${x}`,nf(x*p/100)]}
+ const c=pick([[1,2],[1,4],[3,4],[1,5],[2,5],[3,5],[1,10],[7,10],[1,20],[3,20],[1,8]]);const v=c[0]/c[1];
+ const t=R(0,2);return t==0?[`Write ${c[0]}/${c[1]} as a decimal`,nf(v)]:t==1?[`Write ${nf(v)} as a percentage`,nf(v*100)+'%']:[`Write ${nf(v*100)}% as a fraction in its simplest form`,`${c[0]}/${c[1]}`]}},
+neg:{a:'num',n:'Negative numbers',h:'Draw a vertical number line, like a thermometer.',f:l=>{
+ if(l==1){const t=R(-5,5),c=R(2,9),up=Math.random()<.5;return[`It is ${neg(t)}°C. The temperature ${up?'rises':'falls'} by ${c} degrees. What is it now?`,neg(up?t+c:t-c)+'°C']}
+ if(l==2){const a=R(-9,9),b=R(2,12);return Math.random()<.5?[`${neg(a)} − ${b}`,neg(a-b)]:[`${neg(a)} + ${b}`,neg(a+b)]}
+ const a=R(-12,12),b=-R(1,12),add=Math.random()<.5;return[`${neg(a)} ${add?'+':'−'} (${neg(b)})`,neg(add?a+b:a-b)]}},
+words:{a:'num',n:'Word problems',h:'Read twice, draw a bar model, estimate, then calculate.',f:l=>{
+ const T={1:[
+  ()=>{const p=R(3,9)*5,n=R(3,9);return[`Pens cost ${p}p each. How much do ${n} pens cost?`,gbp(p*n/100)]},
+  ()=>{const k=pick([6,10,12]),m=R(3,9);return[`A box holds ${k} eggs. How many boxes are needed for ${k*m} eggs?`,m]},
+  ()=>{const a=R(120,260),b=R(15,90);return[`${a} students are in the hall and ${b} more arrive. How many are there now?`,a+b]},
+  ()=>{const x=pick([5,10,20]),y=R(110,x*100-50)/100;return[`You pay ${gbp(x)} for a snack that costs ${gbp(y)}. How much change?`,gbp(x-y)]}],
+ 2:[
+  ()=>{const c=pick([12,15,16]),n=R(40,120);return[`A minibus holds ${c} people. How many minibuses are needed for ${n} people?`,Math.ceil(n/c)]},
+  ()=>{const a=R(8,15),c=R(4,7);return[`Tickets cost ${gbp(a)} for adults and ${gbp(c)} for children. What do 2 adults and 3 children pay?`,gbp(2*a+3*c)]},
+  ()=>{const g=R(10,30)*10;return[`A recipe for 4 people uses ${g} g of flour. How much flour is needed for 6 people?`,nf(g*1.5)+' g']},
+  ()=>{const p=R(12,25),d=R(5,12),r=R(1,p-1);return[`Sam reads ${p} pages a day. How many days will a ${p*d+r}-page book take?`,d+1]}],
+ 3:[
+  ()=>{const x=R(4,16)*5,pc=pick([10,20,25,30,40]);return[`A £${x} jacket is reduced by ${pc}%. What is the sale price?`,gbp(x*(100-pc)/100)]},
+  ()=>{const a=R(1,4),b=R(a+1,7),k=R(3,12)*5;return[`Share £${(a+b)*k} in the ratio ${a}:${b}. How much is the larger share?`,'£'+b*k]},
+  ()=>{const h=R(7,17),m=R(0,11)*5,d=R(25,95);const t=h*60+m+d;return[`A train leaves at ${pad(h)}:${pad(m)}. The journey takes ${d} minutes. When does it arrive?`,`${pad(Math.floor(t/60))}:${pad(t%60)}`]},
+  ()=>{const m=R(8,30),a=R(2,m),b=R(m,2*m-2);return[`The mean of three numbers is ${m}. Two of them are ${a} and ${b}. What is the third?`,3*m-a-b]}]};
+ return pick(T[l])()}},
+spell:{a:'lit',n:'Spelling dictation',h:'Read the word, the sentence, then the word again. Use Read aloud if you like.',say:true,f:l=>{const [w,s]=pick(SPELL[l]);return[`<b>${w}</b> · ${s}`,w,`${w}. ${s} ${w}.`,'Listen, then write the word.']}},
+chunk:{a:'lit',n:'Reading longer words',h:'Student reads the word aloud, then shows the chunks.',f:l=>{const c=pick(CHUNK[l]);return[c.replace(/-/g,''),c]}},
+morph:{a:'lit',n:'Prefixes, roots and suffixes',h:'Ask for a third word with the same part.',f:l=>{const [p,m,e]=pick(MORPH[l]);return l==3?[`What does the suffix <b>${p}</b> do? (as in ${e})`,m]:[`What does <b>${p}</b> mean in ${e}?`,m]}},
+homo:{a:'lit',n:'Homophones',h:'Read the whole sentence aloud before choosing.',f:l=>{const [s,o,a]=pick(HOMO[l]);return[`${s} <span class="muted">(${o})</span>`,a]}},
+bbs:{a:'lit',n:'Because, but, so',h:'Say it aloud first. Check it is true and makes sense.',f:l=>{const s=pick(BBS);const k=l==1?1:l==2?pick([1,2]):pick([1,2,3]);
+ const w=['','because','but','so'][k];const joint=k==1?' ':', ';return[`${s[0]}${joint}${w}…`,`${s[0]}${joint}${w} ${s[k]}.`]}},
+punct:{a:'lit',n:'Punctuation fix',h:'Read it aloud: where does your voice stop?',f:l=>pick(PUNCT[l])},
+vocab:{a:'lit',n:'Key vocabulary',h:'Student explains in their own words, then uses the word in a sentence.',f:l=>{const [w,m,e]=pick(VOCAB[l]);return[`What does <b>${w}</b> mean? Use it in a sentence.`,`${m}. For example: ${e}`]}}};
+
+function makeSet(id,l,n){
+ const out=[],seen=new Set();let guard=0;
+ while(out.length<n&&guard++<n*25){const q=G[id].f(+l);const k=q[0];if(seen.has(k)&&guard<n*20)continue;seen.add(k);out.push(q)}
+ return out;
+}
+const qsHTML=(set,id)=>set.map((q,i)=>`<li>${q[0]}${G[id].say?` <button class="sm" data-say="${i}" aria-label="Read aloud">Say</button>`:''} <span class="a">→ ${esc(q[1])}</span></li>`).join('');
+
+/* ---------- plans ---------- */
+const PLANS=[
+{id:'decode',a:'lit',n:'Reading longer words',g:'chunk',who:'Students who read short words but guess at or stall on longer ones.',goal:'Break unfamiliar words into chunks (prefix, root, suffix, syllables) and read them accurately.',
+ph:[[3,'Warm-up','Student reads last session\'s 8–10 words. Note any still misread.','Read these as quickly as you can, but carefully.'],
+[5,'Teach (I do)','Model one routine: spot the prefix and suffix, find the vowel sounds, split into syllables, read each chunk, blend, then check it is a real word that makes sense.','Watch me. Un-for-tun-ate-ly. I found the prefix un, the suffix ly, then the chunks in the middle.'],
+[7,'Practise together (we do)','Student draws lines between chunks on the practice list, then reads. Prompt before you tell.','Where is the prefix? How many vowel sounds can you hear?'],
+[8,'Apply in text (you do)','Student reads a short passage from their class text containing target words. Tally errors; let them self-correct before prompting.','Have a go at the chunks. Does that sound like a word you know?'],
+[2,'Review','Student picks the hardest word and explains how they worked it out. Record words to revisit.','Which word was trickiest? How did you crack it?']],
+tips:['Use the same chunking routine every time so it becomes automatic.','Pre-teach two or three hard words from the next lesson\'s text so the student can join in.'],
+watch:['Guessing from the first letter: slow down and point to the middle of the word.','Dropping endings (-ed, -ing, -s): these change the meaning, so point them out.']},
+{id:'fluency',a:'lit',n:'Fluency: repeated reading',g:'chunk',who:'Accurate but slow, flat or hesitant readers.',goal:'Read a short passage with accuracy, pace and expression.',
+ph:[[2,'Set up','Choose 150–250 words from the class text that the student can read with about 95% accuracy. Agree a target.','Today we\'ll read this three times and get smoother each time.'],
+[3,'Model','Read aloud with expression while the student follows with a finger or ruler.','Listen to how my voice pauses at the comma and drops at the full stop.'],
+[4,'Echo and paired reading','Read a sentence; student echoes it. Then read together, dropping your voice when they are confident.','Your turn: make it sound like mine.'],
+[8,'Repeated reads','Student reads the passage twice more. Time a one-minute read and count words correct per minute (WCPM).','That\'s 92 words a minute. Last time it was 81.'],
+[5,'Meaning check','Ask two quick questions about the passage. Fluency is for understanding, not speed for its own sake.','What was the main thing happening in that paragraph?'],
+[3,'Record','Log WCPM and errors in the tracker and show the student their progress line.','Look how far that line has climbed since September.']],
+tips:['Use texts from the student\'s lessons so the practice also builds subject knowledge.','Never make a weak reader read aloud cold in front of peers.'],
+watch:['Racing for speed and losing meaning: praise phrasing and expression too.','Text too hard (below about 90% accuracy): fluency practice stalls, so drop down a level.']},
+{id:'recip',a:'lit',n:'Reciprocal reading',g:'vocab',who:'Students who can decode but don\'t understand or remember what they read.',goal:'Use four strategies (predict, clarify, question, summarise) to understand a text.',
+ph:[[3,'Predict','Look at the title, picture and first line. Student predicts and gives a reason.','I think this will be about … because …'],
+[5,'Read and clarify','Read one paragraph. Stop to clarify unknown words or confusing sentences: reread, read on, look at word parts, ask.','Which word or sentence didn\'t make sense? How could we work it out?'],
+[6,'Question','Student asks one question answered directly in the text, and one that needs clues put together.','Ask me a question the text can answer. Now one that needs a clue.'],
+[6,'Summarise','Student sums up the paragraph in one sentence of no more than 15 words.','Who or what? Did what? Why?'],
+[5,'Swap roles','Student leads one strategy for the next paragraph while you take part.','You be the teacher: what should we predict now?']],
+tips:['Model each strategy over several sessions before handing it over.','Use strategy cards with sentence starters until the student no longer needs them.'],
+watch:['Summaries that retell everything: insist on one sentence and the main point only.','Questions that are all literal: model a "why" or "how" question.']},
+{id:'vocab',a:'lit',n:'Explicit vocabulary',g:'vocab',who:'Students, including EAL learners, held back by gaps in academic vocabulary.',goal:'Learn 3–5 high-value words from upcoming lessons well enough to use them.',
+ph:[[2,'Choose words','Pick 3–5 words from the next lesson that are used across subjects (analyse, significant, consequence). Ask the teacher which matter most.','Today\'s words come from your science lesson tomorrow.'],
+[6,'Say it, see it, mean it','For each word: say it together, clap the syllables, write it, give a student-friendly definition and an example.','Consequence: something that happens because of something else.'],
+[6,'Word parts and family','Find the prefix, root and suffix, and related words. For EAL learners, find the word in their first language.','What other words share this root?'],
+[6,'Examples and non-examples','Student sorts examples and non-examples, or completes a Frayer model: definition, features, examples, non-examples.','Is a detention a consequence? Is a birthday?'],
+[5,'Use it','Student says and writes a sentence with each word, using a sentence stem if needed. Revisit the words next session.','Use significant to talk about something in your week.']],
+tips:['Retrieve last week\'s words at the start of every session.','Keep a personal word book the student takes to lessons.'],
+watch:['Copying dictionary definitions: they rarely help. Use student-friendly wording.','Knowing a word but not using it: insist on spoken use before written.']},
+{id:'spell',a:'lit',n:'Spelling patterns',g:'spell',who:'Students whose spelling errors follow patterns: suffixes, doubling, common tricky words.',goal:'Learn one spelling pattern or rule, not a random list.',
+ph:[[3,'Retrieve','Dictate 5 words from last session\'s pattern. Student self-checks.','Write these. Then check them against the list.'],
+[5,'Teach the pattern','Show 6–8 words that share the pattern. Student spots the rule; you confirm it explicitly.','What\'s the same about hopping, running and sitting? When do we double the letter?'],
+[7,'Practise','Sort words, build words from parts (root + suffix), and say–spell by syllable.','Say it in syllables: sep-a-rate. Which part is tricky?'],
+[7,'Dictation','Dictate 6–10 words and one sentence. Student checks against the model and corrects.','Write: The beginning of the story was exciting.'],
+[3,'Review','Student explains the rule in their own words and chooses 3 words to keep.','Tell me the rule as if you were teaching a Year 6.']],
+tips:['Teach patterns and word parts for most words; keep look-say-cover-write-check for the few truly irregular ones.','Mnemonics help for a small number of very tricky words (necessary: one collar, two sleeves).'],
+watch:['Copying words out many times without thinking: it rarely sticks.','Long lists with no pattern: keep to one pattern per week.']},
+{id:'bbs',a:'lit',n:'Sentences: because, but, so',g:'bbs',who:'Students who write short, unconnected or run-on sentences.',goal:'Write clear, extended sentences that link ideas accurately.',
+ph:[[3,'Warm-up','Fix two sentences with missing capital letters and full stops (use the punctuation generator).','What\'s missing? How do you know where the sentence ends?'],
+[5,'Model','Take one statement from a current topic. Finish it three ways: because (a reason), but (a contrast), so (a result).','Plants need light because… Plants need light, but… Plants need light, so…'],
+[8,'Practise','Student completes 3–4 stems aloud first, then in writing. Check each is true and makes sense.','Say it out loud first. Does that make sense with but?'],
+[6,'Expand','Add detail with who, what, when, where, why or how, or combine two short sentences into one.','When did that happen? Add it to the start.'],
+[3,'Review','Student reads their best sentence aloud and explains their choice of conjunction.','Why so and not because?']],
+tips:['Take statements from the student\'s current lessons, so the writing also checks their subject knowledge.','The approach comes from The Writing Revolution (Hochman and Wexler).'],
+watch:['Repeating the stem in other words ("because it needs it"): ask for new information.','Comma splices ("it was late, everyone left"): teach the full stop or a conjunction.']},
+{id:'pv',a:'num',n:'Place value: × and ÷ by 10, 100, 1000',g:'pv',who:'Students who line up digits wrongly, "add a zero", or muddle decimals.',goal:'Understand the value of each digit and how it moves when multiplying or dividing by powers of ten.',
+ph:[[3,'Warm-up','Student reads and writes three numbers, including one with a zero place holder (40,060).','Read this number aloud. What job is the 0 doing?'],
+[6,'Teach with a place value chart','Use a chart from thousands to hundredths. Show that × 10 moves every digit one place to the left while the decimal point stays still.','The digits move, not the point. Watch the 3 move from ones to tens.'],
+[7,'Practise together','Student moves digit cards on the chart for × and ÷ by 10, 100 and 1000.','How many places will the digits move for ÷ 100? Which way?'],
+[7,'Independent practice','Mixed questions from the generator, checked by estimating.','Should the answer be bigger or smaller? Does it make sense?'],
+[2,'Review','Student explains why "add a zero" fails for 2.5 × 10.','What happens if we add a zero to 2.5?']],
+tips:['Use money and measures: 0.35 m is 35 cm; £0.40 is 40p.','Say decimals properly: "nought point three five", not "point thirty-five".'],
+watch:['"Add a zero" gives 2.50 for 2.5 × 10: teach digit movement instead.','Thinking 0.35 > 0.4 because 35 > 4: compare 35p with 40p.']},
+{id:'facts',a:'num',n:'Number facts fluency',g:'tables',who:'Students whose slow recall of bonds and tables blocks everything else.',goal:'Recall target facts quickly and derive unknown facts from known ones.',
+ph:[[3,'Retrieval sprint','One-minute set on the target facts. Student competes with their own last score.','Beat your score from Tuesday. It\'s just you against you.'],
+[6,'Teach a strategy','Teach one derived-fact strategy: × 4 is double double; × 9 is × 10 minus one lot; 7 × 8 is 7 × 4 doubled.','If you know 10 × 7 = 70, how can you find 9 × 7?'],
+[8,'Practise','Generator questions on 2–3 new facts mixed with known ones. Student says the full fact aloud.','Say the whole fact: seven eights are fifty-six.'],
+[5,'Apply','Use the facts in division (the inverse) or a short problem.','56 ÷ 7: which times-table fact helps?'],
+[3,'Track','Second one-minute sprint; log both scores.','Five more than this morning.']],
+tips:['Teach a few facts at a time and keep revisiting them; little and often beats long sessions.','In class, let the student use a multiplication grid so their reasoning isn\'t blocked while recall catches up.'],
+watch:['Timed tests can raise anxiety: keep sprints private and against the student\'s own score.','Counting on fingers for every fact: teach a derived-fact strategy instead.']},
+{id:'calc',a:'num',n:'Written calculation',g:'addsub',who:'Students who make errors in column methods or don\'t know when to exchange.',goal:'Use the school\'s written methods accurately, with understanding of exchange.',
+ph:[[3,'Estimate first','Round the numbers to estimate the answer before calculating.','Roughly what will 348 + 275 be?'],
+[7,'Concrete, then pictures, then numbers','Model with place value counters or base 10, then draw them, then write the column method. Use the department\'s method.','When we have ten ones, we exchange them for one ten.'],
+[8,'Guided practice','Student talks through each column; you prompt rather than tell.','Which column first? What do you do when the top digit is smaller?'],
+[5,'Independent practice','3–5 generator questions; student checks with the inverse or their estimate.','Check it: add your answer back on.'],
+[2,'Review','Student names the step they find hardest. Note it for the teacher.','Which step do you want to practise next time?']],
+tips:['Squared paper helps students line up columns.','Ask the maths department for the exact method and vocabulary they use.'],
+watch:['Subtracting the smaller digit from the larger whatever its position (502 − 168 = 466).','Misaligned decimals: line up the decimal points and fill gaps with zeros.']},
+{id:'frac',a:'num',n:'Fractions with bar models',g:'fracamt',who:'Students who find fractions abstract or confusing.',goal:'Find fractions of amounts and recognise equivalent fractions using bar models.',
+ph:[[3,'Warm-up','Halve and quarter amounts mentally.','What\'s half of 36? A quarter?'],
+[7,'Model the bar','Draw a bar for the whole, split it into equal parts (the denominator) and shade the parts needed (the numerator).','For 3/4 of 20, the bar is 20. Four equal parts, so each is 5. Three parts make 15.'],
+[7,'Equivalence','Draw two bars of the same length to show 1/2 = 2/4 = 4/8, then simplify by dividing top and bottom by the same number.','Same bar, more pieces: is it still the same amount?'],
+[6,'Practise','Generator questions on fractions of amounts and equivalence. Draw the bar first.','Draw it, then calculate.'],
+[2,'Review','Student explains why 1/3 is bigger than 1/4 even though 3 is less than 4.','More pieces means each piece is…?']],
+tips:['Fraction walls and folded paper strips make equivalence visible.','Always say "equal parts".'],
+watch:['Thinking 1/4 > 1/3 because 4 > 3.','Adding tops and bottoms (1/2 + 1/4 = 2/6).']},
+{id:'fdp',a:'num',n:'Percentages and decimals',g:'fdp',who:'Students who can\'t find percentages of amounts or link them to fractions and decimals.',goal:'Find percentages of amounts from 10%, and convert between fractions, decimals and percentages.',
+ph:[[3,'Warm-up','Find 10% and 50% of round amounts.','10% of 70? 50% of 70?'],
+[6,'Build from 10%','Model finding 10% by dividing by 10, then build 5%, 20%, 25% and 35% from it. Use a bar split into tenths.','35% is three lots of 10% plus 5%.'],
+[6,'Three ways to write it','On a hundred square, shade 30 squares: 30/100 = 0.3 = 30%.','How many hundredths is that? Write it three ways.'],
+[7,'Practise','Generator questions. Money answers have two decimal places.','Write £4.5 as £4.50.'],
+[3,'Apply','Sale price problem: 20% off £45.','What do we pay, not just what we save?']],
+tips:['Use real contexts: sales, tips, test scores, phone battery.','Keep a fractions, decimals and percentages card for the most common equivalents.'],
+watch:['Finding 10% by subtracting 10.','Giving the discount instead of the new price.']},
+{id:'neg',a:'num',n:'Negative numbers',g:'neg',who:'Students unsure about ordering, adding and subtracting negative numbers.',goal:'Order and calculate with negative numbers using a number line.',
+ph:[[3,'Context','Start with a vertical number line drawn as a thermometer.','It\'s −2°C. If it warms up by 5 degrees, what is it now?'],
+[7,'Model','Show adding as moving up and subtracting as moving down. Compare and order numbers on the line.','Which is colder, −6 or −2? So which number is smaller?'],
+[7,'Practise','Temperature and number-line questions from the generator. Draw the line each time.','Show me the jump on the line.'],
+[5,'Extend','Subtracting a negative: look at the pattern 3 − 1, 3 − 0, 3 − (−1)…','What is happening to the answers each time?'],
+[3,'Review','Student orders five numbers including negatives and explains their order.','How do you know −7 is smaller than −3?']],
+tips:['Use contexts students know: temperatures, lifts below ground, bank balances.','Read −3 as "negative three", not "minus three", when it is a number.'],
+watch:['Thinking −7 > −3 because 7 > 3.','Applying "two minuses make a plus" everywhere (−3 − 4 = 7).']},
+{id:'words',a:'num',n:'Word problems with bar models',g:'words',who:'Students who can calculate but don\'t know which calculation a problem needs.',goal:'Understand the structure of a problem and represent it before calculating.',
+ph:[[3,'Read twice','Student reads the problem twice (or you read it), then retells it without the numbers.','Tell me the story without any numbers.'],
+[5,'Know and want','Underline the facts and circle the question.','What do we know? What do we want to find?'],
+[7,'Draw it','Draw a bar model: parts and a whole, or bars to compare. Label what is known and put ? on the unknown.','Is this parts of a whole, or comparing two things?'],
+[7,'Calculate and check','Estimate, calculate, then check that the answer makes sense and has units.','Does £270 for six pens sound right?'],
+[3,'Review','Student writes a similar problem for you to solve.','Make one up for me with the same structure.']],
+tips:['Reading the problem aloud removes reading as a barrier for students with literacy needs.','Stick to one or two problem structures per session.'],
+watch:['Keyword tricks ("altogether means add") mislead: "how many more" usually means subtract.','Using every number in the question even when one is not needed.']}];
+const P=Object.fromEntries(PLANS.map(p=>[p.id,p]));
+const COL=['#1c4fa0','#3a74d0','#d62839','#e8a400','#1b7f4b','#6d5bd0'];
+
+function planCard(p){
+ const tot=p.ph.reduce((s,x)=>s+x[0],0);
+ return `<article class="card"><span class="tag ${p.a=='num'?'n':''}">${p.a=='num'?'Numeracy':'Literacy'} · ${tot} min</span>
+ <h3 style="margin-top:10px">${esc(p.n)}</h3><p class="small"><b>For:</b> ${esc(p.who)}<br><b>Goal:</b> ${esc(p.goal)}</p>
+ <div class="bar">${p.ph.map((x,i)=>`<i style="width:${x[0]/tot*100}%;background:${COL[i%6]}" title="${esc(x[1])}"></i>`).join('')}</div>
+ <ol class="small" style="padding-left:1.3em">${p.ph.map(x=>`<li><b>${esc(x[1])}</b> (${x[0]} min). ${esc(x[2])}</li>`).join('')}</ol>
+ <details><summary>Tips and misconceptions</summary><p class="small"><b>Tips</b></p><ul class="small">${p.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><p class="small"><b>Watch for</b></p><ul class="small">${p.watch.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></details>
+ <div class="row" style="margin-top:12px"><button class="p" data-run="${p.id}">Run this session</button></div></article>`;
+}
+$('#lit-plans').innerHTML=PLANS.filter(p=>p.a=='lit').map(planCard).join('');
+$('#num-plans').innerHTML=PLANS.filter(p=>p.a=='num').map(planCard).join('');
+
+/* ---------- storage ---------- */
+const KEY='lsa-toolkit-v1';
+const uid=()=>Math.random().toString(36).slice(2,9);
+let S=null;
+try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+if(!S||!Array.isArray(S.students)){
+ const a='smpl1',b='smpl2';
+ S={students:[{id:a,name:'JT',year:'7',needs:'Dyslexia screening flagged; reads slowly',focus:'Reading longer words',sample:true},{id:b,name:'MS',year:'8',needs:'EAL (arrived Year 7)',focus:'Fractions of amounts',sample:true}],
+ log:[],ui:{plan:'decode',stu:a,lvl:'2',gen:'tables'}};
+ const ds=[18,15,11,8,4,1];
+ ds.forEach((d,i)=>{const dt=new Date();dt.setDate(dt.getDate()-d);const day=dt.getFullYear()+'-'+pad(dt.getMonth()+1)+'-'+pad(dt.getDate());
+  S.log.push({id:uid(),date:day,stu:a,plan:i%2?'fluency':'decode',score:4+i,total:10,mins:25,wcpm:i%2?78+i*4:'',note:i==5?'Chunked "information" unaided. Next: -tion words.':'',sample:true});
+  S.log.push({id:uid(),date:day,stu:b,plan:'frac',score:3+Math.min(i,4),total:8,mins:25,wcpm:'',note:i==5?'Uses the bar model without prompting. Next: non-unit fractions.':'',sample:true})});
+}
+S.ui=Object.assign({plan:'decode',stu:'',lvl:'2',gen:'tables'},S.ui||{});
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const stuName=id=>{const s=S.students.find(s=>s.id==id);return s?`${s.name} (Y${s.year})`:'(removed)'};
+
+let undoFn=null,toastT;
+function toast(t,u){$('#toast-t').textContent=t;$('#toast-u').style.display=u?'':'none';undoFn=u||null;$('#toast').style.display='flex';clearTimeout(toastT);toastT=setTimeout(()=>$('#toast').style.display='none',6000)}
+$('#toast-u').onclick=()=>{if(undoFn){undoFn();undoFn=null}$('#toast').style.display='none'};
+
+function stuOptions(sel,blank){
+ sel.innerHTML=(blank?`<option value="">${blank}</option>`:'')+S.students.map(s=>`<option value="${esc(s.id)}">${esc(s.name)} · Year ${esc(s.year)}${s.sample?' (sample)':''}</option>`).join('');
+}
+
+/* ---------- session ---------- */
+let sSet=[],timer={left:0,total:0,run:false,iv:null};
+const sPlan=$('#s-plan');
+sPlan.innerHTML=`<optgroup label="Literacy">${PLANS.filter(p=>p.a=='lit').map(p=>`<option value="${p.id}">${esc(p.n)}</option>`).join('')}</optgroup><optgroup label="Numeracy">${PLANS.filter(p=>p.a=='num').map(p=>`<option value="${p.id}">${esc(p.n)}</option>`).join('')}</optgroup>`;
+function renderSession(){
+ stuOptions($('#s-stu'),'No student selected');
+ $('#s-stu').value=S.ui.stu||'';sPlan.value=S.ui.plan;$('#s-lvl').value=S.ui.lvl;
+ const p=P[S.ui.plan];const tot=p.ph.reduce((s,x)=>s+x[0],0);
+ const st=S.students.find(s=>s.id==S.ui.stu);
+ $('#s-planbox').innerHTML=`<span class="tag ${p.a=='num'?'n':''}">${p.a=='num'?'Numeracy':'Literacy'} · ${tot} minutes</span>
+ <h2 style="margin-top:12px">${esc(p.n)}</h2>
+ <p><b>Goal:</b> ${esc(p.goal)}</p>${st?`<p class="small muted">${esc(st.name)}: ${esc(st.needs||'')}${st.focus?' · Focus: '+esc(st.focus):''}</p>`:''}
+ <div id="s-phases">${p.ph.map((x,i)=>`<div class="phase" data-i="${i}"><div class="m">${x[0]}<small>min</small></div><div><h4 style="margin:0 0 4px;color:${COL[i%6]}">${esc(x[1])}</h4><div>${esc(x[2])}</div>${x[3]?`<div class="say">“${esc(x[3])}”</div>`:''}</div></div>`).join('')}</div>
+ <details style="margin-top:14px"><summary>Tips and misconceptions</summary><ul class="small">${p.tips.concat(p.watch.map(w=>'Watch for: '+w)).map(t=>`<li>${esc(t)}</li>`).join('')}</ul></details>`;
+ $('#s-bar').innerHTML=p.ph.map((x,i)=>`<i style="width:${x[0]/tot*100}%;background:${COL[i%6]}"></i>`).join('');
+ if(!timer.run){timer.total=timer.left=tot*60;showTime()}
+ $('#l-mins').value=tot;
+ newSessionSet();
+}
+function newSessionSet(){
+ const p=P[S.ui.plan];sSet=makeSet(p.g,S.ui.lvl,8);
+ $('#s-qs').innerHTML=qsHTML(sSet,p.g);$('#l-total').value=sSet.length;
+}
+function showTime(){
+ const m=Math.floor(timer.left/60),s=timer.left%60;$('#s-time').textContent=`${m}:${pad(s)}`;
+ const p=P[S.ui.plan];const el=timer.total-timer.left;let acc=0,cur=-1;
+ if(timer.run||el>0)for(let i=0;i<p.ph.length;i++){acc+=p.ph[i][0]*60;if(el<acc){cur=i;break}}
+ $$('#s-phases .phase').forEach((d,i)=>d.classList.toggle('now',i==cur));
+ $('#s-phase').textContent=timer.left==0?'Time is up: review and log the session.':cur>=0?`Now: ${p.ph[cur][1]}`+(timer.run?'':' (paused)'):'Press start when the student is ready';
+}
+$('#s-start').onclick=()=>{
+ if(timer.run){clearInterval(timer.iv);timer.run=false;$('#s-start').textContent='Resume';showTime();return}
+ if(timer.left<=0)timer.left=timer.total;
+ timer.run=true;$('#s-start').textContent='Pause';
+ timer.iv=setInterval(()=>{timer.left--;if(timer.left<=0){timer.left=0;clearInterval(timer.iv);timer.run=false;$('#s-start').textContent='Start'}showTime()},1000);showTime();
+};
+$('#s-reset').onclick=()=>{clearInterval(timer.iv);timer.run=false;timer.left=timer.total;$('#s-start').textContent='Start';showTime()};
+$('#s-stu').onchange=e=>{S.ui.stu=e.target.value;save();renderSession()};
+sPlan.onchange=e=>{S.ui.plan=e.target.value;save();clearInterval(timer.iv);timer.run=false;$('#s-start').textContent='Start';renderSession()};
+$('#s-lvl').onchange=e=>{S.ui.lvl=e.target.value;save();newSessionSet()};
+$('#s-new').onclick=newSessionSet;
+$('#s-ans').onclick=e=>{const on=e.target.getAttribute('aria-pressed')!='true';e.target.setAttribute('aria-pressed',on);$('#s-practice').classList.toggle('showa',on)};
+$('#s-sv').onclick=()=>openSV(sSet,P[S.ui.plan].g);
+$('#s-qs').onclick=e=>{const b=e.target.closest('[data-say]');if(b)speak(sSet[+b.dataset.say][2]||sSet[+b.dataset.say][1])};
+$('#s-log').onsubmit=e=>{
+ e.preventDefault();
+ if(!S.ui.stu){$('#l-msg').textContent='Choose a student first (add one in the tracker).';return}
+ const p=P[S.ui.plan];
+ S.log.push({id:uid(),date:today(),stu:S.ui.stu,plan:p.id,score:$('#l-score').value,total:$('#l-total').value,mins:$('#l-mins').value,wcpm:$('#l-wcpm').value,note:$('#l-note').value.trim()});
+ save();$('#l-score').value='';$('#l-wcpm').value='';$('#l-note').value='';$('#l-msg').textContent=`Saved for ${stuName(S.ui.stu)}.`;renderTracker();
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-run]');if(!b)return;S.ui.plan=b.dataset.run;save();clearInterval(timer.iv);timer.run=false;$('#s-start').textContent='Start';location.hash='session';renderSession();scrollTo(0,0)});
+
+/* ---------- practice ---------- */
+let pSet=[];
+const chip=id=>`<button class="sm" data-gen="${id}" aria-pressed="${S.ui.gen==id}">${esc(G[id].n)}</button>`;
+function renderChips(){$('#p-num').innerHTML=Object.keys(G).filter(k=>G[k].a=='num').map(chip).join('');$('#p-lit').innerHTML=Object.keys(G).filter(k=>G[k].a=='lit').map(chip).join('')}
+function newP(){const id=S.ui.gen;pSet=makeSet(id,$('#p-lvl').value,+$('#p-n').value);$('#p-title').textContent=G[id].n+' · level '+$('#p-lvl').value;$('#p-hint').textContent=G[id].h;$('#p-qs').innerHTML=qsHTML(pSet,id)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-gen]');if(!b)return;S.ui.gen=b.dataset.gen;save();renderChips();newP()});
+$('#p-new').onclick=newP;$('#p-lvl').onchange=newP;$('#p-n').onchange=newP;
+$('#p-ans').onclick=e=>{const on=e.target.getAttribute('aria-pressed')!='true';e.target.setAttribute('aria-pressed',on);$('#p-qs').parentElement.classList.toggle('showa',on)};
+$('#p-sv').onclick=()=>openSV(pSet,S.ui.gen);
+$('#p-qs').onclick=e=>{const b=e.target.closest('[data-say]');if(b)speak(pSet[+b.dataset.say][2]||pSet[+b.dataset.say][1])};
+const strip=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent};
+$('#p-copy').onclick=()=>{
+ const t=G[S.ui.gen].n+'\n\n'+pSet.map((q,i)=>`${i+1}. ${strip(q[0])}`).join('\n')+'\n\nAnswers\n'+pSet.map((q,i)=>`${i+1}. ${strip(String(q[1]))}`).join('\n');
+ copy(t,'Questions and answers copied.');
+};
+function copy(t,msg){
+ if(navigator.clipboard?.writeText)navigator.clipboard.writeText(t).then(()=>toast(msg),()=>fallbackCopy(t));else fallbackCopy(t);
+}
+function fallbackCopy(t){$('#t-in').value=t;location.hash='tracker';toast('Copy was blocked: the text is in the box under Backup and export.')}
+let pt={iv:null,left:60};
+const ptShow=()=>$('#p-time').textContent=`${Math.floor(pt.left/60)}:${pad(pt.left%60)}`;
+$$('[data-t]').forEach(b=>b.onclick=()=>{clearInterval(pt.iv);pt.left=+b.dataset.t;ptShow();pt.iv=setInterval(()=>{pt.left--;ptShow();if(pt.left<=0){clearInterval(pt.iv);toast('Time! Count up the correct answers.')}},1000)});
+$('#p-stop').onclick=()=>clearInterval(pt.iv);
+
+/* ---------- student view ---------- */
+let sv={set:[],gen:'',i:0,show:false,size:1};
+try{sv.bg=localStorage.getItem(KEY+'-bg')||'#ffffff'}catch(e){sv.bg='#ffffff'}
+function openSV(set,gen){if(!set.length)return;sv.set=set;sv.gen=gen;sv.i=0;sv.show=false;$('#sv').classList.add('on');$('#sv').style.background=sv.bg;$('#sv-say').style.display=G[gen].say?'':'none';drawSV();$('#sv-next').focus()}
+function drawSV(){
+ const q=sv.set[sv.i];const prompt=q[3]?`${q[3]}<br><span style="font-size:.6em">Word ${sv.i+1}</span>`:q[0];
+ $('#sv-q').innerHTML=`<div style="font-size:${sv.size}em">${prompt}${sv.show?`<span class="a">${esc(q[1])}</span>`:''}</div>`;
+ $('#sv-n').textContent=`${sv.i+1} of ${sv.set.length}`;$('#sv-show').textContent=sv.show?'Hide answer':'Show answer';
+}
+$('#sv-next').onclick=()=>{if(sv.i<sv.set.length-1){sv.i++;sv.show=false;drawSV()}};
+$('#sv-prev').onclick=()=>{if(sv.i>0){sv.i--;sv.show=false;drawSV()}};
+$('#sv-show').onclick=()=>{sv.show=!sv.show;drawSV()};
+$('#sv-say').onclick=()=>{const q=sv.set[sv.i];speak(q[2]||strip(q[0]))};
+$('#sv-x').onclick=()=>$('#sv').classList.remove('on');
+$('#sv-sm').onclick=()=>{sv.size=Math.max(.6,sv.size-.15);drawSV()};
+$('#sv-lg').onclick=()=>{sv.size=Math.min(1.8,sv.size+.15);drawSV()};
+$$('[data-bg]').forEach(b=>b.onclick=()=>{sv.bg=b.dataset.bg;$('#sv').style.background=sv.bg;try{localStorage.setItem(KEY+'-bg',sv.bg)}catch(e){}});
+document.addEventListener('keydown',e=>{if(!$('#sv').classList.contains('on'))return;if(e.key=='Escape')$('#sv-x').click();if(e.key=='ArrowRight')$('#sv-next').click();if(e.key=='ArrowLeft')$('#sv-prev').click()});
+
+/* ---------- diagnostics ---------- */
+const NUMC=[
+['pv','Place value','What is the value of the 7 in 3,742?','700'],['pv','Place value','Write in figures: forty thousand and sixty','40,060'],['pv','Place value','Which is bigger: 0.4 or 0.35?','0.4'],['pv','Place value','3.6 × 100','360'],
+['facts','Number facts','7 × 8','56'],['facts','Number facts','63 ÷ 9','7'],['facts','Number facts','100 − 37','63'],['facts','Number facts','6 × 12','72'],
+['calc','Written calculation','348 + 275','623'],['calc','Written calculation','502 − 168','334'],['calc','Written calculation','36 × 4','144'],['calc','Written calculation','432 ÷ 6','72'],['calc','Written calculation','23 × 15','345'],
+['frac','Fractions','3/4 of 20','15'],['frac','Fractions','Simplify 6/8','3/4'],['frac','Fractions','Which is larger: 2/3 or 3/5?','2/3'],['frac','Fractions','1/2 + 1/4','3/4'],
+['fdp','Decimals and percentages','10% of 80','8'],['fdp','Decimals and percentages','25% of 60','15'],['fdp','Decimals and percentages','Write 0.3 as a percentage','30%'],['fdp','Decimals and percentages','Write 3/5 as a decimal','0.6'],
+['neg','Negative numbers','It is −2°C and rises by 5 degrees. What is the temperature now?','3°C'],['neg','Negative numbers','−3 − 4','−7'],['neg','Negative numbers','Order from smallest: 2, −5, 0, −1','−5, −1, 0, 2'],
+['words','Problem solving','Pens cost 45p each. How much do 6 pens cost?','£2.70'],['words','Problem solving','A bus holds 52 people. How many buses are needed for 300 students?','6'],['words','Problem solving','Sam has £20 and spends £7.35. How much is left?','£12.65']];
+const READW=['ship','train','bright','jumped','garden','picnic','thunder','careful','unhappy','important','information','dangerous','necessary','especially','environment','temperature','independent','responsibility','approximately','characteristic'];
+const SPELLC=[['stopped','The car stopped at the lights.'],['because','I was late because I missed the bus.'],['would','I would like to go.'],['happily','They played happily together.'],['different','We have different ideas.'],['beautiful','What a beautiful view.'],['knowledge','Knowledge is power.'],['information','Find information on the website.'],['separate','Keep the piles separate.'],['necessary','Only take what is necessary.'],['believe','I believe it will work.'],['government','The government sets the budget.']];
+const PASSAGE=`Every summer, the small island of Carrow welcomes thousands of puffins. The birds spend most of the year far out at sea, but in April they return to the same cliffs to lay their eggs. Each pair digs a burrow in the soft soil at the top of the cliff. Inside, they raise a single chick, which the islanders call a puffling.
+
+Feeding a puffling is hard work. The parents fly out to sea many times a day and dive for small silver fish called sand eels. A puffin can carry more than ten fish at once, holding them crosswise in its colourful beak.
+
+In recent years, however, the number of puffins on Carrow has fallen. Scientists believe that warmer seas are driving the sand eels deeper and further away. When the fish are hard to find, parents return with empty beaks, and some chicks do not survive.
+
+The islanders are worried. They have started counting the burrows each spring and sharing their records with researchers on the mainland. They hope that careful observation will help protect the birds for future visitors.`;
+const PWORDS=PASSAGE.split(/\s+/).filter(Boolean).length;
+const COMPQ=[['When do the puffins return to the cliffs?','In April (retrieval)'],['What is a puffling?','A puffin chick (retrieval)'],['Why is feeding a puffling "hard work"?','Parents fly out many times a day and dive for fish (explanation)'],['What does "observation" mean in the last paragraph?','Watching carefully and noting what you see (vocabulary)'],['Why has the number of puffins fallen?','Warmer seas push sand eels away, so there is less food and some chicks die (inference)'],['Sum up the text in one sentence.','Puffins on Carrow are declining because their food is harder to find, and islanders are monitoring them (summary)']];
+const WRITEC=['Capital letters and full stops in the right places','Every sentence makes sense on its own','Joins ideas with because, but, so or similar','Spells most common words correctly','Uses at least one precise or subject word'];
+let ck={type:'num',marks:{},wcpm:{words:'',err:''},stu:''};
+try{const c=JSON.parse(localStorage.getItem(KEY+'-check')||'null');if(c&&c.marks)ck=Object.assign(ck,c)}catch(e){}
+const saveCk=()=>{try{localStorage.setItem(KEY+'-check',JSON.stringify(ck))}catch(e){}};
+function litItems(){return [
+ ...READW.map((w,i)=>['decode','Word reading','Read aloud: '+w,'',`r${i}`]),
+ ...SPELLC.map(([w,s],i)=>['spell','Spelling','Dictate: '+w,s,`s${i}`,w]),
+ ...COMPQ.map(([q,a],i)=>[i==3?'vocab':'recip',i==3?'Vocabulary':'Comprehension',q,a,`c${i}`]),
+ ...WRITEC.map((w,i)=>['bbs','Writing',w,'',`w${i}`])]}
+const markBtns=k=>`<div class="btns"><button class="mk y sm" data-mk="${k}" data-v="1" aria-pressed="${ck.marks[k]===1}" aria-label="Correct">✓</button><button class="mk n sm" data-mk="${k}" data-v="0" aria-pressed="${ck.marks[k]===0}" aria-label="Not yet">✗</button></div>`;
+function renderChecks(){
+ stuOptions($('#c-stu'),'Choose a student');$('#c-stu').value=ck.stu||'';
+ $('#c-num').setAttribute('aria-pressed',ck.type=='num');$('#c-lit').setAttribute('aria-pressed',ck.type=='lit');
+ let h='';
+ if(ck.type=='num'){
+  let last='';NUMC.forEach((it,i)=>{if(it[1]!=last){h+=`<h3 style="margin-top:18px">${esc(it[1])}</h3>`;last=it[1]}
+   h+=`<div class="item"><div><div>${esc(it[2])}</div><div class="ans">Answer: ${esc(it[3])}</div></div>${markBtns('n'+i)}</div>`});
+  h=`<p class="small muted">The student works on paper or mini-whiteboard; you read questions aloud if reading is a barrier. Stop a section after two wrong in a row.</p>`+h;
+ }else{
+  const L=litItems();let last='';
+  L.forEach(it=>{
+   if(it[1]!=last){last=it[1];
+    if(it[1]=='Word reading')h+=`<h3 style="margin-top:18px">1. Word reading</h3><p class="small muted">Student reads each word aloud from your screen or a printed list. Mark ✓ if read correctly within about 3 seconds. Stop after 5 wrong in a row.</p>`;
+    if(it[1]=='Spelling')h+=`<h3 style="margin-top:18px">2. Spelling</h3><p class="small muted">Say the word, the sentence, then the word again. Student writes it.</p>`;
+    if(it[1]=='Comprehension')h+=`<h3 style="margin-top:18px">3. Reading fluency and comprehension</h3>
+     <p class="small muted">Student reads the passage aloud for one minute (${PWORDS} words in total). Count the words read and the errors, then let them finish and answer the questions with the text in front of them.</p>
+     <details><summary>Show the passage</summary><div class="passage">${PASSAGE.split('\n\n').map(p=>`<p>${esc(p)}</p>`).join('')}</div><p class="note">An original passage for this toolkit; Carrow is a fictional island.</p></details>
+     <div class="row" style="margin:12px 0"><label>Words read in 1 minute<input id="c-words" type="number" min="0" inputmode="numeric" style="width:8em" value="${esc(ck.wcpm.words)}"></label><label>Errors<input id="c-err" type="number" min="0" inputmode="numeric" style="width:6em" value="${esc(ck.wcpm.err)}"></label></div>`;
+    if(it[1]=='Writing')h+=`<h3 style="margin-top:18px">4. Writing sample</h3><p class="small muted">Ask the student to write three to five sentences about the puffins or a topic from their lessons, then tick what you see.</p>`;
+   }
+   h+=`<div class="item"><div><div>${esc(it[2])}${it[5]?` <button class="sm" data-sayw="${esc(it[5]+'. '+it[3]+' '+it[5]+'.')}">Say</button>`:''}</div>${it[3]?`<div class="ans">${esc(it[3])}</div>`:''}</div>${markBtns(it[4])}</div>`;
+  });
+ }
+ $('#c-items').innerHTML=h;
+ const w=$('#c-words'),er=$('#c-err');
+ if(w){w.oninput=()=>{ck.wcpm.words=w.value;saveCk();renderProfile()};er.oninput=()=>{ck.wcpm.err=er.value;saveCk();renderProfile()}}
+ renderProfile();
+}
+function profile(){
+ const strands={};
+ const add=(id,name,k)=>{strands[name]=strands[name]||{id,name,y:0,n:0};if(ck.marks[k]===1)strands[name].y++;if(ck.marks[k]!==undefined)strands[name].n++};
+ if(ck.type=='num')NUMC.forEach((it,i)=>add(it[0],it[1],'n'+i));else litItems().forEach(it=>add(it[0],it[1],it[4]));
+ return Object.values(strands);
+}
+function fluencyCalc(){const w=+ck.wcpm.words,e=+ck.wcpm.err;if(!w)return null;const c=Math.max(0,w-e);return{wcpm:c,acc:Math.round(c/w*100)}}
+function renderProfile(){
+ const pr=profile();
+ $('#c-prof').innerHTML=pr.map(s=>{const pc=s.n?Math.round(s.y/s.n*100):0;return `<div class="r"><span>${esc(s.name)}</span><span class="t"><i class="${s.n&&pc<60?'lo':''}" style="width:${pc}%"></i></span><span>${s.n?pc+'%':'–'}</span></div>`}).join('');
+ let extra='';const f=ck.type=='lit'?fluencyCalc():null;
+ if(f)extra=`<div class="stat"><div><div class="big">${f.wcpm}</div><div class="small">words correct per minute</div></div><div><div class="big">${f.acc}%</div><div class="small">accuracy</div></div></div><p class="note">Rules of thumb, not cut-offs: below about 95% accuracy the text is too hard to read independently, and US norms (Hasbrouck and Tindal, 2017) put typical readers of this age at about 150 words correct per minute.</p>`;
+ $('#c-extra').innerHTML=extra;
+ const recs=pr.filter(s=>s.n>=2&&s.y/s.n<.75).sort((a,b)=>a.y/a.n-b.y/b.n).map(s=>s.id);
+ if(f&&f.acc<95&&!recs.includes('decode'))recs.unshift('decode');
+ if(f&&f.acc>=95&&f.wcpm<110&&!recs.includes('fluency'))recs.push('fluency');
+ const marked=pr.reduce((t,s)=>t+s.n,0);
+ $('#c-rec').innerHTML=!marked?'<p class="muted">Mark some items to see where to start.</p>':recs.length?`<ol style="padding-left:1.2em">${[...new Set(recs)].slice(0,3).map(id=>`<li style="margin-bottom:8px"><b>${esc(P[id].n)}</b><br><button class="sm" data-run="${id}">Run this session</button></li>`).join('')}</ol><p class="note">Work on the first gap for a half-term block, then check again.</p>`:'<p>No clear gaps in the items marked so far. Talk to the teacher about stretch work or in-class support.</p>';
+}
+$('#c-items').onclick=e=>{
+ const b=e.target.closest('[data-mk]');
+ if(b){const k=b.dataset.mk,v=+b.dataset.v;if(ck.marks[k]===v)delete ck.marks[k];else ck.marks[k]=v;saveCk();
+  b.parentElement.querySelectorAll('[data-mk]').forEach(x=>x.setAttribute('aria-pressed',ck.marks[k]===+x.dataset.v));renderProfile();return}
+ const s=e.target.closest('[data-sayw]');if(s)speak(s.dataset.sayw);
+};
+$('#c-num').onclick=()=>{ck.type='num';saveCk();renderChecks()};
+$('#c-lit').onclick=()=>{ck.type='lit';saveCk();renderChecks()};
+$('#c-stu').onchange=e=>{ck.stu=e.target.value;saveCk()};
+$('#c-clear').onclick=()=>{const old=JSON.stringify(ck);ck.marks={};ck.wcpm={words:'',err:''};saveCk();renderChecks();toast('Marks cleared.',()=>{ck=JSON.parse(old);saveCk();renderChecks()})};
+$('#c-save').onclick=()=>{
+ if(!ck.stu){$('#c-msg').textContent='Choose a student first.';return}
+ const pr=profile().filter(s=>s.n);if(!pr.length){$('#c-msg').textContent='Mark some items first.';return}
+ const y=pr.reduce((t,s)=>t+s.y,0),n=pr.reduce((t,s)=>t+s.n,0);const f=ck.type=='lit'?fluencyCalc():null;
+ S.log.push({id:uid(),date:today(),stu:ck.stu,plan:ck.type=='num'?'check-num':'check-lit',score:y,total:n,mins:'',wcpm:f?f.wcpm:'',note:pr.map(s=>`${s.name} ${s.y}/${s.n}`).join('; ')});
+ save();renderTracker();$('#c-msg').textContent=`Saved to ${stuName(ck.stu)}'s record.`;
+};
+
+/* ---------- tracker ---------- */
+const planName=id=>id=='check-num'?'Numeracy check':id=='check-lit'?'Literacy check':P[id]?.n||id;
+function renderTracker(){
+ const f=$('#t-filter').value;
+ $('#t-filter').innerHTML='<option value="">All students</option>'+S.students.map(s=>`<option value="${esc(s.id)}">${esc(s.name)} · Year ${esc(s.year)}</option>`).join('');
+ $('#t-filter').value=S.students.some(s=>s.id==f)?f:'';
+ $('#t-stu').innerHTML=S.students.length?S.students.map(s=>{
+  const L=S.log.filter(l=>l.stu==s.id&&!String(l.plan).startsWith('check')).sort((a,b)=>a.date<b.date?-1:1);
+  const mins=L.reduce((t,l)=>t+(+l.mins||0),0);
+  const sc=L.filter(l=>l.total>0&&l.score!=='').slice(-10).map(l=>Math.round(l.score/l.total*100));
+  const wc=L.filter(l=>l.wcpm!==''&&l.wcpm!=null).map(l=>+l.wcpm);
+  return `<article class="card"><div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">${esc(s.name)} <span class="muted small">Year ${esc(s.year)}</span></h3>${s.sample?'<span class="tag">Sample</span>':''}</div>
+  <p class="small" style="margin:6px 0">${esc(s.needs||'')}${s.focus?`<br><b>Focus:</b> ${esc(s.focus)}`:''}</p>
+  <div class="stat" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div><div class="big" style="font-size:26px">${L.length}</div><div class="small">sessions</div></div><div><div class="big" style="font-size:26px">${Math.round(mins/60*10)/10}</div><div class="small">hours</div></div><div><div class="big" style="font-size:26px">${sc.length?sc[sc.length-1]+'%':'–'}</div><div class="small">last score</div></div></div>
+  ${sc.length?`<div class="small muted">Session scores, oldest to newest</div><div class="spark" aria-label="Scores: ${sc.join(', ')}%">${sc.map(v=>`<i style="height:${Math.max(4,v)}%" title="${v}%"></i>`).join('')}</div>`:''}
+  ${wc.length>1?`<p class="small" style="margin-top:8px"><b>Reading speed:</b> ${wc[0]} → ${wc[wc.length-1]} words correct per minute</p>`:''}
+  <div class="row" style="margin-top:10px"><button class="sm" data-sess="${esc(s.id)}">Start session</button><button class="sm r" data-delstu="${esc(s.id)}">Remove</button></div></article>`}).join(''):'<div class="card"><h3>No students yet</h3><p>Add a student on the right to start logging sessions.</p></div>';
+ const rows=S.log.filter(l=>!$('#t-filter').value||l.stu==$('#t-filter').value).sort((a,b)=>a.date<b.date?1:-1);
+ $('#t-log tbody').innerHTML=rows.length?rows.map(l=>`<tr><td>${esc(l.date)}</td><td>${esc(stuName(l.stu))}</td><td>${esc(planName(l.plan))}</td><td>${l.score!==''&&l.score!=null?esc(l.score)+'/'+esc(l.total):''}${l.wcpm?` · ${esc(l.wcpm)} wcpm`:''}</td><td>${esc(l.note)}</td><td><button class="sm r" data-dellog="${esc(l.id)}" aria-label="Delete entry">Delete</button></td></tr>`).join(''):'<tr><td colspan="6" class="muted">No sessions logged yet.</td></tr>';
+}
+$('#t-filter').onchange=renderTracker;
+$('#t-add').onsubmit=e=>{e.preventDefault();const n=$('#a-name').value.trim();if(!n)return;
+ const s={id:uid(),name:n,year:$('#a-year').value,needs:$('#a-needs').value.trim(),focus:$('#a-focus').value.trim()};
+ S.students.push(s);if(!S.ui.stu)S.ui.stu=s.id;save();e.target.reset();renderAll();toast(`Added ${n}.`)};
+document.addEventListener('click',e=>{
+ const d=e.target.closest('[data-dellog]');
+ if(d){const i=S.log.findIndex(l=>l.id==d.dataset.dellog);if(i<0)return;const [rm]=S.log.splice(i,1);save();renderTracker();toast('Entry deleted.',()=>{S.log.push(rm);save();renderTracker()});return}
+ const ds=e.target.closest('[data-delstu]');
+ if(ds){const id=ds.dataset.delstu;const st=S.students.find(s=>s.id==id);const logs=S.log.filter(l=>l.stu==id);
+  S.students=S.students.filter(s=>s.id!=id);S.log=S.log.filter(l=>l.stu!=id);if(S.ui.stu==id)S.ui.stu='';save();renderAll();
+  toast(`Removed ${st.name} and ${logs.length} entries.`,()=>{S.students.push(st);S.log.push(...logs);save();renderAll()});return}
+ const ss=e.target.closest('[data-sess]');
+ if(ss){S.ui.stu=ss.dataset.sess;save();location.hash='session';renderSession();scrollTo(0,0)}
+});
+const csvq=v=>`"${String(v??'').replace(/"/g,'""')}"`;
+$('#t-csv').onclick=()=>copy(['Date,Student,Year,Session,Score,Out of,Minutes,WCPM,Note',...S.log.slice().sort((a,b)=>a.date<b.date?-1:1).map(l=>{const s=S.students.find(x=>x.id==l.stu)||{};return[l.date,s.name,s.year,planName(l.plan),l.score,l.total,l.mins,l.wcpm,l.note].map(csvq).join(',')})].join('\n'),'Log copied as CSV: paste it into a spreadsheet.');
+$('#t-json').onclick=()=>copy(JSON.stringify({app:'lsa-toolkit',v:1,students:S.students,log:S.log}),'Backup copied. Paste it into a document your school approves.');
+$('#t-restore').onclick=()=>{
+ let d;try{d=JSON.parse($('#t-in').value)}catch(e){$('#t-msg').textContent='That is not a backup from this toolkit.';return}
+ if(!d||!Array.isArray(d.students)||!Array.isArray(d.log)){$('#t-msg').textContent='That is not a backup from this toolkit.';return}
+ const old={students:S.students,log:S.log};S.students=d.students;S.log=d.log;save();renderAll();$('#t-in').value='';$('#t-msg').textContent=`Restored ${d.students.length} students and ${d.log.length} entries.`;
+ toast('Backup restored.',()=>{S.students=old.students;S.log=old.log;save();renderAll()});
+};
+$('#t-samples').onclick=()=>{const old={students:S.students,log:S.log};S.students=S.students.filter(s=>!s.sample);S.log=S.log.filter(l=>!l.sample);
+ if(!S.students.some(s=>s.id==S.ui.stu))S.ui.stu=S.students[0]?.id||'';save();renderAll();toast('Sample data removed.',()=>{S.students=old.students;S.log=old.log;save();renderAll()})};
+
+/* ---------- strategies content ---------- */
+const LAD=[['Self-scaffolding','The student plans, monitors and checks their own work. You watch and wait.','Give them time. Say nothing yet.'],
+['Prompting','A general nudge to use what they already know, without pointing to the answer.','What do you need to do first? What could help you?'],
+['Clueing','A small, specific hint that points towards the right strategy.','Look at the last two letters. Could a bar model help here?'],
+['Modelling','You show how to do a similar example while the student watches, then they try theirs.','Watch me do this one, then you do the next.'],
+['Correcting','You give the answer. Use it rarely, and follow it with a similar question they try alone.','It is 56. Now try 8 × 7 on your own.']];
+$('#ladder').innerHTML=LAD.map((x,i)=>`<div style="background:${['#1b7f4b','#1c4fa0','#3a74d0','#b8860b','#d62839'][i]};margin-left:${i*4}%"><b>${x[0]}</b><br><span class="small">${esc(x[1])}</span><br><i class="small">“${esc(x[2])}”</i></div>`).join('');
+const NEEDS=[['Dyslexia and literacy difficulties',['Short, structured, cumulative sessions with lots of review.','Pre-teach key words; give printed notes instead of copying from the board.','Read texts aloud in lessons when reading isn\'t the skill being assessed.','Allow extra time to process and respond.','Never ask them to read aloud cold in front of the class.','Coloured overlays: the research evidence is weak, but offer one if the student finds it more comfortable.']],
+['Maths difficulties and dyscalculia',['Go from concrete to pictures to numbers: counters, bar models, number lines.','Small steps, revisited often; check what they already know first.','Provide a multiplication grid in class so recall doesn\'t block reasoning.','Ask them to explain what they did; listen for the misconception.','Watch for maths anxiety: build early success and keep timing private.']],
+['English as an additional language',['A new arrival\'s English level is not their ability: keep the thinking challenging.','Use visuals, gestures, diagrams and real objects.','Give sentence frames for talk and writing (I think … because …).','Let them use their first language and a bilingual dictionary to grasp concepts.','Talk before writing: rehearse sentences out loud.','Don\'t assume a special educational need. Raise concerns with the EAL lead and SENCo.']],
+['Attention difficulties and ADHD',['Break work into short chunks, each with a clear end point.','Give one instruction at a time; a written checklist helps.','Use a visible timer and build in movement breaks.','Sit away from doors and windows, with your back to the distraction.','Notice and praise focus as it happens.']],
+['Autism',['Predictable routines: show the session plan at the start.','Use clear, literal language and avoid sarcasm or idioms.','Warn about changes in advance.','Don\'t insist on eye contact as a sign of listening.','Check understanding with specific questions, not "Do you understand?"']],
+['Low confidence and anxiety',['Start each session with something they will get right.','Praise effort and strategy specifically: "You checked with the inverse. That\'s why it\'s right."','Treat mistakes as information: "Interesting, let\'s see where that came from."','Give feedback privately, not across the room.','Show progress over time with the tracker.']]];
+$('#needs').innerHTML=NEEDS.map(([h,l])=>`<div class="card"><h4>${esc(h)}</h4><ul class="small" style="padding-left:1.2em;margin:0">${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+const PHR=[['Opening up thinking',['What do you already know about this?','How did you get that?','Can you show me another way?','What would you do first?']],
+['Instead of "Do you understand?"',['Tell me the first step in your own words.','Which bit is the trickiest?','Show me on your whiteboard.','Teach it back to me.']],
+['Building independence',['What could you use to help? Your word mat? Your notes?','Try it first and I\'ll come back in two minutes.','Check it yourself: does it make sense?','What would you do if I weren\'t here?']],
+['Feedback that helps',['You\'ve got the method right; check the second column.','Two of these are wrong: can you find them?','That sentence is clear. Now add a reason with because.','Say it again, but better.']]];
+$('#phrases').innerHTML=PHR.map(([h,l])=>`<div class="card"><h4>${esc(h)}</h4><ul class="small" style="padding-left:1.2em;margin:0">${l.map(x=>`<li>“${esc(x)}”</li>`).join('')}</ul></div>`).join('');
+
+/* ---------- routing ---------- */
+const VIEWS=['session','checks','practice','literacy','numeracy','strategies','tracker'];
+function route(){
+ const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'session';
+ $$('main section').forEach(s=>s.classList.toggle('on',s.id=='v-'+v));
+ $$('#nav a').forEach(a=>{if(a.getAttribute('href')=='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+}
+function renderAll(){renderSession();renderChecks();renderTracker()}
+window.addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+if(!S.ui.stu&&S.students[0])S.ui.stu=S.students[0].id;
+renderChips();newP();renderAll();route();
+}
+</script>
+</body>
+</html>

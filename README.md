@@ -19,6 +19,7 @@ and teachers. It summarises, with links to the originals:
 | `site/` | The page template, styles and script |
 | `scripts/build.mjs` | Validates the entries and builds the site |
 | `docs/index.html` | The built site: one self-contained file |
+| `docs/lsa-toolkit.html` | LSA/TA literacy and numeracy toolkit: session plans, diagnostic checks, practice generators, strategies and a progress tracker (standalone, edit directly) |
 
 ## Using it
 

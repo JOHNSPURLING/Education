@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LSA literacy and numeracy toolkit</title>
-<meta name="claude:search" content="A toolkit for learning support assistants and teaching assistants running literacy and numeracy catch-up with secondary students. Pick a student and a 25-minute session plan with a timed script, generate fresh practice questions with answers, run short diagnostic checks, and log progress in a simple tracker. Styled like a school exercise book: blue cover band, ruled paper and a red margin line.">
+<meta name="claude:search" content="A toolkit for learning support assistants and teaching assistants running literacy and numeracy catch-up with secondary students. Pick a student and a 25-minute session plan with a timed script, generate fresh practice questions with answers, run short diagnostic checks, and log progress in a simple tracker that saves to and opens from a CSV file. Styled like a school exercise book: blue cover band, ruled paper and a red margin line.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Lexend:wght@500;700&display=swap" rel="stylesheet">
@@ -90,6 +90,9 @@ ol.qs .a{display:none;color:var(--ok);font-weight:700;margin-left:6px}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
 .scroll{overflow-x:auto}
+label.btnlike{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--cover);background:var(--paper);cursor:pointer;font-size:16px}
+label.btnlike:focus-within{outline:3px solid var(--red);outline-offset:2px}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
 details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--card)}
 summary{cursor:pointer;font-weight:700;min-height:32px}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:12px;display:none;gap:10px;align-items:center;z-index:30}
@@ -283,7 +286,7 @@ footer a{color:#fff}
 <!-- TRACKER -->
 <section id="v-tracker" class="band"><div class="wrap">
  <h2>Progress tracker</h2>
- <p class="intro small">Records stay in this browser on this device only and are never sent anywhere. Use initials, not full names, and follow your school's data protection policy. Copy a backup regularly and keep it somewhere your school approves.</p>
+ <p class="intro small">Records are kept in this browser on this device and are never sent anywhere. Use initials, not full names, and follow your school's data protection policy. Use Save to file after each session so your records are always on your computer, and keep the file somewhere your school approves.</p>
  <div class="grid2">
   <div>
    <div id="t-stu" class="cards" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))"></div>
@@ -303,10 +306,16 @@ footer a{color:#fff}
     <button class="p" style="margin-top:12px" type="submit">Add student</button>
    </form>
    <div class="card">
-    <h3>Backup and export</h3>
-    <div class="row"><button id="t-csv">Copy log as CSV</button><button id="t-json">Copy backup</button></div>
-    <label style="margin-top:12px">Restore: paste a backup here<textarea id="t-in"></textarea></label>
-    <div class="row" style="margin-top:8px"><button id="t-restore">Restore backup</button><button class="r" id="t-samples">Remove sample data</button></div>
+    <h3>Save to a file</h3>
+    <p class="small" id="t-status"></p>
+    <div class="row"><button class="p" id="t-save">Save to file (CSV)</button><label class="btnlike" for="t-file">Open a saved file</label><input type="file" id="t-file" accept=".csv,text/csv" class="vh"></div>
+    <p class="note">The file holds every student and session. It opens in Excel or Google Sheets, and you can open it here on any computer to carry on. Opening a file adds its records to what is already here; nothing is lost, and anything in both is updated to the file's version.</p>
+    <details style="margin-top:10px"><summary>Copy and paste instead</summary>
+     <div class="row" style="margin-top:8px"><button class="sm" id="t-copy">Copy records</button></div>
+     <label style="margin-top:8px">Or paste records copied earlier<textarea id="t-in"></textarea></label>
+     <div class="row" style="margin-top:8px"><button class="sm" id="t-restore">Load pasted records</button></div>
+    </details>
+    <div class="row" style="margin-top:12px"><button class="r" id="t-samples">Remove sample data</button></div>
     <div class="small muted" id="t-msg"></div>
    </div>
   </div>
@@ -620,7 +629,7 @@ if(!S||!Array.isArray(S.students)){
   S.log.push({id:uid(),date:day,stu:b,plan:'frac',score:3+Math.min(i,4),total:8,mins:25,wcpm:'',note:i==5?'Uses the bar model without prompting. Next: non-unit fractions.':'',sample:true})});
 }
 S.ui=Object.assign({plan:'decode',stu:'',lvl:'2',gen:'tables'},S.ui||{});
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(typeof fileStatus=='function')fileStatus()}
 const stuName=id=>{const s=S.students.find(s=>s.id==id);return s?`${s.name} (Y${s.year})`:'(removed)'};
 
 let undoFn=null,toastT;
@@ -702,7 +711,7 @@ $('#p-copy').onclick=()=>{
 function copy(t,msg){
  if(navigator.clipboard?.writeText)navigator.clipboard.writeText(t).then(()=>toast(msg),()=>fallbackCopy(t));else fallbackCopy(t);
 }
-function fallbackCopy(t){$('#t-in').value=t;location.hash='tracker';toast('Copy was blocked: the text is in the box under Backup and export.')}
+function fallbackCopy(t){$('#t-in').value=t;$('#t-in').closest('details').open=true;location.hash='tracker';toast('Copy was blocked: the text is in the box under Save to a file.')}
 let pt={iv:null,left:60};
 const ptShow=()=>$('#p-time').textContent=`${Math.floor(pt.left/60)}:${pad(pt.left%60)}`;
 $$('[data-t]').forEach(b=>b.onclick=()=>{clearInterval(pt.iv);pt.left=+b.dataset.t;ptShow();pt.iv=setInterval(()=>{pt.left--;ptShow();if(pt.left<=0){clearInterval(pt.iv);toast('Time! Count up the correct answers.')}},1000)});
@@ -856,15 +865,76 @@ document.addEventListener('click',e=>{
  const ss=e.target.closest('[data-sess]');
  if(ss){S.ui.stu=ss.dataset.sess;save();location.hash='session';renderSession();scrollTo(0,0)}
 });
-const csvq=v=>`"${String(v??'').replace(/"/g,'""')}"`;
-$('#t-csv').onclick=()=>copy(['Date,Student,Year,Session,Score,Out of,Minutes,WCPM,Note',...S.log.slice().sort((a,b)=>a.date<b.date?-1:1).map(l=>{const s=S.students.find(x=>x.id==l.stu)||{};return[l.date,s.name,s.year,planName(l.plan),l.score,l.total,l.mins,l.wcpm,l.note].map(csvq).join(',')})].join('\n'),'Log copied as CSV: paste it into a spreadsheet.');
-$('#t-json').onclick=()=>copy(JSON.stringify({app:'lsa-toolkit',v:1,students:S.students,log:S.log}),'Backup copied. Paste it into a document your school approves.');
-$('#t-restore').onclick=()=>{
- let d;try{d=JSON.parse($('#t-in').value)}catch(e){$('#t-msg').textContent='That is not a backup from this toolkit.';return}
- if(!d||!Array.isArray(d.students)||!Array.isArray(d.log)){$('#t-msg').textContent='That is not a backup from this toolkit.';return}
- const old={students:S.students,log:S.log};S.students=d.students;S.log=d.log;save();renderAll();$('#t-in').value='';$('#t-msg').textContent=`Restored ${d.students.length} students and ${d.log.length} entries.`;
- toast('Backup restored.',()=>{S.students=old.students;S.log=old.log;save();renderAll()});
+/* ---------- save to / open from a CSV file ---------- */
+let dl=null;
+if(window.claude?.use) window.claude.use('downloads').then(d=>{dl=d}).catch(()=>{});
+const COLS=['Record','ID','Date','Student ID','Initials','Year','Needs','Focus','Session','Plan code','Score','Out of','Minutes','WCPM','Note','Sample'];
+const cell=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return /[",\n\r]/.test(v)||v!==v.trim()?`"${v.replace(/"/g,'""')}"`:v};
+const uncell=v=>/^'[=+\-@]/.test(v)?v.slice(1):v;
+function toCSV(){
+ const rows=[COLS];
+ S.students.forEach(s=>rows.push(['Student',s.id,'',s.id,s.name,s.year,s.needs,s.focus,'','','','','','','',s.sample?'yes':'']));
+ S.log.slice().sort((a,b)=>a.date<b.date?-1:1).forEach(l=>{const s=S.students.find(x=>x.id==l.stu)||{};
+  rows.push(['Session',l.id,l.date,l.stu,s.name,s.year,'','',planName(l.plan),l.plan,l.score,l.total,l.mins,l.wcpm,l.note,l.sample?'yes':''])});
+ return '﻿'+rows.map(r=>r.map(cell).join(',')).join('\r\n')+'\r\n';
+}
+function parseCSV(t){
+ t=t.replace(/^﻿/,'');const rows=[];let row=[],f='',q=false;
+ for(let i=0;i<t.length;i++){const c=t[i];
+  if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
+  else if(c=='"')q=true;else if(c==','){row.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;row.push(f);rows.push(row);row=[];f=''}else f+=c}
+ if(f!==''||row.length){row.push(f);rows.push(row)}
+ return rows.filter(r=>r.some(x=>x.trim()!==''));
+}
+function importCSV(t){
+ const rows=parseCSV(t);if(!rows.length)throw new Error('empty');
+ const h=rows[0].map(x=>x.trim());const ix=k=>h.indexOf(k);
+ if(ix('Record')<0||ix('ID')<0)throw new Error('format');
+ const g=(r,k)=>{const i=ix(k);return i<0?'':uncell((r[i]??'').trim())};
+ const old={students:JSON.parse(JSON.stringify(S.students)),log:JSON.parse(JSON.stringify(S.log))};
+ let ns=0,nl=0,up=0;
+ rows.slice(1).forEach(r=>{
+  const type=g(r,'Record').toLowerCase(),id=g(r,'ID')||uid();
+  if(type=='student'){const o={id,name:g(r,'Initials'),year:g(r,'Year'),needs:g(r,'Needs'),focus:g(r,'Focus')};if(g(r,'Sample'))o.sample=true;
+   const i=S.students.findIndex(s=>s.id==id);if(i<0){S.students.push(o);ns++}else{S.students[i]=o;up++}}
+  else if(type=='session'){const o={id,date:g(r,'Date'),stu:g(r,'Student ID'),plan:g(r,'Plan code')||g(r,'Session'),score:g(r,'Score'),total:g(r,'Out of'),mins:g(r,'Minutes'),wcpm:g(r,'WCPM'),note:g(r,'Note')};if(g(r,'Sample'))o.sample=true;
+   if(o.stu&&!S.students.some(s=>s.id==o.stu)){const st={id:o.stu,name:g(r,'Initials')||'?',year:g(r,'Year'),needs:'',focus:''};S.students.push(st);ns++}
+   const i=S.log.findIndex(l=>l.id==id);if(i<0){S.log.push(o);nl++}else{S.log[i]=o;up++}}
+ });
+ if(!S.students.some(s=>s.id==S.ui.stu))S.ui.stu=S.students[0]?.id||'';
+ save();renderAll();
+ return {ns,nl,up,old};
+}
+function sig(){const t=JSON.stringify([S.students,S.log]);let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return h}
+function fileStatus(){
+ const el=$('#t-status');if(!el)return;
+ if(!S.ui.fileAt){el.textContent='Records are kept in this browser. Save them to a file so they are always on your computer.';return}
+ el.textContent=sig()==S.ui.fileSig?`Saved to a file on ${S.ui.fileAt}. No changes since.`:`Last saved to a file on ${S.ui.fileAt}. There are changes since then: save again to keep them.`;
+}
+function markSaved(){S.ui.fileAt=new Date().toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'});S.ui.fileSig=sig();save()}
+$('#t-save').onclick=async()=>{
+ const name=`lsa-toolkit-records-${today()}.csv`,data=toCSV();
+ if(dl){
+  try{await dl.save({filename:name,data});markSaved();toast('Saved. Look in your Downloads folder, or wherever you chose.')}
+  catch(e){const c=e?.code;toast(c=='declined'?'Not saved.':c=='rate_limited'?'A save is already waiting for you to confirm.':c=='host_unavailable'?'This app cannot save files: open the toolkit in a web browser on a computer.':'Saving a file is not available here: use Copy and paste instead.')}
+  return;
+ }
+ if(window.showSaveFilePicker){
+  try{const fh=await window.showSaveFilePicker({suggestedName:name,types:[{description:'CSV file',accept:{'text/csv':['.csv']}}]});const w=await fh.createWritable();await w.write(data);await w.close();markSaved();toast('Saved to '+fh.name+'.');return}
+  catch(e){if(e&&e.name=='AbortError'){toast('Not saved.');return}}
+ }
+ try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/csv'}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);markSaved();toast('Saved. Look in your Downloads folder.')}
+ catch(e){toast('Saving a file is not available here: use Copy and paste instead.')}
 };
+function doImport(text,src){
+ try{const r=importCSV(text);
+  $('#t-msg').textContent=`Opened ${src}: ${r.ns} new students, ${r.nl} new sessions, ${r.up} updated.`;
+  toast('Records loaded.',()=>{S.students=r.old.students;S.log=r.old.log;save();renderAll();$('#t-msg').textContent='Undone.'});return true}
+ catch(e){$('#t-msg').textContent='That file is not a records file from this toolkit. Choose a file made with Save to file.';return false}
+}
+$('#t-file').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>doImport(t,f.name)).finally(()=>{e.target.value=''})};
+$('#t-copy').onclick=()=>copy(toCSV().replace(/^﻿/,''),'Records copied. Paste them into a document or spreadsheet.');
+$('#t-restore').onclick=()=>{if(doImport($('#t-in').value,'pasted records'))$('#t-in').value=''};
 $('#t-samples').onclick=()=>{const old={students:S.students,log:S.log};S.students=S.students.filter(s=>!s.sample);S.log=S.log.filter(l=>!l.sample);
  if(!S.students.some(s=>s.id==S.ui.stu))S.ui.stu=S.students[0]?.id||'';save();renderAll();toast('Sample data removed.',()=>{S.students=old.students;S.log=old.log;save();renderAll()})};
 
@@ -898,7 +968,7 @@ function route(){
 function renderAll(){renderSession();renderChecks();renderTracker()}
 window.addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 if(!S.ui.stu&&S.students[0])S.ui.stu=S.students[0].id;
-renderChips();newP();renderAll();route();
+renderChips();newP();renderAll();route();fileStatus();
 }
 </script>
 </body>

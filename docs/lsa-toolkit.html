@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Next Step toolkit</title>
-<meta name="claude:search" content="Next Step, a literacy and numeracy toolkit for learning support assistants and teaching assistants working with secondary students. Run timed 25-minute session plans, generate practice questions, run diagnostic checks, use live maths and word tools, and track progress with stickers, saved to a CSV file. Bright 80s neon header and backgrounds with glowing doodles and particles around calm pastel panels and dyslexia-friendly fonts.">
+<meta name="claude:search" content="Next Step, a literacy and numeracy toolkit for learning support assistants and teaching assistants working with secondary students. Run timed 25-minute session plans, generate practice questions, run diagnostic checks, use live maths and word tools including a thermometer number line, print question sheets with a matching answer copy for the assistant, and track progress with stickers, saved to a CSV file. Bright 80s neon header and backgrounds with glowing doodles and particles around calm pastel panels and dyslexia-friendly fonts.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Lexend:wght@500;600;700&display=swap" rel="stylesheet">
@@ -143,7 +143,6 @@ summary{cursor:pointer;font-weight:700;min-height:32px}
 .pvc span.z{color:var(--mute)}
 .pvc span.pop{animation:pop .3s ease-out}@keyframes pop{from{transform:scale(1.5);color:var(--pink)}}
 .sum{font:700 20px Lexend,sans-serif;margin:6px 0 0}
-#nl-svg{display:block;width:100%;height:160px}
 .bm{display:flex;height:64px;border:2px solid var(--ink);border-radius:10px;overflow:hidden;margin:34px 0 10px;position:relative;background:var(--paper)}
 .bm i{flex:1;display:grid;place-items:center;font:700 18px Lexend,sans-serif;font-style:normal;border-right:2px solid var(--ink)}.bm i:last-child{border-right:0}
 .bm i.on{background:#0f7c8a;color:#fff}
@@ -153,6 +152,32 @@ summary{cursor:pointer;font-weight:700;min-height:32px}
 .wb .chips button[aria-pressed=true]{background:var(--pink);color:var(--night);border-color:var(--pink)}
 .wb .word{font:700 clamp(28px,4vw,42px) Lexend,sans-serif;overflow-wrap:anywhere}
 .note{font-size:14px;color:var(--mute);margin-top:8px}
+.thermo{display:flex;gap:14px;align-items:stretch;height:420px}
+.thermo .th-svg{width:150px;flex:none;height:100%;cursor:pointer}
+.thermo .th-svg svg{display:block;width:100%;height:100%}
+.thermo .th-c{display:grid;gap:8px;align-content:center;grid-template-columns:repeat(2,max-content)}
+.thermo .th-c>p{grid-column:1/-1}
+.th-btn{display:inline-flex;align-items:center;gap:8px;font:700 16px Lexend,sans-serif;white-space:nowrap}
+.th-btn b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#fff;font-size:20px;line-height:1}
+.th-btn.up{border-color:#d62839}.th-btn.up b{background:#d62839}
+.th-btn.dn{border-color:#1c4fa0}.th-btn.dn b{background:#1c4fa0}
+.th-sum{font:700 19px Lexend,sans-serif;margin:4px 0 0;min-height:1.3em}
+.th-tip{font-size:14px;color:var(--mute);margin:0;max-width:22ch}
+@media(max-width:520px){.thermo{gap:10px}.thermo .th-svg{width:112px}.thermo .th-c{grid-template-columns:minmax(0,1fr)}.th-btn{font-size:15px;padding:8px 10px}}
+#sv-th{flex:none;padding:18px 20px 18px 0;height:auto}
+#sv-th[hidden],#p-thc[hidden],#s-thc[hidden]{display:none}
+#sv-th .th-tip{color:#444}#sv .th-btn.up{border-color:#d62839}#sv .th-btn.dn{border-color:#1c4fa0}#sv .th-clr{border-color:#14213d}
+#sv-panel.th-on .stamp{right:auto;left:5%}
+@media(max-width:760px){#sv-panel{flex-direction:column}#sv-th{height:300px;padding:0 12px 12px}#sv-th .th-c{grid-template-columns:max-content}#sv-th [data-d="5"],#sv-th [data-d="-5"],#sv-th .th-tip{display:none}#sv-th .th-svg{width:120px}}
+#pr{position:fixed;inset:0;z-index:25;background:rgba(26,6,51,.72);display:grid;place-items:center;padding:16px}
+#pr[hidden]{display:none}
+.pr-box{background:var(--paper);color:var(--ink);border-radius:20px;padding:20px;max-width:1040px;width:100%;max-height:100%;overflow:auto;box-shadow:0 0 0 3px var(--pink),0 0 30px rgba(255,43,214,.5)}
+.pr-sum{font:600 17px Lexend,sans-serif;margin:12px 0 0}
+.pr-prev{display:flex;flex-wrap:wrap;gap:16px;margin:12px 0;padding:14px;background:var(--card);border-radius:12px}
+.pr-prev .pv{flex:none;position:relative;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.25);border-radius:4px}
+#pr-m{position:absolute;left:-10000px;top:0;visibility:hidden}
+#pr-out{display:none}
+@media print{@page{size:A4;margin:0}body{background:#fff!important}body>*:not(#pr-out){display:none!important}#pr-out{display:block!important}#pr-out .pg{height:296mm;break-after:page}#pr-out .pg:last-child{break-after:auto}}
 .big{font-family:Lexend,sans-serif;font-size:36px;font-weight:700;line-height:1}
 .stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin:12px 0}
 .stat div{background:var(--card);border-radius:12px;padding:12px;border:1px solid var(--line)}
@@ -222,9 +247,10 @@ footer a{color:#fff}
    <div class="card" id="s-practice">
     <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px">
      <h3 style="margin:0">Practice for this session</h3>
-     <div class="row"><button class="sm" id="s-new">New set</button><button class="sm" id="s-ans" aria-pressed="false">Answers</button><button class="sm" id="s-sv">Student view</button></div>
+     <div class="row"><button class="sm" id="s-new">New set</button><button class="sm" id="s-ans" aria-pressed="false">Answers</button><button class="sm" id="s-sv">Student view</button><button class="sm" id="s-print">Print</button></div>
     </div>
     <ol class="qs" id="s-qs"></ol>
+    <div id="s-thc" style="margin-top:14px" hidden><h4>Thermometer number line</h4><p class="note" style="margin:0 0 8px">Tap a number to start, then go up (+) or down (−).</p><div id="s-th" class="thermo"></div></div>
    </div>
    <form class="card" id="s-log">
     <h3>Log this session</h3>
@@ -275,13 +301,18 @@ footer a{color:#fff}
     <label>Questions<select id="p-n"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></label>
    </div>
    <div class="row" style="margin-top:12px">
-    <button class="p" id="p-new">New set</button><button id="p-ans" aria-pressed="false">Answers</button><button id="p-sv">Student view</button><button id="p-copy">Copy</button>
+    <button class="p" id="p-new">New set</button><button id="p-ans" aria-pressed="false">Answers</button><button id="p-sv">Student view</button><button id="p-print">Print sheets</button><button id="p-copy">Copy</button>
    </div>
    <div class="card" style="margin-top:18px">
     <h4>Sprint timer</h4>
     <div class="row" style="align-items:center"><div class="timer" id="p-time" style="font-size:40px">1:00</div>
      <button class="sm" data-t="60">1 min</button><button class="sm" data-t="120">2 min</button><button class="sm" data-t="300">5 min</button><button class="sm" id="p-stop">Stop</button></div>
     <p class="note">Students race their own last score, never each other.</p>
+   </div>
+   <div class="card" id="p-thc" style="margin-top:18px" hidden>
+    <h4>Thermometer number line</h4>
+    <p class="note" style="margin:0 0 8px">For the negative number questions. Tap a number to start, then go up (+, warmer) or down (−, colder).</p>
+    <div id="p-th" class="thermo"></div>
    </div>
   </div>
   <div class="paper"><h3 id="p-title"></h3><p class="small muted" id="p-hint"></p><ol class="qs" id="p-qs"></ol></div>
@@ -301,11 +332,10 @@ footer a{color:#fff}
    <p class="sum" id="pv-sum" aria-live="polite"></p>
   </div>
   <div class="tool num">
-   <span class="tag n">Numeracy</span><h3>Number line</h3>
-   <p class="small">Start at a temperature, then warm up or cool down. Watch the jump.</p>
-   <div class="row"><label>Start (°C)<input id="nl-in" type="number" min="-10" max="10" value="-2" style="width:6em"></label><button id="nl-dn" class="p">Colder −1</button><button id="nl-up" class="p">Warmer +1</button><button id="nl-r">Reset</button></div>
-   <svg id="nl-svg" role="img" aria-label="Number line"></svg>
-   <p class="sum" id="nl-sum" aria-live="polite"></p>
+   <span class="tag n">Numeracy</span><h3>Thermometer number line</h3>
+   <p class="small">Tap a number to start. Going up is + (warmer), going down is − (colder). The arrow shows the jump.</p>
+   <label style="margin-bottom:10px">Scale<select id="nl-rng"><option value="10">−10 to 10</option><option value="15">−15 to 15</option><option value="20">−20 to 20</option></select></label>
+   <div id="nl-th" class="thermo" style="height:460px"></div>
   </div>
   <div class="tool num">
    <span class="tag n">Numeracy</span><h3>Bar model</h3>
@@ -444,10 +474,23 @@ footer a{color:#fff}
   </div>
   <div class="row"><button id="sv-sm" aria-label="Smaller text">A−</button><button id="sv-lg" aria-label="Larger text">A+</button><button id="sv-x">Close</button></div>
  </div>
- <div id="sv-panel"><div class="q" id="sv-q"></div><div id="sv-stamp"></div></div>
+ <div id="sv-panel"><div class="q" id="sv-q"></div><div id="sv-th" class="thermo" hidden></div><div id="sv-stamp"></div></div>
  <div class="row"><button id="sv-prev">Previous</button><button id="sv-say">Read aloud</button><button id="sv-show">Show answer</button><button id="sv-ok" class="ok">Got it ✓</button><button id="sv-no">Not yet</button><button id="sv-next" class="nx">Next</button></div>
  <p id="sv-n"></p>
 </div>
+<div id="pr" role="dialog" aria-modal="true" aria-labelledby="pr-h" hidden>
+ <div class="pr-box">
+  <div class="row" style="justify-content:space-between;align-items:center"><h2 id="pr-h" style="margin:0">Print sheets</h2><button id="pr-x">Close</button></div>
+  <p class="small" style="margin-top:10px">Each student gets a question sheet. You get a matching copy with the questions and the answers, to prompt and mark with. Sheets share a page of A4 where they fit, so you use less paper.</p>
+  <div class="row"><label>Students in the group<select id="pr-n"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+  <label>Layout<select id="pr-mode"><option value="save">Save paper (recommended)</option><option value="full">A full page for each sheet</option></select></label></div>
+  <p id="pr-sum" class="pr-sum" aria-live="polite"></p>
+  <div id="pr-prev" class="pr-prev" aria-label="Preview of the printed pages"></div>
+  <div class="row" style="align-items:center"><button class="p" id="pr-go">Print</button><span class="note" id="pr-note" style="margin:0"></span></div>
+ </div>
+</div>
+<div id="pr-m" aria-hidden="true"></div>
+<div id="pr-out"></div>
 <div id="toast" role="status"><span id="toast-t"></span><button id="toast-u" class="sm">Undo</button></div>
 
 <script>
@@ -463,6 +506,52 @@ const gbp=n=>'£'+Number(n).toFixed(2);
 const pad=n=>String(n).padStart(2,'0');
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
 const neg=n=>n<0?'−'+Math.abs(n):String(n);
+const withNL=(q,...ns)=>{q.nl=[Math.min(-10,Math.min(...ns)-1),Math.max(10,Math.max(...ns)+1)];return q};
+
+/* ---------- thermometer number line ---------- */
+const UPA='<svg width="13" height="16" viewBox="0 0 13 16" aria-hidden="true"><path d="M6.5 15V2M1.5 7l5-5 5 5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const DNA='<svg width="13" height="16" viewBox="0 0 13 16" aria-hidden="true"><path d="M6.5 1v13M1.5 9l5 5 5-5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function thermoSVG(o){
+ const lo=o.lo,hi=o.hi,W=o.W||150,H=Math.max(o.H||420,180),f=o.f||14,id=o.id||'t',ink='#14213d';
+ const bh=Math.round(f*2),tw=Math.round(W*.15),cx=Math.round(W*.4),br=Math.round(tw*.95);
+ const yT=bh+f*1.4,yB=H-bh-br*2.3-f*.5,k=(yB-yT)/(hi-lo),Y=n=>yT+(hi-n)*k;
+ const step=[1,2,5,10,20].find(v=>v*k>=f*1.45)||50,tx=cx-tw/2,tt=yT-f*.7,tb=yB+br*.5,cy=tb+br*.8;
+ const badge=(y,up)=>{const c=up?'#d62839':'#1c4fa0',ax=bh*1.18,m=y+bh/2;
+  return`<rect x="1" y="${y}" width="${W-2}" height="${bh}" rx="${bh/2}" fill="${c}"/><text x="${bh*.52}" y="${m+f*.45}" font-size="${f*1.35}" font-weight="700" fill="#fff" text-anchor="middle">${up?'+':'−'}</text><path d="M${ax} ${m+(up?1:-1)*f*.5}V${m-(up?1:-1)*f*.5}M${ax-f*.36} ${m-(up?1:-1)*f*.12}L${ax} ${m-(up?1:-1)*f*.5}L${ax+f*.36} ${m-(up?1:-1)*f*.12}" stroke="#fff" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="${bh*1.6}" y="${m+f*.36}" font-size="${f}" font-weight="700" fill="#fff">${up?'warmer':'colder'}</text>`};
+ let g=`<clipPath id="${id}c"><rect x="${tx}" y="${tt}" width="${tw}" height="${tb-tt}" rx="${tw/2}"/></clipPath>`;
+ g+=`<g clip-path="url(#${id}c)"><rect x="${tx}" y="${tt}" width="${tw}" height="${Y(0)-tt}" fill="#ffd9d2"/><rect x="${tx}" y="${Y(0)}" width="${tw}" height="${tb-Y(0)}" fill="#d6e6ff"/>`;
+ const live=!o.print&&o.now!=null;
+ if(live)g+=`<rect x="${cx-tw*.22}" y="${Y(o.now)}" width="${tw*.44}" height="${tb-Y(o.now)}" fill="#e0412f"/>`;
+ g+=`</g><rect x="${tx}" y="${tt}" width="${tw}" height="${tb-tt}" rx="${tw/2}" fill="none" stroke="${ink}" stroke-width="2.5"/>`;
+ g+=`<circle cx="${cx}" cy="${cy}" r="${br}" fill="${o.print?'#fff':live?'#e0412f':'#f6c3ba'}" stroke="${ink}" stroke-width="2.5"/>`;
+ if(live)g+=`<rect x="${cx-tw*.22}" y="${tb-4}" width="${tw*.44}" height="${cy-tb+4}" fill="#e0412f"/>`;
+ g+=`<line x1="${tx}" x2="${tx+tw}" y1="${Y(0)}" y2="${Y(0)}" stroke="${ink}" stroke-width="2.5"/>`;
+ for(let n=lo;n<=hi;n++){const y=Y(n),maj=n%step==0,z=n==0,len=z?18:maj?12:6;
+  g+=`<line x1="${tx+tw}" x2="${tx+tw+len}" y1="${y}" y2="${y}" stroke="${ink}" stroke-width="${z?3:maj?2:1.2}"/>`;
+  if(maj)g+=`<text x="${tx+tw+len+4}" y="${y+f*.36}" font-size="${z?f*1.15:f}" font-weight="${z?700:600}" fill="${n>0?'#a3172a':n<0?'#163f80':ink}">${neg(n)}</text>`}
+ if(o.s!=null&&o.now!=null){const y1=Y(o.s);
+  if(o.now!=o.s){const y2=Y(o.now),up=o.now>o.s,c=up?'#d62839':'#1c4fa0',ax=tx-10,d=o.now-o.s,e=up?9:-9;
+   g+=`<line x1="${ax}" x2="${ax}" y1="${y1}" y2="${y2}" stroke="${c}" stroke-width="3.5" stroke-linecap="round"/><path d="M${ax-6} ${y2+e}L${ax} ${y2}L${ax+6} ${y2+e}" stroke="${c}" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="${ax-8}" y="${(y1+y2)/2+f*.36}" text-anchor="end" font-size="${f*1.1}" font-weight="700" fill="${c}">${d>0?'+':'−'}${Math.abs(d)}</text>`}
+  g+=`<circle cx="${cx}" cy="${y1}" r="${tw*.3}" fill="#fff" stroke="${ink}" stroke-width="2.5"/>`}
+ g=badge(1,true)+g+badge(H-bh-1,false);
+ if(o.hit)for(let n=lo;n<=hi;n++)g+=`<rect x="0" y="${Y(n)-k/2}" width="${W}" height="${k}" fill="transparent" data-n="${n}"/>`;
+ const lab=`Thermometer number line from ${neg(lo)} to ${neg(hi)}. Up is plus, warmer. Down is minus, colder.`+(o.s!=null?` Start ${neg(o.s)}, now ${neg(o.now)}.`:'');
+ return`<svg viewBox="0 0 ${W} ${H}" ${o.wmm?`width="${o.wmm}mm" height="${o.hmm}mm"`:''} role="img" aria-label="${lab}" font-family="Lexend, 'Atkinson Hyperlegible', sans-serif">${g}</svg>`;
+}
+let thId=0;
+const thRO=new ResizeObserver(es=>es.forEach(e=>thDraw(e.target.parentElement)));
+function thDraw(el){const t=el._th,b=el.querySelector('.th-svg');if(!t||!b)return;const W=b.clientWidth,H=b.clientHeight;if(!W||!H)return;
+ b.innerHTML=thermoSVG({lo:t.lo,hi:t.hi,W,H,f:t.f,s:t.s,now:t.n,id:t.id,hit:1});
+ const d=t.n-t.s;el.querySelector('.th-sum').textContent=t.s==null?'':`${neg(t.s)} ${d>=0?'+':'−'} ${Math.abs(d)} = ${neg(t.n)}`}
+function thermo(el,lo,hi,f){
+ if(!el._th){const t=el._th={id:'th'+(++thId)};
+  el.innerHTML=`<div class="th-svg"></div><div class="th-c"><button type="button" class="th-btn up" data-d="1"><b>+</b>${UPA}Up 1</button><button type="button" class="th-btn up" data-d="5"><b>+</b>${UPA}Up 5</button><button type="button" class="th-btn dn" data-d="-1"><b>−</b>${DNA}Down 1</button><button type="button" class="th-btn dn" data-d="-5"><b>−</b>${DNA}Down 5</button><p class="th-sum" aria-live="polite"></p><p class="th-tip">Tap a number on the thermometer to start there.</p><p style="margin:0"><button type="button" class="sm th-clr">Clear</button></p></div>`;
+  el.addEventListener('click',e=>{const n=e.target.closest('[data-n]'),b=e.target.closest('[data-d]');
+   if(n){t.s=t.n=+n.dataset.n}else if(b){if(t.s==null)t.s=t.n=Math.max(t.lo,Math.min(t.hi,0));t.n=Math.max(t.lo,Math.min(t.hi,t.n+ +b.dataset.d))}else if(e.target.closest('.th-clr')){t.s=t.n=null}else return;thDraw(el)});
+  thRO.observe(el.querySelector('.th-svg'))}
+ const t=el._th;Object.assign(t,{lo,hi,f:f||14,s:null,n:null});thDraw(el);return t}
+function thAid(card,el,set){const r=nlRange(set);card.hidden=!r;if(r)thermo(el,r[0],r[1])}
+function nlRange(set){const r=set.filter(q=>q.nl);return r.length?[Math.min(...r.map(q=>q.nl[0])),Math.max(...r.map(q=>q.nl[1]))]:null}
 
 /* ---------- speech ---------- */
 let tts=null;
@@ -559,10 +648,10 @@ fdp:{a:'num',n:'Percentages and decimals',h:'Find 10% by dividing by 10, then bu
  if(l==2){const p=pick([5,15,20,30,35,40,60,75]),x=R(2,20)*20;return[`${p}% of ${x}`,nf(x*p/100)]}
  const c=pick([[1,2],[1,4],[3,4],[1,5],[2,5],[3,5],[1,10],[7,10],[1,20],[3,20],[1,8]]);const v=c[0]/c[1];
  const t=R(0,2);return t==0?[`Write ${c[0]}/${c[1]} as a decimal`,nf(v)]:t==1?[`Write ${nf(v)} as a percentage`,nf(v*100)+'%']:[`Write ${nf(v*100)}% as a fraction in its simplest form`,`${c[0]}/${c[1]}`]}},
-neg:{a:'num',n:'Negative numbers',h:'Draw a vertical number line, like a thermometer.',f:l=>{
- if(l==1){const t=R(-5,5),c=R(2,9),up=Math.random()<.5;return[`It is ${neg(t)}°C. The temperature ${up?'rises':'falls'} by ${c} degrees. What is it now?`,neg(up?t+c:t-c)+'°C']}
- if(l==2){const a=R(-9,9),b=R(2,12);return Math.random()<.5?[`${neg(a)} − ${b}`,neg(a-b)]:[`${neg(a)} + ${b}`,neg(a+b)]}
- const a=R(-12,12),b=-R(1,12),add=Math.random()<.5;return[`${neg(a)} ${add?'+':'−'} (${neg(b)})`,neg(add?a+b:a-b)]}},
+neg:{a:'num',n:'Negative numbers',h:'Use the thermometer: + goes up, − goes down.',f:l=>{
+ if(l==1){const t=R(-5,5),c=R(2,9),up=Math.random()<.5,r=up?t+c:t-c;return withNL([`It is ${neg(t)}°C. The temperature ${up?'rises':'falls'} by ${c} degrees. What is it now?`,neg(r)+'°C'],t,r)}
+ if(l==2){const a=R(-9,9),b=R(2,12),sub=Math.random()<.5,r=sub?a-b:a+b;return withNL([`${neg(a)} ${sub?'−':'+'} ${b}`,neg(r)],a,r)}
+ const a=R(-12,12),b=-R(1,12),add=Math.random()<.5,r=add?a+b:a-b;return withNL([`${neg(a)} ${add?'+':'−'} (${neg(b)})`,neg(r)],a,b,r)}},
 words:{a:'num',n:'Word problems',h:'Read twice, draw a bar model, estimate, then calculate.',f:l=>{
  const T={1:[
   ()=>{const p=R(3,9)*5,n=R(3,9);return[`Pens cost ${p}p each. How much do ${n} pens cost?`,gbp(p*n/100)]},
@@ -588,6 +677,86 @@ bbs:{a:'lit',n:'Because, but, so',h:'Say it aloud first. Check it is true and ma
  const w=['','because','but','so'][k];const joint=k==1?' ':', ';return[`${s[0]}${joint}${w}…`,`${s[0]}${joint}${w} ${s[k]}.`]}},
 punct:{a:'lit',n:'Punctuation fix',h:'Read it aloud: where does your voice stop?',f:l=>pick(PUNCT[l])},
 vocab:{a:'lit',n:'Key vocabulary',h:'Student explains in their own words, then uses the word in a sentence.',f:l=>{const [w,m,e]=pick(VOCAB[l]);return[`What does <b>${w}</b> mean? Use it in a sentence.`,`${m}. For example: ${e}`]}}};
+
+/* ---------- more generators ---------- */
+const SUBJ={
+sci:{1:[["cell","Every living thing is made of cells."],["liquid","Water is a liquid at room temperature."],["energy","Food gives us energy."],["magnet","The magnet picked up the paper clips."],["oxygen","We breathe in oxygen."],["gravity","Gravity pulls objects towards the Earth."],["solid","Ice is water in its solid state."],["force","A push or a pull is a force."]],
+2:[["chemical","A chemical reaction makes new substances."],["nucleus","The nucleus controls the cell."],["organism","A bacterium is a tiny organism."],["particle","Every substance is made of particles."],["friction","Friction slows the bike down."],["evaporate","Puddles evaporate in the sun."],["molecule","A water molecule has three atoms."],["experiment","We planned a fair experiment."]],
+3:[["photosynthesis","Plants make their food by photosynthesis."],["respiration","Respiration releases energy from glucose."],["hypothesis","Write a hypothesis before you start."],["chlorophyll","Chlorophyll makes leaves green."],["acceleration","The car’s acceleration was rapid."],["equation","Write a word equation for the reaction."],["microscope","Look at the cells under a microscope."],["temperature","Record the temperature every minute."]]},
+hum:{1:[["country","France is a country in Europe."],["climate","The UK has a mild climate."],["castle","The Normans built a castle on the hill."],["battle","The battle lasted all day."],["island","Britain is an island."],["century","The church was built in the twelfth century."],["religion","We are learning about a different religion."],["source","This source was written in 1066."]],
+2:[["government","The government makes laws."],["parliament","Parliament meets in London."],["population","The population of the town is growing."],["settlement","A settlement grew up beside the river."],["monarchy","England has had a monarchy for over a thousand years."],["continent","Africa is a continent."],["erosion","Erosion wears away the cliffs."],["pilgrimage","Pilgrims made a pilgrimage to Canterbury."]],
+3:[["democracy","In a democracy, people vote for their leaders."],["civilisation","The Romans built a great civilisation."],["archaeology","Archaeology helps us learn about the past."],["sustainable","We need sustainable ways to make energy."],["latitude","Lines of latitude run from east to west."],["longitude","Lines of longitude run from pole to pole."],["independence","India gained independence in 1947."],["immigration","Immigration has shaped British history."]]},
+me:{1:[["angle","Measure the angle with a protractor."],["equal","The two sides are equal."],["total","Find the total cost."],["divide","Divide the sweets equally."],["noun","A noun names a person, place or thing."],["verb","A verb is a doing word."],["poem","We read a poem about the sea."],["chapter","Read the next chapter tonight."]],
+2:[["fraction","A half is a fraction."],["decimal","Write the answer as a decimal."],["perimeter","Find the perimeter of the field."],["multiply","Multiply the length by the width."],["paragraph","Start a new paragraph for a new idea."],["adjective","An adjective describes a noun."],["character","The main character is brave."],["simile","“As cold as ice” is a simile."]],
+3:[["parallel","Parallel lines never meet."],["perpendicular","The two lines are perpendicular."],["symmetrical","A square is symmetrical."],["isosceles","An isosceles triangle has two equal sides."],["metaphor","“The classroom was a zoo” is a metaphor."],["alliteration","“Slippery, slimy snake” uses alliteration."],["personification","“The wind howled” is personification."],["onomatopoeia","“Buzz” is an example of onomatopoeia."]]}};
+const BETTER={
+1:[["The dog was <b>big</b>.","big","huge, enormous, massive"],["“Get out!” she <b>said</b>.","said","shouted, yelled, snapped"],["We had a <b>nice</b> day at the beach.","nice","lovely, wonderful, relaxing"],["He <b>went</b> quickly down the corridor.","went","rushed, hurried, dashed"],["The film was <b>good</b>.","good","brilliant, gripping, exciting"],["The room was very <b>small</b>.","small","tiny, cramped, poky"],["The old house looked <b>bad</b>.","bad","shabby, run-down, neglected"],["She was <b>sad</b> when her team lost.","sad","upset, disappointed, gutted"]],
+2:[["The <b>bad</b> weather stopped the match.","bad","stormy, severe, wild"],["He <b>said</b> it quietly so no one else could hear.","said","whispered, murmured, muttered"],["The <b>scary</b> forest was silent.","scary","eerie, sinister, menacing"],["She <b>looked</b> at the stranger.","looked","stared, glared, peered"],["The <b>happy</b> crowd cheered.","happy","delighted, joyful, ecstatic"],["The soup was <b>hot</b>.","hot","boiling, scalding, steaming"],["The teacher <b>said</b> that homework was due on Friday.","said","explained, announced, reminded us"],["The boy was <b>clever</b>.","clever","bright, intelligent, sharp"]],
+3:[["The results <b>got bigger</b> over time.","got bigger","increased, rose, grew"],["This <b>shows</b> that the character is lonely.","shows","suggests, implies, reveals"],["There were <b>a lot of</b> problems with the plan.","a lot of","many, numerous, significant"],["The experiment <b>went wrong</b>.","went wrong","failed, was unsuccessful"],["The Romans <b>got</b> control of Britain.","got","gained, took, seized"],["The number of puffins <b>went down</b>.","went down","fell, decreased, declined"],["The poem <b>talks about</b> war.","talks about","explores, describes, presents"],["The writer <b>uses</b> short sentences to build tension.","uses","employs, chooses"]]};
+const dictG=(n,data)=>({a:'lit',n,h:'Read the word, the sentence, then the word again. Use Read aloud if you like.',say:true,f:l=>{const [w,s]=pick(data[l]);return[`<b>${w}</b> · ${s}`,w,`${w}. ${s} ${w}.`,'Listen, then write the word.']}});
+const h12=h=>h%12||12;
+const dur=m=>m<60?`${m} min`:m%60?`${Math.floor(m/60)} h ${m%60} min`:`${m/60} h`;
+const hm=t=>`${pad(Math.floor(t/60))}:${pad(t%60)}`;
+Object.assign(G,{
+order:{a:'num',n:'Order of operations',h:'Brackets first, then powers, then × and ÷, then + and −.',f:l=>{
+ if(l==1){const b=R(2,9),c=R(2,9);if(Math.random()<.5){const a=R(2,30);return[`${a} + ${b} × ${c}`,a+b*c]}const a=b*c+R(1,30);return[`${a} − ${b} × ${c}`,a-b*c]}
+ if(l==2){const t=R(0,2);
+  if(t==0){const a=R(2,12),b=R(2,12),c=R(2,6);return[`(${a} + ${b}) × ${c}`,(a+b)*c]}
+  if(t==1){const d=R(2,9),k=R(2,10),e=R(1,20);return[`${d*k} ÷ ${d} + ${e}`,k+e]}
+  const a=R(3,9),b=R(3,9),c=R(2,6),d=R(2,5);return a*b>c*d?[`${a} × ${b} − ${c} × ${d}`,a*b-c*d]:[`${a} × ${b} + ${c} × ${d}`,a*b+c*d]}
+ const t=R(0,2);
+ if(t==0){const a=R(2,9),b=R(2,9),c=R(2,9);return[`${a}² + ${b} × ${c}`,a*a+b*c]}
+ if(t==1){const p=R(1,6),q=R(1,6),k=R(2,9);return[`${(p+q)*k} ÷ (${p} + ${q})`,k]}
+ const a=R(1,6),b=R(1,6),c=R(1,20);return[`(${a} + ${b})² − ${c}`,(a+b)**2-c]}},
+time:{a:'num',n:'Time',h:'Use a time number line: jump to the next hour, then on to the end time.',f:l=>{
+ if(l==1){const t=R(0,2);
+  if(t==0){const h=R(13,23),m=R(0,11)*5;return[`Write ${pad(h)}:${pad(m)} as a 12-hour time`,`${h12(h)}:${pad(m)} pm`]}
+  if(t==1){const h=R(1,11),m=R(0,11)*5,pm=Math.random()<.5;return[`Write ${h}:${pad(m)} ${pm?'pm':'am'} in 24-hour time`,`${pad(pm?h+12:h)}:${pad(m)}`]}
+  const h=R(2,5);return[`How many minutes are there in ${h} hours?`,h*60]}
+ if(l==2){if(Math.random()<.5){const s=R(8,16)*60+R(0,11)*5,d=R(5,30)*5;return[`How long is it from ${hm(s)} to ${hm(s+d)}?`,dur(d)]}
+  const m=R(13,35)*5;return[`Write ${m} minutes in hours and minutes`,dur(m)]}
+ const t=R(0,2);
+ if(t==0){const s=R(17,20)*60+R(0,11)*5,d=R(85,175);return[`A film starts at ${hm(s)} and lasts ${dur(d)}. When does it end?`,hm(s+d)]}
+ if(t==1){const s=R(8,12)*60+R(0,11)*5,d=R(19,40)*5;return[`How many minutes is it from ${hm(s)} to ${hm(s+d)}?`,d+' min']}
+ const x=R(1,4),f=pick([[.25,15],[.5,30],[.75,45],[.1,6],[.2,12]]);return[`Write ${nf(x+f[0])} hours in hours and minutes`,`${x} h ${f[1]} min`]}},
+units:{a:'num',n:'Measures and units',h:'Bigger unit to smaller unit: multiply. Smaller to bigger: divide.',f:l=>{
+ const C=[['m','cm',100],['cm','mm',10],['kg','g',1000],['km','m',1000],['litres','ml',1000]];const [b,sm,k]=pick(C);
+ if(l==1){const x=R(2,9);return Math.random()<.5?[`${x} ${b} = ? ${sm}`,`${nf(x*k)} ${sm}`]:[`${nf(x*k)} ${sm} = ? ${b}`,`${x} ${b}`]}
+ if(l==2){if(Math.random()<.5){const x=R(11,99)/10;return[`${nf(x)} ${b} = ? ${sm}`,`${nf(x*k)} ${sm}`]}const n=R(1,39)*(k==10?5:k==100?10:50);return[`${nf(n)} ${sm} = ? ${b}`,`${nf(n/k)} ${b}`]}
+ if(Math.random()<.5){const x=R(1,999)/100;return[`${nf(x)} ${b} = ? ${sm}`,`${nf(x*k)} ${sm}`]}
+ const n=R(5,4999);return[`${nf(n)} ${sm} = ? ${b}`,`${nf(n/k)} ${b}`]}},
+ratio:{a:'num',n:'Ratio',h:'Find one part first, then build up. Draw a bar for each part.',f:l=>{
+ if(l==1){let p,q;do{p=R(1,9);q=R(1,9)}while(p==q||gcd(p,q)!=1);const k=R(2,6);return[`Simplify ${p*k}:${q*k}`,`${p}:${q}`]}
+ if(l==2){const p=R(1,5),q=R(1,6),k=R(2,12);if(Math.random()<.5)return[`Share ${(p+q)*k} in the ratio ${p}:${q}`,`${p*k} and ${q*k}`];
+  return[`For every ${p} red beads there are ${q} blue beads. There are ${p*k} red beads. How many blue beads are there?`,q*k]}
+ if(Math.random()<.5){const p=R(1,4),q=R(1,4),r=R(1,4),k=R(2,10)*5;return[`Share £${(p+q+r)*k} in the ratio ${p}:${q}:${r}`,`£${p*k}, £${q*k} and £${r*k}`]}
+ const p=R(3,7),q=R(1,p-1),k=R(2,12)*10;return[`A recipe uses flour and sugar in the ratio ${p}:${q}. It uses ${p*k} g of flour. How much sugar does it use?`,`${q*k} g`]}},
+equations:{a:'num',n:'Solving equations',h:'Do the inverse to both sides. Check by putting the answer back in.',f:l=>{
+ const x=R(1,12);
+ if(l==1){const a=R(1,20);return Math.random()<.5?[`x + ${a} = ${x+a}`,`x = ${x}`]:[`x − ${a} = ${x}`,`x = ${x+a}`]}
+ if(l==2){const a=R(2,9),t=R(0,2);if(t==0)return[`${a}x = ${a*x}`,`x = ${x}`];if(t==1)return[`x ÷ ${a} = ${x}`,`x = ${a*x}`];const b=R(1,15);return[`${a}x + ${b} = ${a*x+b}`,`x = ${x}`]}
+ const t=R(0,2),a=R(2,9),b=R(1,12);
+ if(t==0)return[`${a}x − ${b} = ${neg(a*x-b)}`,`x = ${x}`];
+ if(t==1)return[`${a}(x + ${b}) = ${a*(x+b)}`,`x = ${x}`];
+ const c=R(1,a-1),d=(a-c)*x+b;return[`${a}x + ${b} = ${c==1?'':c}x + ${d}`,`x = ${x}`]}},
+area:{a:'num',n:'Perimeter and area',h:'Perimeter goes round the edge. Area counts the squares inside.',f:l=>{
+ const L=R(3,15),W=R(2,L);
+ if(l==1){if(Math.random()<.5)return[`A rectangle is ${L} cm long and ${W} cm wide. What is its perimeter?`,`${2*(L+W)} cm`];const s=R(2,15);return[`A square has sides of ${s} cm. What is its perimeter?`,`${4*s} cm`]}
+ if(l==2){if(Math.random()<.5)return[`A rectangle is ${L} cm long and ${W} cm wide. What is its area?`,`${L*W} cm²`];const b=R(2,12)*2,h=R(2,12);return[`A triangle has a base of ${b} cm and a perpendicular height of ${h} cm. What is its area?`,`${b*h/2} cm²`]}
+ const t=R(0,2);
+ if(t==0)return[`A rectangle has an area of ${L*W} cm². Its length is ${L} cm. How wide is it?`,`${W} cm`];
+ if(t==1)return[`A rectangle has a perimeter of ${2*(L+W)} cm. Its length is ${L} cm. How wide is it?`,`${W} cm`];
+ return[`A parallelogram has a base of ${L} cm and a perpendicular height of ${W} cm. What is its area?`,`${L*W} cm²`]}},
+seq:{a:'num',n:'Number sequences',h:'Find the jump between the terms. Is it going up or down?',f:l=>{
+ if(l==1){const a=R(1,20),d=R(2,9),t=[0,1,2,3].map(i=>a+i*d);return[`${t.join(', ')}, ?`,a+4*d]}
+ if(l==2){const d=R(2,6),a=d*R(1,3)+R(0,d-1),t=[0,1,2,3].map(i=>a-i*d),x=a-4*d;return withNL([`${t.map(neg).join(', ')}, ?`,neg(x)],...t,x)}
+ if(Math.random()<.5){const d=R(2,9),b=R(-5,9),t=[1,2,3,4].map(n=>d*n+b),q=[`Find the nth term of ${t.map(neg).join(', ')}, …`,`${d}n${b?` ${b<0?'−':'+'} ${Math.abs(b)}`:''}`];return t.some(v=>v<0)?withNL(q,...t):q}
+ const d=R(3,8),a=-R(10,20),t=[0,1,2].map(i=>a+i*d),x1=a+3*d,x2=a+4*d;return withNL([`${t.map(neg).join(', ')}, ?, ?`,`${neg(x1)}, ${neg(x2)}`],...t,x1,x2)}},
+subsci:dictG('Science spellings',SUBJ.sci),
+subhum:dictG('Geography, history and RE spellings',SUBJ.hum),
+subme:dictG('Maths and English spellings',SUBJ.me),
+better:{a:'lit',n:'Better word choice',h:'Read the sentence aloud. Which word paints a clearer picture?',f:l=>{const [s,w,a]=pick(BETTER[l]);return[`${s} <span class="muted">A better word for “${w}”?</span>`,a]}}
+});
 
 function makeSet(id,l,n){
  const out=[],seen=new Set();let guard=0;
@@ -703,6 +872,47 @@ ph:[[3,'Read twice','Student reads the problem twice (or you read it), then rete
 [3,'Review','Student writes a similar problem for you to solve.','Make one up for me with the same structure.']],
 tips:['Reading the problem aloud removes reading as a barrier for students with literacy needs.','Stick to one or two problem structures per session.'],
 watch:['Keyword tricks ("altogether means add") mislead: "how many more" usually means subtract.','Using every number in the question even when one is not needed.']}];
+PLANS.push(
+{id:'time',a:'num',n:'Time and timetables',g:'time',who:'Students who struggle to convert between 12- and 24-hour times or to work out how long something takes.',goal:'Read and convert times, and calculate time intervals with a time number line.',
+ph:[[3,'Warm-up','Quick-fire: minutes in an hour, half an hour, a quarter of an hour, two hours.','How many minutes are in three quarters of an hour?'],
+[6,'Teach (I do)','Model a time interval on a number line: jump to the next whole hour, jump in hours, then jump the last minutes. Add up the jumps.','Watch me. 9:40 to 11:15 is 20 minutes to 10:00, an hour to 11:00, then 15 minutes. That makes 1 hour 35 minutes.'],
+[6,'Together (we do)','The student says the jumps and you draw them. Then swap.','What is the first jump, to the next hour?'],
+[7,'Practise (you do)','Questions from the generator. Insist on a number line for every interval question.','Show me your jumps.'],
+[3,'Review','The student explains why column subtraction does not work for times.','Why does 1115 − 940 give the wrong answer?']],
+tips:['Use real timetables: buses, the school day, TV listings.','Say 24-hour times aloud, like fifteen forty-five, and link them to pm times.'],
+watch:['Treating time as decimal: 1.30 hours read as 1 hour 30 minutes.','Subtracting times in columns as if there were 100 minutes in an hour.']},
+{id:'equations',a:'num',n:'Solving equations',g:'equations',who:'Students who find letters in maths confusing or guess at equations.',goal:'Solve one- and two-step equations with inverse operations, using bar models and balancing.',
+ph:[[3,'Warm-up','Missing-number facts: □ + 7 = 12, 4 × □ = 28.','What goes in the box? How do you know?'],
+[6,'Teach (I do)','Show x + 7 = 12 as a bar model, then as a balance: do the same to both sides. Then two steps: undo + or − first, then × or ÷.','Watch me. 3x + 4 = 19. Take 4 from both sides: 3x = 15. Divide both sides by 3: x = 5.'],
+[6,'Together (we do)','The student tells you each inverse step and you write it. Check by putting the answer back in.','What has been done to x? What is the opposite?'],
+[7,'Practise (you do)','Questions from the generator at the right level. One step per line.','Check it: put your answer back in. Does it work?'],
+[3,'Review','The student makes up an equation with the answer 6, then solves it.','Can you make an equation where x = 6?']],
+tips:['Read x as "a number": three lots of a number, add four, makes nineteen.','Keep the equals signs lined up, one step per line.'],
+watch:['Reading 3x as thirty-something.','Doing the inverse on one side only.']},
+{id:'units',a:'num',n:'Measures and unit conversion',g:'units',who:'Students who mix up units or multiply when they should divide.',goal:'Convert between metric units by knowing the key facts and multiplying or dividing by 10, 100 or 1000.',
+ph:[[3,'Warm-up','Key facts: 10 mm = 1 cm, 100 cm = 1 m, 1000 m = 1 km, 1000 g = 1 kg, 1000 ml = 1 litre.','How many grams are in a kilogram?'],
+[6,'Teach (I do)','Use a real ruler, a metre stick and a bag of sugar. Bigger unit to smaller unit: there will be more of them, so multiply. Smaller to bigger: divide.','Watch me. 2.5 m in centimetres: centimetres are smaller, so there will be more. 2.5 × 100 = 250 cm.'],
+[6,'Together (we do)','The student decides first: more or fewer? Then which number to multiply or divide by. Use the place value chart in the tools tab.','Will the number get bigger or smaller? Why?'],
+[7,'Practise (you do)','Questions from the generator. Estimate first by picturing the real thing.','Does 3 kg = 30 g sound right for a bag of potatoes?'],
+[3,'Review','The student makes a fact card of the conversions they used today.','Which fact did you use most?']],
+tips:['Handle real objects: weigh, pour and measure.','Link to the place value chart: the digits move, the point stays still.'],
+watch:['Always multiplying by 100, whatever the units.','Writing 1.5 kg as 1500 kg, keeping the old unit.']},
+{id:'subj',a:'lit',n:'Subject spellings',g:'subsci',who:'Students who avoid writing subject words because they can\'t spell them.',goal:'Learn to spell and use key subject words with a look, say, cover, write, check routine.',
+ph:[[3,'Warm-up','Re-test last session\'s words. Note any that are still wrong for today.','Let\'s see which words have stuck.'],
+[6,'Teach (I do)','Model one word: say it in syllables, spot the tricky part, link it to a word family and say what it means in the subject.','Watch me. Pho-to-syn-the-sis. Photo means light, like photograph. The tricky part is the y.'],
+[6,'Together (we do)','Look, say, cover, write, check for each word. The student names the tricky part before writing.','Which part of this word will catch you out?'],
+[7,'Practise (you do)','Dictation from the generator: say the word, the sentence, then the word again. For other subjects, use the Practice generator lists.','Write the word, then put it in a sentence of your own.'],
+[3,'Review','The student uses two of today\'s words in a sentence about the subject.','Tell me one thing you learned in science, using one of today\'s words.']],
+tips:['Ask subject teachers for the next topic\'s word list and pre-teach it.','Make a personal word mat the student takes to lessons.'],
+watch:['Learning the spelling without the meaning.','Spelling it right in the session, then wrong in lessons: check their books.']},
+{id:'better',a:'lit',n:'Word choice',g:'better',who:'Students whose writing is accurate but plain, or who repeat said, good and nice.',goal:'Choose precise vocabulary and explain the effect of a word choice.',
+ph:[[3,'Warm-up','Show a plain sentence. The student says how it could be more interesting.','What picture does this sentence put in your head?'],
+[6,'Teach (I do)','Model swapping a plain word for a precise one, and explain the difference. Build a word ladder: big, large, huge, enormous.','Watch me. Went tells me nothing. Crept tells me he was quiet and nervous.'],
+[6,'Together (we do)','Build a word ladder together, from weakest to strongest.','Which word is stronger? Why?'],
+[7,'Practise (you do)','Sentences from the generator. The student picks a word and says why it fits.','Why is that word better here?'],
+[3,'Review','The student improves one sentence from their own class writing.','Find a plain word in your book and upgrade it.']],
+tips:['Precise beats long: crept is better than moved stealthily.','Keep a word bank grouped by idea: ways to say, ways to move.'],
+watch:['Picking a thesaurus word with the wrong meaning or tone.','Loading every sentence with adjectives.']});
 const P=Object.fromEntries(PLANS.map(p=>[p.id,p]));
 const COL=['#1c4fa0','#3a74d0','#d62839','#e8a400','#1b7f4b','#6d5bd0'];
 
@@ -765,7 +975,7 @@ function renderSession(){
 }
 function newSessionSet(){
  const p=P[S.ui.plan];sSet=makeSet(p.g,S.ui.lvl,8);
- $('#s-qs').innerHTML=qsHTML(sSet,p.g);$('#l-total').value=sSet.length;
+ $('#s-qs').innerHTML=qsHTML(sSet,p.g);$('#l-total').value=sSet.length;thAid($('#s-thc'),$('#s-th'),sSet);
 }
 function showTime(){
  const m=Math.floor(timer.left/60),s=timer.left%60;$('#s-time').textContent=`${m}:${pad(s)}`;
@@ -787,6 +997,7 @@ $('#s-lvl').onchange=e=>{S.ui.lvl=e.target.value;save();newSessionSet()};
 $('#s-new').onclick=newSessionSet;
 $('#s-ans').onclick=e=>{const on=e.target.getAttribute('aria-pressed')!='true';e.target.setAttribute('aria-pressed',on);$('#s-practice').classList.toggle('showa',on)};
 $('#s-sv').onclick=()=>openSV(sSet,P[S.ui.plan].g,true);
+$('#s-print').onclick=()=>openPrint(sSet,P[S.ui.plan].g,S.ui.lvl);
 $('#s-qs').onclick=e=>{const b=e.target.closest('[data-say]');if(b)speak(sSet[+b.dataset.say][2]||sSet[+b.dataset.say][1])};
 $('#s-log').onsubmit=e=>{
  e.preventDefault();
@@ -801,11 +1012,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-run]');if(
 let pSet=[];
 const chip=id=>`<button class="sm" data-gen="${id}" aria-pressed="${S.ui.gen==id}">${esc(G[id].n)}</button>`;
 function renderChips(){$('#p-num').innerHTML=Object.keys(G).filter(k=>G[k].a=='num').map(chip).join('');$('#p-lit').innerHTML=Object.keys(G).filter(k=>G[k].a=='lit').map(chip).join('')}
-function newP(){const id=S.ui.gen;pSet=makeSet(id,$('#p-lvl').value,+$('#p-n').value);$('#p-title').textContent=G[id].n+' · level '+$('#p-lvl').value;$('#p-hint').textContent=G[id].h;$('#p-qs').innerHTML=qsHTML(pSet,id)}
+function newP(){const id=S.ui.gen;pSet=makeSet(id,$('#p-lvl').value,+$('#p-n').value);$('#p-title').textContent=G[id].n+' · level '+$('#p-lvl').value;$('#p-hint').textContent=G[id].h;$('#p-qs').innerHTML=qsHTML(pSet,id);thAid($('#p-thc'),$('#p-th'),pSet)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-gen]');if(!b)return;S.ui.gen=b.dataset.gen;save();renderChips();newP()});
 $('#p-new').onclick=newP;$('#p-lvl').onchange=newP;$('#p-n').onchange=newP;
 $('#p-ans').onclick=e=>{const on=e.target.getAttribute('aria-pressed')!='true';e.target.setAttribute('aria-pressed',on);$('#p-qs').parentElement.classList.toggle('showa',on)};
 $('#p-sv').onclick=()=>openSV(pSet,S.ui.gen);
+$('#p-print').onclick=()=>openPrint(pSet,S.ui.gen,$('#p-lvl').value);
 $('#p-qs').onclick=e=>{const b=e.target.closest('[data-say]');if(b)speak(pSet[+b.dataset.say][2]||pSet[+b.dataset.say][1])};
 const strip=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent};
 $('#p-copy').onclick=()=>{
@@ -825,7 +1037,7 @@ $('#p-stop').onclick=()=>clearInterval(pt.iv);
 let sv={set:[],gen:'',i:0,show:false,size:1,res:[],fromS:false};
 try{sv.bg=localStorage.getItem(KEY+'-bg')||'#ffffff'}catch(e){sv.bg='#ffffff'}
 const STAMPS=[['NAILED','IT!','great method'],['SPOT','ON!','keep going'],['GREAT','METHOD','you showed it'],['BRILL','IANT','well reasoned']];
-function openSV(set,gen,fromS){if(!set.length)return;sv.set=set;sv.gen=gen;sv.i=0;sv.show=false;sv.res=set.map(()=>null);sv.fromS=!!fromS;$('#sv').classList.add('on');$('#sv-panel').style.background=sv.bg;$('#sv-say').style.display=G[gen].say?'':'none';drawSV();$('#sv-next').focus()}
+function openSV(set,gen,fromS){if(!set.length)return;sv.set=set;sv.gen=gen;sv.i=0;sv.show=false;sv.res=set.map(()=>null);sv.fromS=!!fromS;sv.thi=-1;$('#sv').classList.add('on');$('#sv-panel').style.background=sv.bg;$('#sv-say').style.display=G[gen].say?'':'none';drawSV();$('#sv-next').focus()}
 function drawSV(){
  const q=sv.set[sv.i];const prompt=q[3]?`${q[3]}<br><span style="font-size:.6em">Word ${sv.i+1}</span>`:q[0];
  $('#sv-q').innerHTML=`<div style="font-size:${sv.size}em">${prompt}${sv.show?`<span class="a">${esc(q[1])}</span>`:''}</div>`;
@@ -834,6 +1046,8 @@ function drawSV(){
  else if(r===false)$('#sv-stamp').innerHTML='<div class="stamp go" role="img" aria-label="Stamp: have another go">have another go</div>';
  else $('#sv-stamp').innerHTML='';
  const got=sv.res.filter(x=>x===true).length;
+ const the=$('#sv-th');the.hidden=!q.nl;$('#sv-panel').classList.toggle('th-on',!!q.nl);
+ if(q.nl&&sv.thi!==sv.i){sv.thi=sv.i;thermo(the,q.nl[0],q.nl[1],16)}
  $('#sv-n').textContent=`Question ${sv.i+1} of ${sv.set.length} · ${got} got it`;$('#sv-show').textContent=sv.show?'Hide answer':'Show answer';
 }
 function closeSV(){
@@ -852,6 +1066,109 @@ $('#sv-sm').onclick=()=>{sv.size=Math.max(.6,sv.size-.15);drawSV()};
 $('#sv-lg').onclick=()=>{sv.size=Math.min(1.8,sv.size+.15);drawSV()};
 $$('[data-bg]').forEach(b=>b.onclick=()=>{sv.bg=b.dataset.bg;$('#sv-panel').style.background=sv.bg;try{localStorage.setItem(KEY+'-bg',sv.bg)}catch(e){}});
 document.addEventListener('keydown',e=>{if(!$('#sv').classList.contains('on'))return;if(e.key=='Escape')$('#sv-x').click();if(e.key=='ArrowRight')$('#sv-next').click();if(e.key=='ArrowLeft')$('#sv-prev').click()});
+
+/* ---------- print sheets ---------- */
+const BRAND='Next Step';
+const PRS={tables:{},bonds:{},pv:{},round:{},addsub:{w:14},mult:{w:16},div:{w:16},fracamt:{w:8},fraceq:{w:6},fdp:{w:8},neg:{},words:{w:18},order:{w:8},time:{w:10},units:{},ratio:{w:12},equations:{w:14},area:{w:12},seq:{},
+ spell:{d:1},subsci:{d:1},subhum:{d:1},subme:{d:1},chunk:{l:1,i:'Split each word into chunks, like fan / tas / tic.'},morph:{l:1,i:'Write what the part in bold means.'},homo:{i:'Write the correct word on the line.'},bbs:{l:2,i:'Finish each sentence so it makes sense.'},punct:{l:2,i:'Rewrite each sentence with the correct punctuation.'},vocab:{l:2,i:'Explain the word, then use it in a sentence.'},better:{l:1,i:'Write a better word on the line.'}};
+const PROMPTS={num:['What do you know already?','Can you estimate first?','Show me how you worked it out.','How could you check it?'],nl:['Where do you start on the thermometer?','Up (+) or down (−)? How many jumps?','Is the answer warmer or colder than the start?'],lit:['Read it aloud to me first.','Can you split it into chunks?','Read it back: does it make sense?']};
+const PRCSS=`.pg{width:210mm;height:297mm;padding:7mm;position:relative;background:#fff;color:#111;display:grid;gap:8mm;overflow:hidden;box-sizing:border-box;font:12pt/1.35 "Atkinson Hyperlegible",Verdana,sans-serif;text-align:left;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pg *{box-sizing:border-box;min-width:0}
+.pg.full{grid-template:minmax(0,1fr)/minmax(0,1fr)}
+.pg.half{grid-template:repeat(2,minmax(0,1fr))/minmax(0,1fr)}
+.pg.quarter{grid-template:repeat(2,minmax(0,1fr))/repeat(2,minmax(0,1fr));font-size:11pt}
+.pg .cell{overflow:hidden;display:flex;flex-direction:column;gap:2.4mm;min-height:0}
+.pg .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:1mm 3mm;flex-wrap:wrap;border-bottom:.6mm solid #4a1490;padding-bottom:1.4mm}
+.pg .tt{font:700 1.1em/1.2 Lexend,"Atkinson Hyperlegible",sans-serif;color:#2b0a5c}
+.pg .tt small{font:600 .72em Lexend,sans-serif;color:#0a6f7d;margin-left:2mm;white-space:nowrap}
+.pg .lsa{font-size:.88em}.pg .lsa .hd{border-color:#d6008f}.pg .lsa .tt{color:#8a005e}
+.pg .nm{font-size:.82em;white-space:nowrap}.pg .nm i{display:inline-block;width:24mm;border-bottom:.3mm solid #555;margin:0 2.5mm 0 1mm}
+.pg.quarter .nm i{width:15mm}
+.pg .ins,.pg .tip,.pg .pp{margin:0;font-size:.88em;color:#222}
+.pg .tip{background:#fdeef8;border-left:1mm solid #d6008f;padding:1.2mm 2mm}
+.pg .bd{display:flex;gap:4mm;align-items:flex-start}
+.pg .qs{list-style:none;margin:0;padding:0;flex:1;display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:2.8mm 6mm;align-content:start}
+.pg .qs li{position:relative;padding-left:7mm;overflow-wrap:break-word;break-inside:avoid}
+.pg .nb{position:absolute;left:0;top:0;color:#4a1490}
+.pg .an{white-space:nowrap}.pg .an i{display:inline-block;width:20mm;height:1em;border-bottom:.3mm solid #333;margin-left:1.5mm}
+.pg .wk{display:block;margin-top:1mm;border:.3mm solid #b9c3d6;border-radius:1.5mm;background-color:#fff;background-image:linear-gradient(#e4e9f3 .25mm,transparent .25mm),linear-gradient(90deg,#e4e9f3 .25mm,transparent .25mm);background-size:5mm 5mm}
+.pg .wk+.an{display:block;margin-top:1mm}
+.pg .ln{display:block;height:7mm;border-bottom:.3mm solid #777}
+.pg .th{flex:none;width:26mm}.pg .th svg{display:block}
+.pg .aa{font-weight:700;color:#0b6a3a}
+.pg .muted{color:#555}
+.pg .ft{margin-top:auto;display:flex;justify-content:space-between;font-size:.8em;color:#444;padding-top:1.2mm;border-top:.3mm solid #ddd}
+.pg .ft i{display:inline-block;width:10mm;border-bottom:.3mm solid #333;margin:0 1.5mm}
+.pg .cut{position:absolute;pointer-events:none}
+.pg .cut.h{left:0;right:0;top:148.5mm;border-top:.3mm dashed #888}
+.pg .cut.v{top:0;bottom:0;left:105mm;border-left:.3mm dashed #888}
+.pg .cut.h::after{content:"cut";position:absolute;left:3mm;top:-2.4mm;background:#fff;padding:0 1.5mm;font:7pt Lexend,sans-serif;color:#777}`;
+document.head.insertAdjacentHTML('beforeend',`<style>${PRCSS}</style>`);
+const CW={full:196,half:196,quarter:94},THH={full:190,half:92,quarter:92},CPP={quarter:4,half:2,full:1};
+let pr={set:[],id:'',lvl:1};
+function sheetCell(kind,o,a,b,z,cont){
+ const id=o.id,p=PRS[id]||{},items=o.set.slice(a,b),last=b==o.set.length,first=a==0,num=G[id].a=='num',len=q=>strip(q[0]).length;
+ const hd=`<div class="hd"><div class="tt">${esc(G[id].n)}<small>Level ${esc(o.lvl)}${cont?' · continued':''}</small></div><div class="nm">${kind=='stu'?'Name<i></i>Date<i></i>':'<b>LSA copy with answers</b>'}</div></div>`;
+ const ft=last?`<div class="ft"><span>Score<i></i>/ ${o.set.length}</span><span>${BRAND}</span></div>`:'';
+ if(kind=='stu'){
+  const avail=CW[z]-(o.nl?30:0);
+  const ins=!first?'':p.d?'Listen to each word and its sentence, then write the word.':p.i||(o.nl?'Use the thermometer: + goes up, − goes down.':p.w?'Show your working in the box.':'Write each answer on the line.');
+  const need=p.d?50:p.l?95:p.w?Math.max(58,Math.max(...items.map(len))*2.4+10):Math.max(...items.map(len))*2.4+34;
+  const cols=Math.max(1,Math.min(3,Math.floor((avail+6)/(need+6))));
+  const li=items.map((q,j)=>{const nb=`<b class="nb">${a+j+1}.</b>`;
+   if(p.d)return`<li>${nb}<span class="ln"></span></li>`;
+   if(p.l)return`<li>${nb}<span class="qt">${q[0]}</span>${'<span class="ln"></span>'.repeat(p.l)}</li>`;
+   if(p.w)return`<li>${nb}<span class="qt">${q[0]}</span><span class="wk" style="height:${p.w}mm"></span><span class="an">Answer<i></i></span></li>`;
+   return`<li>${nb}<span class="qt">${q[0]}</span> <span class="an"><i></i></span></li>`}).join('');
+  const th=o.nl?`<div class="th">${thermoSVG({lo:o.nl[0],hi:o.nl[1],W:130,H:Math.round(130*THH[z]/26),f:15,print:1,id:'p'+z+a,wmm:26,hmm:THH[z]})}</div>`:'';
+  return hd+(ins?`<p class="ins">${esc(ins)}</p>`:'')+`<div class="bd"><ol class="qs" style="--c:${cols}">${li}</ol>${th}</div>`+ft;
+ }
+ const need=Math.max(...items.map(q=>len(q)+(p.d?0:strip(String(q[1])).length)))*2.2+14;
+ const cols=Math.max(1,Math.min(3,Math.floor((CW[z]+6)/(need+6))));
+ const li=items.map((q,j)=>`<li><b class="nb">${a+j+1}.</b><span class="qt">${q[0]}</span>${p.d?'':` <span class="aa">${esc(q[1])}</span>`}</li>`).join('');
+ const pp=o.nl?PROMPTS.nl:num?PROMPTS.num:PROMPTS.lit;
+ return hd+(first?`<p class="tip"><b>Tip:</b> ${esc(G[id].h)}</p>`:'')+`<ol class="qs" style="--c:${cols}">${li}</ol>`+(last?`<p class="pp"><b>Prompts:</b> ${pp.map(x=>'“'+esc(x)+'”').join(' · ')}</p>`:'')+ft;
+}
+const prM=$('#pr-m');
+function fits(z,h){prM.innerHTML=`<div class="pg ${z}"><div class="cell">${h}</div></div>`;const c=prM.querySelector('.cell'),av=c.clientHeight;c.style.alignSelf='start';return c.offsetHeight<=av*.96}
+function piece(kind,o,z){const N=o.set.length;
+ if(z!='full'){const h=sheetCell(kind,o,0,N,z,false);return fits(z,h)?[h]:null}
+ const out=[];let a=0;
+ while(a<N){let b=N,h;for(;b>a;b--){h=sheetCell(kind,o,a,b,z,a>0);if(fits(z,h))break}
+  if(b==a){b=a+1;h=sheetCell(kind,o,a,b,z,a>0)}out.push(h);a=b}
+ return out}
+function layout(o,n,mode){let best=null;
+ for(const z of mode=='full'?['full']:['quarter','half','full']){const S=piece('stu',o,z),L=piece('lsa',o,z);if(!S||!L)continue;
+  const cells=[];for(let i=0;i<n;i++)S.forEach(h=>cells.push(['stu',h]));
+  let spare=0;if(z!='full')while((cells.length+L.length)%CPP[z]){cells.push(['stu',S[0]]);spare++}
+  L.forEach(h=>cells.push(['lsa',h]));const pages=Math.ceil(cells.length/CPP[z]);
+  if(!best||pages<=best.pages)best={z,cells,pages,spare}}
+ prM.innerHTML='';return best}
+function pagesHTML(L){const per=CPP[L.z],cut=L.z=='half'?'<i class="cut h"></i>':L.z=='quarter'?'<i class="cut h"></i><i class="cut v"></i>':'';let h='';
+ for(let i=0;i<L.cells.length;i+=per)h+=`<div class="pg ${L.z}">${L.cells.slice(i,i+per).map(c=>`<div class="cell ${c[0]}">${c[1]}</div>`).join('')}${cut}</div>`;return h}
+async function prRender(){
+ $('#pr-sum').textContent='Laying out the sheets…';try{await document.fonts.ready}catch(e){}
+ const o={set:pr.set,id:pr.id,lvl:pr.lvl,nl:nlRange(pr.set)},n=+$('#pr-n').value,L=layout(o,n,$('#pr-mode').value);
+ pr.L=L;pr.html=pagesHTML(L);
+ const k=.34,tmp=document.createElement('div');tmp.innerHTML=pr.html;
+ $('#pr-prev').innerHTML=[...tmp.children].map((pg,i)=>`<div class="pv" style="width:${210*k}mm;height:${297*k}mm" role="img" aria-label="Page ${i+1}"><div style="transform:scale(${k});transform-origin:0 0;width:210mm">${pg.outerHTML}</div></div>`).join('');
+ const how={full:'One sheet per page.',half:'Cut each page in half along the dashed line.',quarter:'Cut each page into quarters along the dashed lines.'}[L.z];
+ $('#pr-sum').textContent=`${L.pages} page${L.pages>1?'s':''} of A4. ${how} ${n} student cop${n>1?'ies':'y'}${L.spare?`, ${L.spare} spare`:''}, then your copy with the answers.`;
+}
+function openPrint(set,id,lvl){if(!set.length)return;pr={set,id,lvl};$('#pr').hidden=false;
+ $('#pr-go').textContent=dl?'Download to print':'Print';
+ $('#pr-note').textContent=dl?'The sheets download as a file. Open it and the print window appears. Print on A4 at 100%.':'Print on A4 at 100% (actual size).';
+ prRender();$('#pr-go').focus()}
+function sheetFile(pages,title){return`<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@600;700&display=swap" rel="stylesheet"><style>${PRCSS}
+body{margin:0;background:#ece6f6;font-family:system-ui,sans-serif}.bar{position:sticky;top:0;z-index:1;display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 16px;background:#2b0a5c;color:#fff}.bar button{font:700 16px system-ui,sans-serif;padding:10px 20px;border:0;border-radius:8px;background:#00f0e0;color:#1a0633;cursor:pointer}.pgs{display:grid;gap:10mm;justify-content:center;padding:10mm}.pgs .pg{box-shadow:0 2px 12px rgba(0,0,0,.2)}
+@media print{@page{size:A4;margin:0}body{background:#fff}.bar{display:none}.pgs{display:block;padding:0}.pgs .pg{box-shadow:none;height:296mm;break-after:page}.pgs .pg:last-child{break-after:auto}}</style></head><body><div class="bar"><button onclick="print()">Print</button><span>Print on A4 paper at 100% scale (actual size).</span></div><div class="pgs">${pages}</div><script>function fit(){document.querySelectorAll('.cell').forEach(function(c){var s=100;while(c.scrollHeight>c.clientHeight+1&&s>80){s-=4;c.style.fontSize=s+'%'}})}document.fonts.ready.then(function(){fit();setTimeout(function(){print()},500)})<\/script></body></html>`}
+$('#pr-n').onchange=prRender;$('#pr-mode').onchange=prRender;
+$('#pr-x').onclick=()=>{$('#pr').hidden=true};
+$('#pr').addEventListener('keydown',e=>{if(e.key=='Escape')$('#pr').hidden=true});
+$('#pr-go').onclick=async()=>{if(!pr.html)return;const title=`${G[pr.id].n}, level ${pr.lvl}`;
+ if(dl){const name=`${BRAND.toLowerCase().replace(/\W+/g,'-')}-${G[pr.id].n.toLowerCase().replace(/[^a-z0-9]+/g,'-')}-level-${pr.lvl}-${today()}.html`;
+  try{await dl.save({filename:name,data:sheetFile(pr.html,title)});toast('Saved. Open the file and the print window appears.')}catch(e){toast('The download did not happen. Try again.')}return}
+ $('#pr-out').innerHTML=pr.html;window.print()};
 
 /* ---------- diagnostics ---------- */
 const NUMC=[
@@ -888,7 +1205,7 @@ function renderChecks(){
  $('#c-num').setAttribute('aria-pressed',ck.type=='num');$('#c-lit').setAttribute('aria-pressed',ck.type=='lit');
  let h='';
  if(ck.type=='num'){
-  let last='';NUMC.forEach((it,i)=>{if(it[1]!=last){h+=`<h3 style="margin-top:18px">${esc(it[1])}</h3>`;last=it[1]}
+  let last='';NUMC.forEach((it,i)=>{if(it[1]!=last){h+=`<h3 style="margin-top:18px">${esc(it[1])}</h3>`;last=it[1];if(it[0]=='neg')h+=`<details style="margin:0 0 10px"><summary>Thermometer for the student</summary><div id="c-th" class="thermo" style="height:380px;margin-top:10px"></div></details>`}
    h+=`<div class="item"><div><div>${esc(it[2])}</div><div class="ans">Answer: ${esc(it[3])}</div></div>${markBtns('n'+i)}</div>`});
   h=`<p class="small muted">The student works on paper or mini-whiteboard; you read questions aloud if reading is a barrier. Stop a section after two wrong in a row.</p>`+h;
  }else{
@@ -907,6 +1224,7 @@ function renderChecks(){
   });
  }
  $('#c-items').innerHTML=h;
+ const cth=$('#c-th');if(cth)thermo(cth,-10,10);
  const w=$('#c-words'),er=$('#c-err');
  if(w){w.oninput=()=>{ck.wcpm.words=w.value;saveCk();renderProfile()};er.oninput=()=>{ck.wcpm.err=er.value;saveCk();renderProfile()}}
  renderProfile();
@@ -1124,23 +1442,9 @@ $('#pv-r').onclick=()=>{pv.il=pv.il0;pv.moved=false;pvDraw()};
 pvSet();
 
 /* ---------- number line ---------- */
-let nl={s:-2,t:3};
 const nm=n=>n<0?'−'+Math.abs(n):String(n);
-function nlDraw(){
- const svg=$('#nl-svg'),W=svg.clientWidth||520,H=160,pad=24,X=n=>pad+(n+10)*(W-2*pad)/20,y=112;
- let t='';for(let n=-10;n<=10;n++){const big=n%5==0;t+=`<path d="M${X(n)} ${big?y-14:y-8} L${X(n)} ${big?y+14:y+8}" stroke="currentColor" stroke-width="2"/>`;if(big||W>=480)t+=`<text x="${X(n)}" y="${y+34}" text-anchor="middle" font-family="Lexend, sans-serif" font-size="${big?15:12}" fill="currentColor">${nm(n)}</text>`}
- const a=X(nl.s),b=X(nl.t),ch=nl.t-nl.s,hgt=Math.min(70,18+Math.abs(b-a)/3);
- const arc=ch?`<path d="M${a} ${y-6} Q${(a+b)/2} ${y-6-hgt*2} ${b} ${y-6}" fill="none" stroke="#e4572e" stroke-width="4" stroke-linecap="round"/><text x="${(a+b)/2}" y="${y-10-hgt}" text-anchor="middle" font-family="Lexend, sans-serif" font-weight="700" font-size="18" fill="#e4572e">${ch>0?'+':'−'}${Math.abs(ch)}</text>`:'';
- svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.style.color='var(--ink)';
- svg.innerHTML=`<path d="M${pad-6} ${y} L${W-pad+6} ${y}" stroke="currentColor" stroke-width="3"/>${t}${arc}<circle cx="${a}" cy="${y}" r="8" fill="#1c4fa0"/><circle cx="${b}" cy="${y}" r="8" fill="#e4572e"/>`;
- svg.setAttribute('aria-label',`Number line from −10 to 10. Start ${nm(nl.s)}, end ${nm(nl.t)}.`);
- $('#nl-sum').textContent=`${nm(nl.s)} ${ch>=0?'+':'−'} ${Math.abs(ch)} = ${nm(nl.t)}°C`;
-}
-$('#nl-in').oninput=()=>{const v=Math.round(+$('#nl-in').value);if(isNaN(v))return;nl.s=Math.max(-10,Math.min(10,v));nl.t=nl.s;nlDraw()};
-$('#nl-up').onclick=()=>{nl.t=Math.min(10,nl.t+1);nlDraw()};
-$('#nl-dn').onclick=()=>{nl.t=Math.max(-10,nl.t-1);nlDraw()};
-$('#nl-r').onclick=()=>{nl.t=nl.s;nlDraw()};
-const nlRO=new ResizeObserver(()=>nlDraw());nlRO.observe($('#nl-svg'));
+function nlInit(){const r=+$('#nl-rng').value;thermo($('#nl-th'),-r,r)}
+$('#nl-rng').onchange=nlInit;nlInit();Object.assign($('#nl-th')._th,{s:-2,n:3});thDraw($('#nl-th'));
 
 /* ---------- bar model ---------- */
 function bmDraw(){
@@ -1154,11 +1458,14 @@ function bmDraw(){
 ['#bm-w','#bm-p','#bm-s'].forEach(id=>$(id).oninput=bmDraw);bmDraw();
 
 /* ---------- word builder ---------- */
-const PM={'':'','trans':'across','ex':'out','im':'in','re':'back or again','sup':'under','de':'away','in':'in or into','pro':'forward','sus':'under','retro':'back','intro':'inward','pre':'before','contra':'against','e':'out','con':'together','ob':'against'};
+const PM={'':'','trans':'across','ex':'out','im':'in','re':'back or again','sup':'under','de':'away','in':'in or into','pro':'forward','sus':'under','retro':'back','intro':'inward','pre':'before','contra':'against','e':'out','con':'together','ob':'against','per':'through','sub':'under','at':'to or towards','dis':'apart'};
 const WB={
  port:{m:'carry',p:['','trans','ex','im','re','sup','de'],s:['','er','ed','able','ation'],w:'port porter portable ported transport transporter transported transportable transportation export exporter exported exportable exportation import importer imported importable importation report reporter reported reportable support supporter supported supportable deport deported deportation'},
  spect:{m:'look',p:['','in','re','pro','sus','retro','intro'],s:['','or','ed','ion','able','ful','ator'],w:'inspect inspector inspected inspection respect respected respectable respectful prospect prospector prospected suspect suspected retrospect introspection spectator'},
  dict:{m:'say',p:['','pre','contra','in','e'],s:['','ed','ion','able','ate','ator','ation'],w:'diction dictate dictator dictation predict predicted prediction predictable contradict contradicted contradiction indict indicted indictable edict'},
+ form:{m:'shape',p:['','trans','in','re','de','con','per'],s:['','ed','ation','al','ity'],w:'form formed formation formal transform transformed transformation inform informed information informal reform reformed reformation deform deformed deformation deformity conform conformed conformation conformal conformity perform performed'},
+ ject:{m:'throw',p:['','pro','in','re','e','sub','ob','de'],s:['','ed','ion','or','ive'],w:'project projected projection projector projective inject injected injection injector injective reject rejected rejection eject ejected ejection ejector ejective subject subjected subjection subjective object objected objection objector objective deject dejected dejection'},
+ tract:{m:'pull',p:['','at','dis','ex','con','sub','re','pro'],s:['','ed','ion','or','ive','able'],w:'tract traction tractor tractable attract attracted attraction attractive distract distracted distraction distractor extract extracted extraction extractor extractable contract contracted contraction contractor subtract subtracted subtraction subtractive retract retracted retraction retractor retractable protract protracted protraction protractor'},
  struct:{m:'build',p:['','con','in','de','ob','re'],s:['','ed','ion','ive','ure','or'],w:'construct constructed construction constructive instruct instructed instruction instructive instructor obstruct obstructed obstruction structure restructure destruction destructive'}};
 let wb={r:'port',p:'trans',s:'er'};
 const wbChip=(k,v,lab)=>`<button class="sm" data-wb="${k}" data-v="${v}" aria-pressed="${wb[k]==v}">${lab}</button>`;
@@ -1183,7 +1490,7 @@ function route(){
  $$('#nav a').forEach(a=>{if(a.getAttribute('href')=='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
 }
 function renderAll(){renderSession();renderChecks();renderTracker()}
-window.addEventListener('hashchange',()=>{route();scrollTo(0,0);if(location.hash=='#tools')nlDraw()});
+window.addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 if(!S.ui.stu&&S.students[0])S.ui.stu=S.students[0].id;
 renderChips();newP();renderAll();route();fileStatus();
 }

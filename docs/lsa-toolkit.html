@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Next Step toolkit</title>
-<meta name="claude:search" content="Next Step, a literacy and numeracy toolkit for learning support assistants and teaching assistants working with secondary students. Run timed 25-minute session plans, generate practice questions, run diagnostic checks, use live maths and word tools including a thermometer number line, print question sheets with a matching answer copy for the assistant, and track progress with stickers, saved to a CSV file. Bright 80s neon header and backgrounds with glowing doodles and particles around calm pastel panels and dyslexia-friendly fonts.">
+<title>Making Progress</title>
+<meta name="claude:search" content="Making Progress, a literacy and numeracy toolkit for learning support assistants and teaching assistants working with secondary students. The student types their name to start; staff run timed session plans, practice questions with a thermometer number line, diagnostic checks and printable sheets with an answer copy. Each student gets a progress report with charts, and records can save automatically to a shared school folder. Neon header and backgrounds around calm pastel panels and dyslexia-friendly fonts.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Lexend:wght@500;600;700&display=swap" rel="stylesheet">
@@ -171,7 +171,13 @@ summary{cursor:pointer;font-weight:700;min-height:32px}
 #sv-panel.th-on .stamp{right:auto;left:5%}
 @media(max-width:760px){#sv-panel{flex-direction:column}#sv-th{width:auto;height:300px;padding:0 12px 12px}#sv-th .th-c{grid-template-columns:max-content}#sv-th [data-d="5"],#sv-th [data-d="-5"],#sv-th .th-tip{display:none}#sv-th .th-svg{width:120px}}
 #pr{position:fixed;inset:0;z-index:25;background:rgba(26,6,51,.72);display:grid;place-items:center;padding:16px}
-#pr[hidden]{display:none}
+#pr[hidden],#rp[hidden]{display:none}
+#rp{position:fixed;inset:0;z-index:25;background:rgba(26,6,51,.72);display:grid;place-items:center;padding:16px}
+.who{margin-bottom:18px;border:3px solid var(--pink);box-shadow:0 0 18px rgba(255,43,214,.35)}
+.who label{font-family:Lexend,sans-serif;font-size:17px}
+.who input{font-size:20px;min-height:52px}
+#s-whomsg,#s-fstat{margin:10px 0 0}
+#f-btns{margin-top:10px}
 .pr-box{background:var(--paper);color:var(--ink);border-radius:20px;padding:20px;max-width:1040px;width:100%;max-height:100%;overflow:auto;box-shadow:0 0 0 3px var(--pink),0 0 30px rgba(255,43,214,.5)}
 .pr-sum{font:600 17px Lexend,sans-serif;margin:12px 0 0}
 .pr-prev{display:flex;flex-wrap:wrap;gap:16px;margin:12px 0;padding:14px;background:var(--card);border-radius:12px}
@@ -210,7 +216,7 @@ footer a{color:#fff}
 </g></svg>
  <div class="wrap">
   <div class="label">
-   <div class="brand"><div class="logo" aria-hidden="true">↗</div><h1>Next Step</h1></div>
+   <div class="brand"><div class="logo" aria-hidden="true">↗</div><h1>Making Progress</h1></div>
    <div class="ln"><b>Subject:</b> literacy and numeracy support for LSAs and TAs</div>
    <div class="ln"><b>For:</b> Key Stage 3 catch-up, SEND and EAL</div>
   </div>
@@ -230,8 +236,17 @@ footer a{color:#fff}
 <main>
 <!-- RUN A SESSION -->
 <section id="v-session" class="band"><div class="wrap">
+ <div class="card who">
+  <form id="s-who" class="row" style="align-items:flex-end" autocomplete="off">
+   <label style="flex:1 1 260px">Who’s working today?<input id="s-name" list="stu-names" maxlength="40" placeholder="Type your name" autocomplete="off"></label>
+   <label id="s-yearl" hidden>Year<select id="s-year"><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select></label>
+   <button class="p" type="submit" id="s-go">Start</button>
+  </form>
+  <datalist id="stu-names"></datalist>
+  <p class="small" id="s-whomsg" aria-live="polite"></p>
+  <p class="small muted" id="s-fstat"></p>
+ </div>
  <div class="row" style="margin-bottom:18px">
-  <label>Student<select id="s-stu"></select></label>
   <label>Session plan<select id="s-plan"></select></label>
   <label>Level<select id="s-lvl"><option value="1">1 · secure the basics</option><option value="2" selected>2 · core</option><option value="3">3 · stretch</option></select></label>
  </div>
@@ -420,7 +435,7 @@ footer a{color:#fff}
 <!-- TRACKER -->
 <section id="v-tracker" class="band"><div class="wrap">
  <h2>Progress tracker</h2>
- <p class="intro small">Records are kept in this browser on this device and are never sent anywhere. Use initials, not full names, and follow your school's data protection policy. Use Save to file after each session so your records are always on your computer, and keep the file somewhere your school approves.</p>
+ <p class="intro small">Every student has their own record and progress report. Records are kept in this browser and, once you connect one, in a shared folder on your school’s drive, so other staff see the same records. Follow your school’s data protection policy: use a folder only staff can open.</p>
  <div class="grid2">
   <div>
    <div id="t-stu" class="cards" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))"></div>
@@ -429,10 +444,16 @@ footer a{color:#fff}
    <div class="scroll"><table class="stack" id="t-log"><thead><tr><th>Date</th><th>Student</th><th>Session</th><th>Result</th><th>Note</th><th></th></tr></thead><tbody></tbody></table></div>
   </div>
   <div style="display:grid;gap:18px;align-content:start">
+   <div class="card" id="f-card">
+    <h3>Shared folder</h3>
+    <p class="small" id="f-status"></p>
+    <div class="row" id="f-btns"></div>
+    <p class="note">Each student gets a record file in <b>Student records</b> and a progress report in <b>Progress reports</b>. Changes save automatically, and records other staff have saved load when you open Making Progress. Works in Chrome or Microsoft Edge on a laptop.</p>
+   </div>
    <form class="card" id="t-add">
     <h3>Add a student</h3>
     <div class="row">
-     <label>Initials<input id="a-name" required maxlength="12" placeholder="e.g. KD" style="width:7em"></label>
+     <label>Name<input id="a-name" required maxlength="40" placeholder="e.g. Kai Davies" style="width:13em"></label>
      <label>Year<select id="a-year"><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select></label>
     </div>
     <label style="margin-top:10px">Needs or notes<input id="a-needs" placeholder="e.g. EAL (Polish), dyslexia screening"></label>
@@ -443,13 +464,12 @@ footer a{color:#fff}
     <h3>Save to a file</h3>
     <p class="small" id="t-status"></p>
     <div class="row"><button class="p" id="t-save">Save to file (CSV)</button><label class="btnlike" for="t-file">Open a saved file</label><input type="file" id="t-file" accept=".csv,text/csv" class="vh"></div>
-    <p class="note">The file holds every student and session. It opens in Excel or Google Sheets, and you can open it here on any computer to carry on. Opening a file adds its records to what is already here; nothing is lost, and anything in both is updated to the file's version.</p>
+    <p class="note">Use this if you are not using a shared folder. The file holds every student and session. It opens in Excel or Google Sheets, and you can open it here on any computer to carry on. Opening a file adds its records to what is already here; nothing is lost, and anything in both is updated to the file's version.</p>
     <details style="margin-top:10px"><summary>Copy and paste instead</summary>
      <div class="row" style="margin-top:8px"><button class="sm" id="t-copy">Copy records</button></div>
      <label style="margin-top:8px">Or paste records copied earlier<textarea id="t-in"></textarea></label>
      <div class="row" style="margin-top:8px"><button class="sm" id="t-restore">Load pasted records</button></div>
     </details>
-    <div class="row" style="margin-top:12px"><button class="r" id="t-samples">Remove sample data</button></div>
     <div class="small muted" id="t-msg"></div>
    </div>
   </div>
@@ -458,7 +478,7 @@ footer a{color:#fff}
 </main>
 
 <footer class="band"><div class="pts" aria-hidden="true"></div><div class="wrap" style="position:relative">
- <p><b>Next Step</b> is part of Staffroom Reference. Session plans and practice items are original and free to adapt. Evidence summaries were checked in December 2026; follow the links for the current versions.</p>
+ <p><b>Making Progress</b> is part of Staffroom Reference. Session plans and practice items are original and free to adapt. Evidence summaries were checked in December 2026; follow the links for the current versions.</p>
 </div></footer>
 
 <div id="sv" role="dialog" aria-modal="true" aria-label="Student view">
@@ -488,6 +508,13 @@ footer a{color:#fff}
   <p id="pr-sum" class="pr-sum" aria-live="polite"></p>
   <div id="pr-prev" class="pr-prev" aria-label="Preview of the printed pages"></div>
   <div class="row" style="align-items:center"><button class="p" id="pr-go">Print</button><span class="note" id="pr-note" style="margin:0"></span></div>
+ </div>
+</div>
+<div id="rp" role="dialog" aria-modal="true" aria-labelledby="rp-h" hidden>
+ <div class="pr-box">
+  <div class="row" style="justify-content:space-between;align-items:center"><h2 id="rp-h" style="margin:0">Progress report</h2><div class="row"><button class="p" id="rp-dl">Download</button><button id="rp-pr">Print</button><button id="rp-x">Close</button></div></div>
+  <p class="note" id="rp-note"></p>
+  <div id="rp-body"></div>
  </div>
 </div>
 <div id="pr-m" aria-hidden="true"></div>
@@ -934,17 +961,15 @@ const KEY='lsa-toolkit-v1';
 const uid=()=>Math.random().toString(36).slice(2,9);
 let S=null;
 try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
-if(!S||!Array.isArray(S.students)){
- const a='smpl1',b='smpl2';
- S={students:[{id:a,name:'JT',year:'7',needs:'Dyslexia screening flagged; reads slowly',focus:'Reading longer words',sample:true},{id:b,name:'MS',year:'8',needs:'EAL (arrived Year 7)',focus:'Fractions of amounts',sample:true}],
- log:[],ui:{plan:'decode',stu:a,lvl:'2',gen:'tables'}};
- const ds=[18,15,11,8,4,1];
- ds.forEach((d,i)=>{const dt=new Date();dt.setDate(dt.getDate()-d);const day=dt.getFullYear()+'-'+pad(dt.getMonth()+1)+'-'+pad(dt.getDate());
-  S.log.push({id:uid(),date:day,stu:a,plan:i%2?'fluency':'decode',score:4+i,total:10,mins:25,wcpm:i%2?78+i*4:'',note:i==5?'Chunked "information" unaided. Next: -tion words.':'',sample:true});
-  S.log.push({id:uid(),date:day,stu:b,plan:'frac',score:3+Math.min(i,4),total:8,mins:25,wcpm:'',note:i==5?'Uses the bar model without prompting. Next: non-unit fractions.':'',sample:true})});
-}
+if(!S||!Array.isArray(S.students))S={students:[],log:[],ui:{}};
+const now=()=>new Date().toISOString();
+S.gone=S.gone||[];S.goneStu=S.goneStu||[];
+if(S.students.some(s=>s.sample)||S.log.some(l=>l.sample)){S.log=S.log.filter(l=>!l.sample);S.students=S.students.filter(s=>!s.sample||S.log.some(l=>l.stu==s.id))}
+let dir=null,dirOK=false,fsT=null;
 S.ui=Object.assign({plan:'decode',stu:'',lvl:'2',gen:'tables'},S.ui||{});
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(typeof fileStatus=='function')fileStatus()}
+if(!S.students.some(s=>s.id==S.ui.stu))S.ui.stu='';
+function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(){saveLocal();if(typeof fileStatus=='function')fileStatus();queueFS()}
 const stuName=id=>{const s=S.students.find(s=>s.id==id);return s?`${s.name} (Y${s.year})`:'(removed)'};
 
 let undoFn=null,toastT;
@@ -952,7 +977,7 @@ function toast(t,u){$('#toast-t').textContent=t;$('#toast-u').style.display=u?''
 $('#toast-u').onclick=()=>{if(undoFn){undoFn();undoFn=null}$('#toast').style.display='none'};
 
 function stuOptions(sel,blank){
- sel.innerHTML=(blank?`<option value="">${blank}</option>`:'')+S.students.map(s=>`<option value="${esc(s.id)}">${esc(s.name)} · Year ${esc(s.year)}${s.sample?' (sample)':''}</option>`).join('');
+ sel.innerHTML=(blank?`<option value="">${blank}</option>`:'')+S.students.map(s=>`<option value="${esc(s.id)}">${esc(s.name)} · Year ${esc(s.year)}</option>`).join('');
 }
 
 /* ---------- session ---------- */
@@ -960,8 +985,7 @@ let sSet=[],timer={left:0,total:0,run:false,iv:null};
 const sPlan=$('#s-plan');
 sPlan.innerHTML=`<optgroup label="Literacy">${PLANS.filter(p=>p.a=='lit').map(p=>`<option value="${p.id}">${esc(p.n)}</option>`).join('')}</optgroup><optgroup label="Numeracy">${PLANS.filter(p=>p.a=='num').map(p=>`<option value="${p.id}">${esc(p.n)}</option>`).join('')}</optgroup>`;
 function renderSession(){
- stuOptions($('#s-stu'),'No student selected');
- $('#s-stu').value=S.ui.stu||'';sPlan.value=S.ui.plan;$('#s-lvl').value=S.ui.lvl;
+ renderWho();sPlan.value=S.ui.plan;$('#s-lvl').value=S.ui.lvl;
  const p=P[S.ui.plan];const tot=p.ph.reduce((s,x)=>s+x[0],0);
  const st=S.students.find(s=>s.id==S.ui.stu);
  $('#s-planbox').innerHTML=`<span class="tag ${p.a=='num'?'n':''}">${p.a=='num'?'Numeracy':'Literacy'} · ${tot} minutes</span>
@@ -992,19 +1016,18 @@ $('#s-start').onclick=()=>{
  timer.iv=setInterval(()=>{timer.left--;if(timer.left<=0){timer.left=0;clearInterval(timer.iv);timer.run=false;$('#s-start').textContent='Start'}showTime()},1000);showTime();
 };
 $('#s-reset').onclick=()=>{clearInterval(timer.iv);timer.run=false;timer.left=timer.total;$('#s-start').textContent='Start';showTime()};
-$('#s-stu').onchange=e=>{S.ui.stu=e.target.value;save();renderSession()};
 sPlan.onchange=e=>{S.ui.plan=e.target.value;save();clearInterval(timer.iv);timer.run=false;$('#s-start').textContent='Start';renderSession()};
 $('#s-lvl').onchange=e=>{S.ui.lvl=e.target.value;save();newSessionSet()};
 $('#s-new').onclick=newSessionSet;
 $('#s-ans').onclick=e=>{const on=e.target.getAttribute('aria-pressed')!='true';e.target.setAttribute('aria-pressed',on);$('#s-practice').classList.toggle('showa',on)};
 $('#s-sv').onclick=()=>openSV(sSet,P[S.ui.plan].g,true);
-$('#s-print').onclick=()=>openPrint(sSet,P[S.ui.plan].g,S.ui.lvl);
+$('#s-print').onclick=()=>openPrint(sSet,P[S.ui.plan].g,S.ui.lvl,S.students.find(x=>x.id==S.ui.stu)?.name);
 $('#s-qs').onclick=e=>{const b=e.target.closest('[data-say]');if(b)speak(sSet[+b.dataset.say][2]||sSet[+b.dataset.say][1])};
 $('#s-log').onsubmit=e=>{
  e.preventDefault();
- if(!S.ui.stu){$('#l-msg').textContent='Choose a student first (add one in the tracker).';return}
+ if(!S.ui.stu){$('#l-msg').textContent='Type the student’s name at the top first.';return}
  const p=P[S.ui.plan];
- S.log.push({id:uid(),date:today(),stu:S.ui.stu,plan:p.id,score:$('#l-score').value,total:$('#l-total').value,mins:$('#l-mins').value,wcpm:$('#l-wcpm').value,note:$('#l-note').value.trim()});
+ S.log.push({id:uid(),upd:now(),date:today(),stu:S.ui.stu,plan:p.id,score:$('#l-score').value,total:$('#l-total').value,mins:$('#l-mins').value,wcpm:$('#l-wcpm').value,note:$('#l-note').value.trim()});
  save();$('#l-score').value='';$('#l-wcpm').value='';$('#l-note').value='';$('#l-msg').textContent=`Saved for ${stuName(S.ui.stu)}.`;renderTracker();
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-run]');if(!b)return;S.ui.plan=b.dataset.run;save();clearInterval(timer.iv);timer.run=false;$('#s-start').textContent='Start';location.hash='session';renderSession();scrollTo(0,0)});
@@ -1069,7 +1092,7 @@ $$('[data-bg]').forEach(b=>b.onclick=()=>{sv.bg=b.dataset.bg;$('#sv-panel').styl
 document.addEventListener('keydown',e=>{if(!$('#sv').classList.contains('on'))return;if(e.key=='Escape')$('#sv-x').click();if(e.key=='ArrowRight')$('#sv-next').click();if(e.key=='ArrowLeft')$('#sv-prev').click()});
 
 /* ---------- print sheets ---------- */
-const BRAND='Next Step';
+const BRAND='Making Progress';
 const PRS={tables:{},bonds:{},pv:{},round:{},addsub:{w:14},mult:{w:16},div:{w:16},fracamt:{w:8},fraceq:{w:6},fdp:{w:8},neg:{},words:{w:18},order:{w:8},time:{w:10},units:{},ratio:{w:12},equations:{w:14},area:{w:12},seq:{},
  spell:{d:1},subsci:{d:1},subhum:{d:1},subme:{d:1},chunk:{l:1,i:'Split each word into chunks, like fan / tas / tic.'},morph:{l:1,i:'Write what the part in bold means.'},homo:{i:'Write the correct word on the line.'},bbs:{l:2,i:'Finish each sentence so it makes sense.'},punct:{l:2,i:'Rewrite each sentence with the correct punctuation.'},vocab:{l:2,i:'Explain the word, then use it in a sentence.'},better:{l:1,i:'Write a better word on the line.'}};
 const PROMPTS={num:['What do you know already?','Can you estimate first?','Show me how you worked it out.','How could you check it?'],nl:['Where do you start on the thermometer?','Up (+) or down (−)? How many jumps?','Is the answer warmer or colder than the start?'],lit:['Read it aloud to me first.','Can you split it into chunks?','Read it back: does it make sense?']};
@@ -1109,7 +1132,7 @@ const CW={full:196,half:196,quarter:94},THH={full:190,half:92,quarter:92},CPP={q
 let pr={set:[],id:'',lvl:1};
 function sheetCell(kind,o,a,b,z,cont){
  const id=o.id,p=PRS[id]||{},items=o.set.slice(a,b),last=b==o.set.length,first=a==0,num=G[id].a=='num',len=q=>strip(q[0]).length;
- const hd=`<div class="hd"><div class="tt">${esc(G[id].n)}<small>Level ${esc(o.lvl)}${cont?' · continued':''}</small></div><div class="nm">${kind=='stu'?'Name<i></i>Date<i></i>':'<b>LSA copy with answers</b>'}</div></div>`;
+ const hd=`<div class="hd"><div class="tt">${esc(G[id].n)}<small>Level ${esc(o.lvl)}${cont?' · continued':''}</small></div><div class="nm">${kind=='stu'?(o.name?`Name <b>${esc(o.name)}</b> &nbsp;Date<i></i>`:'Name<i></i>Date<i></i>'):'<b>LSA copy with answers</b>'}</div></div>`;
  const ft=last?`<div class="ft"><span>Score<i></i>/ ${o.set.length}</span><span>${BRAND}</span></div>`:'';
  if(kind=='stu'){
   const avail=CW[z]-(o.nl?30:0);
@@ -1149,14 +1172,14 @@ function pagesHTML(L){const per=CPP[L.z],cut=L.z=='half'?'<i class="cut h"></i>'
  for(let i=0;i<L.cells.length;i+=per)h+=`<div class="pg ${L.z}">${L.cells.slice(i,i+per).map(c=>`<div class="cell ${c[0]}">${c[1]}</div>`).join('')}${cut}</div>`;return h}
 async function prRender(){
  $('#pr-sum').textContent='Laying out the sheets…';try{await document.fonts.ready}catch(e){}
- const o={set:pr.set,id:pr.id,lvl:pr.lvl,nl:nlRange(pr.set)},n=+$('#pr-n').value,L=layout(o,n,$('#pr-mode').value);
+ const n=+$('#pr-n').value,o={set:pr.set,id:pr.id,lvl:pr.lvl,nl:nlRange(pr.set),name:n==1?pr.name:''},L=layout(o,n,$('#pr-mode').value);
  pr.L=L;pr.html=pagesHTML(L);
  const k=.34,tmp=document.createElement('div');tmp.innerHTML=pr.html;
  $('#pr-prev').innerHTML=[...tmp.children].map((pg,i)=>`<div class="pv" style="width:${210*k}mm;height:${297*k}mm" role="img" aria-label="Page ${i+1}"><div style="transform:scale(${k});transform-origin:0 0;width:210mm">${pg.outerHTML}</div></div>`).join('');
  const how={full:'One sheet per page.',half:'Cut each page in half along the dashed line.',quarter:'Cut each page into quarters along the dashed lines.'}[L.z];
  $('#pr-sum').textContent=`${L.pages} page${L.pages>1?'s':''} of A4. ${how} ${n} student cop${n>1?'ies':'y'}${L.spare?`, ${L.spare} spare`:''}, then your copy with the answers.`;
 }
-function openPrint(set,id,lvl){if(!set.length)return;pr={set,id,lvl};$('#pr').hidden=false;
+function openPrint(set,id,lvl){if(!set.length)return;pr={set,id,lvl,name:arguments[3]||''};$('#pr').hidden=false;
  $('#pr-go').textContent=dl?'Download to print':'Print';
  $('#pr-note').textContent=dl?'The sheets download as a file. Open it and the print window appears. Print on A4 at 100%.':'Print on A4 at 100% (actual size).';
  prRender();$('#pr-go').focus()}
@@ -1263,17 +1286,17 @@ $('#c-save').onclick=()=>{
  if(!ck.stu){$('#c-msg').textContent='Choose a student first.';return}
  const pr=profile().filter(s=>s.n);if(!pr.length){$('#c-msg').textContent='Mark some items first.';return}
  const y=pr.reduce((t,s)=>t+s.y,0),n=pr.reduce((t,s)=>t+s.n,0);const f=ck.type=='lit'?fluencyCalc():null;
- S.log.push({id:uid(),date:today(),stu:ck.stu,plan:ck.type=='num'?'check-num':'check-lit',score:y,total:n,mins:'',wcpm:f?f.wcpm:'',note:pr.map(s=>`${s.name} ${s.y}/${s.n}`).join('; ')});
+ S.log.push({id:uid(),upd:now(),date:today(),stu:ck.stu,plan:ck.type=='num'?'check-num':'check-lit',score:y,total:n,mins:'',wcpm:f?f.wcpm:'',note:pr.map(s=>`${s.name} ${s.y}/${s.n}`).join('; ')});
  save();renderTracker();$('#c-msg').textContent=`Saved to ${stuName(ck.stu)}'s record.`;
 };
 
 /* ---------- tracker ---------- */
 const planName=id=>id=='check-num'?'Numeracy check':id=='check-lit'?'Literacy check':P[id]?.n||id;
-function stickers(id,L,sc,wc){
- const B=[['First session',L.length>=1,'#fff35c'],['5 sessions',L.length>=5,'#00f0e0'],['10 sessions',L.length>=10,'#ff2bd6'],
+function stickerList(id,L,sc,wc){return [['First session',L.length>=1,'#fff35c'],['5 sessions',L.length>=5,'#00f0e0'],['10 sessions',L.length>=10,'#ff2bd6'],
   ['Personal best',sc.length>=2&&sc[sc.length-1]>=Math.max(...sc.slice(0,-1)),'#b26bff'],
-  ['Reading up',wc.length>=2&&wc[wc.length-1]>wc[0],'#00f0e0'],['Check done',S.log.some(l=>l.stu==id&&String(l.plan).startsWith('check')),'#fff35c']];
- return B.map(([n,on,c])=>`<span class="stk${on?'':' off'}" style="--g:${c}" title="${on?'Earned':'Not yet earned'}: ${n}">${n}</span>`).join('');
+  ['Reading up',wc.length>=2&&wc[wc.length-1]>wc[0],'#00f0e0'],['Check done',S.log.some(l=>l.stu==id&&String(l.plan).startsWith('check')),'#fff35c']]}
+function stickers(id,L,sc,wc){
+ return stickerList(id,L,sc,wc).map(([n,on,c])=>`<span class="stk${on?'':' off'}" style="--g:${c}" title="${on?'Earned':'Not yet earned'}: ${n}">${n}</span>`).join('');
 }
 function renderTracker(){
  const f=$('#t-filter').value;
@@ -1290,28 +1313,28 @@ function renderTracker(){
   ${sc.length?`<div class="small muted">Session scores, oldest to newest</div><div class="spark" aria-label="Scores: ${sc.join(', ')}%">${sc.map(v=>`<i style="height:${Math.max(4,v)}%" title="${v}%"></i>`).join('')}</div>`:''}
   ${wc.length>1?`<p class="small" style="margin-top:8px"><b>Reading speed:</b> ${wc[0]} → ${wc[wc.length-1]} words correct per minute</p>`:''}
   <div class="stks" aria-label="Sticker book">${stickers(s.id,L,sc,wc)}</div>
-  <div class="row" style="margin-top:12px"><button class="sm" data-sess="${esc(s.id)}">Start session</button><button class="sm r" data-delstu="${esc(s.id)}">Remove</button></div></article>`}).join(''):'<div class="card"><h3>No students yet</h3><p>Add a student on the right to start logging sessions.</p></div>';
+  <div class="row" style="margin-top:12px"><button class="sm" data-sess="${esc(s.id)}">Start session</button><button class="sm" data-report="${esc(s.id)}">Progress report</button><button class="sm r" data-delstu="${esc(s.id)}">Remove</button></div></article>`}).join(''):'<div class="card"><h3>No students yet</h3><p>Students are added when they type their name on the Run a session screen. You can also add one on the right.</p></div>';
  const rows=S.log.filter(l=>!$('#t-filter').value||l.stu==$('#t-filter').value).sort((a,b)=>a.date<b.date?1:-1);
  $('#t-log tbody').innerHTML=rows.length?rows.map(l=>`<tr><td>${esc(l.date)}</td><td>${esc(stuName(l.stu))}</td><td>${esc(planName(l.plan))}</td><td>${l.score!==''&&l.score!=null?esc(l.score)+'/'+esc(l.total):''}${l.wcpm?` · ${esc(l.wcpm)} wcpm`:''}</td><td>${esc(l.note)}</td><td><button class="sm r" data-dellog="${esc(l.id)}" aria-label="Delete entry">Delete</button></td></tr>`).join(''):'<tr><td colspan="6" class="muted">No sessions logged yet.</td></tr>';
 }
 $('#t-filter').onchange=renderTracker;
 $('#t-add').onsubmit=e=>{e.preventDefault();const n=$('#a-name').value.trim();if(!n)return;
- const s={id:uid(),name:n,year:$('#a-year').value,needs:$('#a-needs').value.trim(),focus:$('#a-focus').value.trim()};
+ const s={id:uid(),upd:now(),name:n,year:$('#a-year').value,needs:$('#a-needs').value.trim(),focus:$('#a-focus').value.trim()};
  S.students.push(s);if(!S.ui.stu)S.ui.stu=s.id;save();e.target.reset();renderAll();toast(`Added ${n}.`)};
 document.addEventListener('click',e=>{
  const d=e.target.closest('[data-dellog]');
- if(d){const i=S.log.findIndex(l=>l.id==d.dataset.dellog);if(i<0)return;const [rm]=S.log.splice(i,1);save();renderTracker();toast('Entry deleted.',()=>{S.log.push(rm);save();renderTracker()});return}
+ if(d){const i=S.log.findIndex(l=>l.id==d.dataset.dellog);if(i<0)return;const [rm]=S.log.splice(i,1);S.gone.push({id:rm.id,stu:rm.stu,t:now()});save();renderTracker();toast('Entry deleted.',()=>{S.gone=S.gone.filter(g=>g.id!=rm.id);rm.upd=now();S.log.push(rm);save();renderTracker()});return}
  const ds=e.target.closest('[data-delstu]');
  if(ds){const id=ds.dataset.delstu;const st=S.students.find(s=>s.id==id);const logs=S.log.filter(l=>l.stu==id);
-  S.students=S.students.filter(s=>s.id!=id);S.log=S.log.filter(l=>l.stu!=id);if(S.ui.stu==id)S.ui.stu='';save();renderAll();
-  toast(`Removed ${st.name} and ${logs.length} entries.`,()=>{S.students.push(st);S.log.push(...logs);save();renderAll()});return}
+  S.students=S.students.filter(s=>s.id!=id);S.log=S.log.filter(l=>l.stu!=id);S.goneStu=S.goneStu.filter(g=>g.id!=id);S.goneStu.push({id,t:now(),name:st.name});if(S.ui.stu==id)S.ui.stu='';save();renderAll();
+  toast(`Removed ${st.name} and ${logs.length} entries.`,()=>{S.goneStu=S.goneStu.filter(g=>g.id!=id);st.upd=now();S.students.push(st);S.log.push(...logs);save();renderAll()});return}
  const ss=e.target.closest('[data-sess]');
  if(ss){S.ui.stu=ss.dataset.sess;save();location.hash='session';renderSession();scrollTo(0,0)}
 });
 /* ---------- save to / open from a CSV file ---------- */
 let dl=null;
-if(window.claude?.use) window.claude.use('downloads').then(d=>{dl=d}).catch(()=>{});
-const COLS=['Record','ID','Date','Student ID','Initials','Year','Needs','Focus','Session','Plan code','Score','Out of','Minutes','WCPM','Note','Sample'];
+if(window.claude?.use) window.claude.use('downloads').then(d=>{dl=d;if(typeof renderFolder=='function')renderFolder()}).catch(()=>{});
+const COLS=['Record','ID','Date','Student ID','Name','Year','Needs','Focus','Session','Plan code','Score','Out of','Minutes','WCPM','Note','Sample'];
 const cell=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return /[",\n\r]/.test(v)||v!==v.trim()?`"${v.replace(/"/g,'""')}"`:v};
 const uncell=v=>/^'[=+\-@]/.test(v)?v.slice(1):v;
 function toCSV(){
@@ -1338,10 +1361,10 @@ function importCSV(t){
  let ns=0,nl=0,up=0;
  rows.slice(1).forEach(r=>{
   const type=g(r,'Record').toLowerCase(),id=g(r,'ID')||uid();
-  if(type=='student'){const o={id,name:g(r,'Initials'),year:g(r,'Year'),needs:g(r,'Needs'),focus:g(r,'Focus')};if(g(r,'Sample'))o.sample=true;
+  if(type=='student'){const o={id,upd:now(),name:g(r,'Name')||g(r,'Initials'),year:g(r,'Year'),needs:g(r,'Needs'),focus:g(r,'Focus')};if(g(r,'Sample'))o.sample=true;
    const i=S.students.findIndex(s=>s.id==id);if(i<0){S.students.push(o);ns++}else{S.students[i]=o;up++}}
   else if(type=='session'){const o={id,date:g(r,'Date'),stu:g(r,'Student ID'),plan:g(r,'Plan code')||g(r,'Session'),score:g(r,'Score'),total:g(r,'Out of'),mins:g(r,'Minutes'),wcpm:g(r,'WCPM'),note:g(r,'Note')};if(g(r,'Sample'))o.sample=true;
-   if(o.stu&&!S.students.some(s=>s.id==o.stu)){const st={id:o.stu,name:g(r,'Initials')||'?',year:g(r,'Year'),needs:'',focus:''};S.students.push(st);ns++}
+   if(o.stu&&!S.students.some(s=>s.id==o.stu)){const st={id:o.stu,name:g(r,'Name')||g(r,'Initials')||'?',year:g(r,'Year'),needs:'',focus:''};S.students.push(st);ns++}
    const i=S.log.findIndex(l=>l.id==id);if(i<0){S.log.push(o);nl++}else{S.log[i]=o;up++}}
  });
  if(!S.students.some(s=>s.id==S.ui.stu))S.ui.stu=S.students[0]?.id||'';
@@ -1356,7 +1379,7 @@ function fileStatus(){
 }
 function markSaved(){S.ui.fileAt=new Date().toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'});S.ui.fileSig=sig();save()}
 $('#t-save').onclick=async()=>{
- const name=`lsa-toolkit-records-${today()}.csv`,data=toCSV();
+ const name=`making-progress-records-${today()}.csv`,data=toCSV();
  if(dl){
   try{await dl.save({filename:name,data});markSaved();toast('Saved. Look in your Downloads folder, or wherever you chose.')}
   catch(e){const c=e?.code;toast(c=='declined'?'Not saved.':c=='rate_limited'?'A save is already waiting for you to confirm.':c=='host_unavailable'?'This app cannot save files: open the toolkit in a web browser on a computer.':'Saving a file is not available here: use Copy and paste instead.')}
@@ -1378,8 +1401,190 @@ function doImport(text,src){
 $('#t-file').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>doImport(t,f.name)).finally(()=>{e.target.value=''})};
 $('#t-copy').onclick=()=>copy(toCSV().replace(/^﻿/,''),'Records copied. Paste them into a document or spreadsheet.');
 $('#t-restore').onclick=()=>{if(doImport($('#t-in').value,'pasted records'))$('#t-in').value=''};
-$('#t-samples').onclick=()=>{const old={students:S.students,log:S.log};S.students=S.students.filter(s=>!s.sample);S.log=S.log.filter(l=>!l.sample);
- if(!S.students.some(s=>s.id==S.ui.stu))S.ui.stu=S.students[0]?.id||'';save();renderAll();toast('Sample data removed.',()=>{S.students=old.students;S.log=old.log;save();renderAll()})};
+
+/* ---------- who's working today ---------- */
+const findStu=n=>{n=String(n).trim().replace(/\s+/g,' ').toLowerCase();return n?S.students.find(s=>s.name.trim().replace(/\s+/g,' ').toLowerCase()==n):null};
+function whoState(){const v=$('#s-name').value.trim(),isNew=!!v&&!findStu(v);$('#s-yearl').hidden=!isNew;$('#s-go').textContent=isNew?'Add new student':'Start'}
+function renderWho(){
+ const st=S.students.find(s=>s.id==S.ui.stu),inp=$('#s-name');
+ $('#stu-names').innerHTML=S.students.map(s=>`<option value="${esc(s.name)}">Year ${esc(s.year)}</option>`).join('');
+ if(document.activeElement!==inp)inp.value=st?st.name:'';
+ whoState();
+ const n=st?S.log.filter(l=>l.stu==st.id&&!String(l.plan).startsWith('check')).length:0;
+ $('#s-whomsg').innerHTML=st?`Working with <b>${esc(st.name)}</b> (Year ${esc(st.year)}): ${n} session${n==1?'':'s'} so far. <button type="button" class="sm" data-report="${esc(st.id)}">Progress report</button>`:'Type the student’s name to start. A new name adds a new student.';
+}
+$('#s-name').oninput=whoState;
+$('#s-who').onsubmit=e=>{e.preventDefault();const v=$('#s-name').value.trim().replace(/\s+/g,' ');if(!v){$('#s-name').focus();return}
+ let st=findStu(v);
+ if(!st){st={id:uid(),upd:now(),name:v,year:$('#s-year').value,needs:'',focus:''};S.students.push(st);toast(`Added ${v}. You can add their needs in the Progress tracker.`)}
+ S.ui.stu=st.id;save();$('#s-name').blur();renderAll()};
+
+/* ---------- progress reports ---------- */
+const RPCSS=`.rpt{background:#fff;color:#14213d;font:15px/1.5 "Atkinson Hyperlegible",Verdana,sans-serif;max-width:190mm;margin:0 auto;padding:6mm 5mm;text-align:left}
+.rpt *{box-sizing:border-box;min-width:0}
+.rpt h1,.rpt h2{font-family:Lexend,"Atkinson Hyperlegible",sans-serif;line-height:1.15;margin:0 0 .4em;color:#2b0a5c}
+.rpt .rh{background:linear-gradient(135deg,#2b0a5c,#4a1490 45%,#0a7f8f);color:#fff;border-radius:12px;padding:14px 18px;margin-bottom:14px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rpt .rh h1{color:#fff;font-size:28px;margin:0}.rpt .rh p{margin:4px 0 0;color:#f1ecff}
+.rpt .kf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.rpt .kf div{border:1.5px solid #d5dbe8;border-radius:10px;padding:8px 10px}
+.rpt .kf b{display:block;font:700 26px/1.1 Lexend,sans-serif;color:#14213d}
+.rpt .kf span{font-size:13px;color:#4b5a78}
+.rpt h2{font-size:19px;margin-top:18px;border-bottom:2px solid #ff2bd6;padding-bottom:4px}
+.rpt .lead{font-size:16px;font-weight:700;margin:0 0 6px}
+.rpt p{margin:0 0 8px}
+.rpt table{border-collapse:collapse;width:100%;font-size:13.5px}
+.rpt th,.rpt td{text-align:left;padding:5px 6px;border-bottom:1px solid #e3e8f2;vertical-align:top}
+.rpt th{font-family:Lexend,sans-serif;font-size:13px;color:#4b5a78}
+.rpt svg{display:block;width:100%;height:auto;margin:6px 0 4px}
+.rpt .bdg{display:flex;flex-wrap:wrap;gap:8px}
+.rpt .bdg span{border-radius:999px;padding:4px 12px;font:700 13px Lexend,sans-serif;color:#1a0633;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rpt .muted{color:#4b5a78}
+.rpt .ft{margin-top:18px;font-size:12.5px;color:#4b5a78;border-top:1px solid #e3e8f2;padding-top:8px}
+@media(max-width:600px){.rpt .kf{grid-template-columns:repeat(2,minmax(0,1fr))}.rpt table{font-size:12.5px}}
+@media print{.rpt{padding:0;max-width:none}.rpt tr,.rpt svg,.rpt .kf{break-inside:avoid}}`;
+document.head.insertAdjacentHTML('beforeend',`<style>${RPCSS}</style>`);
+const pct=l=>Math.round(l.score/l.total*100);
+const fmtD=d=>{const [y,m,dd]=String(d).split('-').map(Number);return y&&m&&dd?new Date(y,m-1,dd).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):String(d)};
+const fmtS=d=>{const [y,m,dd]=String(d).split('-').map(Number);return y&&m&&dd?new Date(y,m-1,dd).toLocaleDateString('en-GB',{day:'numeric',month:'short'}):String(d)};
+function scoreChart(d){
+ if(d.length<2)return'';d=d.slice(-20);
+ const W=640,H=200,l=40,r=8,t=20,b=26,iw=W-l-r,ih=H-t-b,bw=iw/d.length,gap=Math.max(2,Math.min(10,bw*.25)),vs=d.map(pct),mx=vs.indexOf(Math.max(...vs));
+ let g=[0,50,100].map(v=>{const y=t+ih-ih*v/100;return`<line x1="${l}" x2="${W-r}" y1="${y}" y2="${y}" stroke="#e3e8f2" stroke-width="1"/><text x="${l-6}" y="${y+4}" text-anchor="end" font-size="11" fill="#4b5a78">${v}%</text>`}).join('');
+ d.forEach((x,i)=>{const v=vs[i],h=Math.max(2,ih*Math.min(v,100)/100),X=l+i*bw+gap/2,w=bw-gap,Y=t+ih-h,rr=Math.min(4,w/2,h);
+  g+=`<path d="M${X} ${t+ih}V${Y+rr}Q${X} ${Y} ${X+rr} ${Y}H${X+w-rr}Q${X+w} ${Y} ${X+w} ${Y+rr}V${t+ih}Z" fill="#4a1490"><title>${esc(fmtD(x.date))} · ${esc(planName(x.plan))}: ${v}%</title></path>`;
+  if(i==0||i==d.length-1||(i==mx&&i>1&&i<d.length-2))g+=`<text x="${X+w/2}" y="${Y-5}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#14213d">${v}%</text>`});
+ g+=`<text x="${l}" y="${H-7}" font-size="11" fill="#4b5a78">${esc(fmtS(d[0].date))}</text><text x="${W-r}" y="${H-7}" text-anchor="end" font-size="11" fill="#4b5a78">${esc(fmtS(d[d.length-1].date))}</text>`;
+ return`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Session scores, oldest to newest: ${vs.join(', ')} per cent" font-family="Lexend, sans-serif">${g}</svg>`}
+function readChart(d){
+ if(d.length<2)return'';d=d.slice(-20);
+ const vs=d.map(x=>+x.wcpm),W=640,H=170,l=40,r=20,t=22,b=26,iw=W-l-r,ih=H-t-b,top=Math.max(50,Math.ceil(Math.max(...vs)/50)*50);
+ const X=i=>l+i*iw/(d.length-1),Y=v=>t+ih-ih*v/top;
+ let g=[0,top/2,top].map(v=>`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e3e8f2" stroke-width="1"/><text x="${l-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="#4b5a78">${v}</text>`).join('');
+ g+=`<polyline points="${vs.map((v,i)=>X(i)+','+Y(v)).join(' ')}" fill="none" stroke="#0a7f8f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+ vs.forEach((v,i)=>{g+=`<circle cx="${X(i)}" cy="${Y(v)}" r="4.5" fill="#0a7f8f" stroke="#fff" stroke-width="2"><title>${esc(fmtD(d[i].date))}: ${v} words correct per minute</title></circle>`;
+  if(i==0||i==vs.length-1)g+=`<text x="${X(i)}" y="${Y(v)-9}" text-anchor="${i==0?'start':'end'}" font-size="11.5" font-weight="700" fill="#14213d">${v}</text>`});
+ g+=`<text x="${l}" y="${H-7}" font-size="11" fill="#4b5a78">${esc(fmtS(d[0].date))}</text><text x="${W-r}" y="${H-7}" text-anchor="end" font-size="11" fill="#4b5a78">${esc(fmtS(d[d.length-1].date))}</text>`;
+ return`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Reading speed, oldest to newest: ${vs.join(', ')} words correct per minute" font-family="Lexend, sans-serif">${g}</svg>`}
+function reportBody(id){
+ const st=S.students.find(s=>s.id==id);if(!st)return'';
+ const all=S.log.filter(l=>l.stu==id).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
+ const L=all.filter(l=>!String(l.plan).startsWith('check')),C=all.filter(l=>String(l.plan).startsWith('check'));
+ const scd=L.filter(l=>+l.total>0&&l.score!==''&&l.score!=null&&!isNaN(+l.score)),sc=scd.map(pct);
+ const wl=L.filter(l=>l.wcpm!==''&&l.wcpm!=null&&!isNaN(+l.wcpm)),wc=wl.map(l=>+l.wcpm);
+ const mins=L.reduce((t,l)=>t+(+l.mins||0),0),avg=a=>Math.round(a.reduce((x,y)=>x+y,0)/a.length),n=Math.min(5,Math.floor(sc.length/2));
+ const areas={};L.forEach(l=>{const k=planName(l.plan);areas[k]=(areas[k]||0)+1});
+ const lead=!L.length?`No sessions have been logged for ${esc(st.name)} yet.`:n?`Average session score: ${avg(sc.slice(0,n))}% in the first ${n} session${n>1?'s':''}, ${avg(sc.slice(-n))}% in the latest ${n}.`:`${L.length} session${L.length>1?'s':''} logged so far.`;
+ const earned=stickerList(id,L,sc.slice(-10),wc).filter(x=>x[1]);
+ const span=all.length?` · ${esc(fmtD(all[0].date))} to ${esc(fmtD(all[all.length-1].date))}`:'';
+ return`<div class="rh"><h1>${esc(st.name)}</h1><p>Year ${esc(st.year)} · Progress report from ${esc(BRAND)}${span}</p></div>
+ ${st.needs||st.focus?`<p>${st.needs?`<b>Needs:</b> ${esc(st.needs)}`:''}${st.needs&&st.focus?' · ':''}${st.focus?`<b>Current focus:</b> ${esc(st.focus)}`:''}</p>`:''}
+ <p class="lead">${lead}</p>${wc.length>1?`<p class="lead">Reading speed: ${wc[0]} → ${wc[wc.length-1]} words correct per minute.</p>`:''}
+ <div class="kf"><div><b>${L.length}</b><span>sessions</span></div><div><b>${Math.round(mins/60*10)/10}</b><span>hours of support</span></div><div><b>${sc.length?sc[sc.length-1]+'%':'–'}</b><span>latest score</span></div><div><b>${wc.length?wc[wc.length-1]:'–'}</b><span>words per minute, latest</span></div></div>
+ ${sc.length>1?`<h2>Session scores</h2><p class="muted">Each bar is one session, oldest on the left.</p>${scoreChart(scd)}`:''}
+ ${wc.length>1?`<h2>Reading speed</h2><p class="muted">Words read correctly in one minute.</p>${readChart(wl)}`:''}
+ ${earned.length?`<h2>Stickers earned</h2><div class="bdg">${earned.map(x=>`<span style="background:${x[2]}">${esc(x[0])}</span>`).join('')}</div>`:''}
+ ${L.length?`<h2>What we have worked on</h2><table><thead><tr><th>Area</th><th>Sessions</th></tr></thead><tbody>${Object.entries(areas).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v}</td></tr>`).join('')}</tbody></table>`:''}
+ ${C.length?`<h2>Diagnostic checks</h2><table><thead><tr><th>Date</th><th>Check</th><th>Score</th><th>Notes</th></tr></thead><tbody>${C.map(l=>`<tr><td>${esc(fmtD(l.date))}</td><td>${esc(planName(l.plan))}</td><td>${l.score!==''?esc(l.score)+' / '+esc(l.total):''}</td><td>${esc(l.note)}</td></tr>`).join('')}</tbody></table>`:''}
+ ${L.length?`<h2>Session log</h2><table><thead><tr><th>Date</th><th>Session</th><th>Score</th><th>Minutes</th><th>Note</th></tr></thead><tbody>${L.slice().reverse().map(l=>`<tr><td>${esc(fmtD(l.date))}</td><td>${esc(planName(l.plan))}</td><td>${l.score!==''&&l.score!=null?esc(l.score)+' / '+esc(l.total):''}${l.wcpm?` · ${esc(l.wcpm)} wcpm`:''}</td><td>${esc(l.mins)}</td><td>${esc(l.note)}</td></tr>`).join('')}</tbody></table>`:''}
+ <p class="ft">Made with ${esc(BRAND)} on ${esc(fmtD(today()))}. Scores come from support sessions and are a guide to progress, not formal assessment results.</p>`}
+function reportDoc(id){const st=S.students.find(s=>s.id==id)||{name:'Student'};return`<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(st.name)}: progress report</title><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@600;700&display=swap" rel="stylesheet"><style>${RPCSS}
+body{margin:0;background:#ece6f6;padding:16px}.bar{max-width:190mm;margin:0 auto 12px;display:flex;justify-content:flex-end}.bar button{font:700 16px system-ui,sans-serif;padding:10px 20px;border:0;border-radius:8px;background:#2b0a5c;color:#fff;cursor:pointer}.rpt{border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.15)}
+@media print{@page{size:A4;margin:12mm}body{background:#fff;padding:0}.bar{display:none}.rpt{box-shadow:none}}</style></head><body><div class="bar"><button onclick="print()">Print</button></div><div class="rpt">${reportBody(id)}</div></body></html>`}
+const repName=st=>`${safeName(st.name)} (Year ${safeName(st.year)}) - progress report.html`;
+let rpId='';
+function openReport(id){const st=S.students.find(s=>s.id==id);if(!st)return;rpId=id;
+ $('#rp-body').innerHTML=`<div class="rpt" style="border:1px solid var(--line);border-radius:12px">${reportBody(id)}</div>`;
+ $('#rp-note').textContent=dir&&dirOK?`This report also saves automatically to the shared folder, in Progress reports, as “${repName(st)}”.`:'';
+ $('#rp-pr').hidden=!!window.claude;$('#rp').hidden=false;$('#rp-dl').focus()}
+async function saveText(name,data,type){
+ if(dl){await dl.save({filename:name,data});return true}
+ if(window.showSaveFilePicker){try{const fh=await window.showSaveFilePicker({suggestedName:name});const w=await fh.createWritable();await w.write(data);await w.close();return true}catch(e){if(e&&e.name=='AbortError')return false}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);return true}
+$('#rp-dl').onclick=async()=>{const st=S.students.find(s=>s.id==rpId);if(!st)return;try{if(await saveText(repName(st),reportDoc(rpId),'text/html'))toast('Report saved.')}catch(e){toast('The report was not saved.')}};
+$('#rp-pr').onclick=()=>{$('#pr-out').innerHTML=`<div class="rpt">${reportBody(rpId)}</div>`;window.print()};
+$('#rp-x').onclick=()=>{$('#rp').hidden=true};
+$('#rp').addEventListener('keydown',e=>{if(e.key=='Escape')$('#rp').hidden=true});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-report]');if(b)openReport(b.dataset.report)});
+
+/* ---------- shared folder ---------- */
+const canFolder=!!window.showDirectoryPicker&&!window.claude;
+let fsBusy=false,fsAgain=false,fsMsg='',lastW={},lastPull=0;
+const safeName=n=>String(n??'').replace(/[\\/:*?"<>|\u0000-\u001f]/g,'').replace(/\s+/g,' ').trim().slice(0,40)||'Student';
+const hashStr=t=>{let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return h};
+function idb(mode,fn){return new Promise((res,rej)=>{let r;try{r=indexedDB.open('making-progress',1)}catch(e){return rej(e)}
+ r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onerror=()=>rej(r.error);
+ r.onsuccess=()=>{const tx=r.result.transaction('kv',mode),q=fn(tx.objectStore('kv'));tx.oncomplete=()=>res(q&&q.result);tx.onerror=()=>rej(tx.error)}})}
+function stuPack(id){const st=S.students.find(s=>s.id==id);
+ if(st)return{app:'making-progress',v:1,student:st,log:S.log.filter(l=>l.stu==id),gone:S.gone.filter(g=>g.stu==id)};
+ const g=S.goneStu.find(x=>x.id==id);return{app:'making-progress',v:1,deleted:true,t:g?.t||'',student:{id,name:g?.name||'Student'}}}
+const packHash=id=>hashStr(JSON.stringify(stuPack(id)));
+function mergePack(p){
+ if(!p||p.app!='making-progress'||!p.student||!p.student.id)return false;
+ const id=p.student.id,loc=S.students.find(s=>s.id==id);let ch=false;
+ if(p.deleted){
+  if(loc&&(loc.upd||'')<(p.t||'')){S.students=S.students.filter(s=>s.id!=id);S.log=S.log.filter(l=>l.stu!=id);if(S.ui.stu==id)S.ui.stu='';ch=true}
+  if(!loc||(loc.upd||'')<(p.t||'')){const g=S.goneStu.find(x=>x.id==id);if(!g)S.goneStu.push({id,t:p.t||'',name:p.student.name});else if((g.t||'')<(p.t||''))g.t=p.t}
+  return ch}
+ const gs=S.goneStu.find(g=>g.id==id);if(gs&&(gs.t||'')>=(p.student.upd||''))return false;
+ if(gs)S.goneStu=S.goneStu.filter(g=>g.id!=id);
+ if(!loc){S.students.push(p.student);ch=true}else if((p.student.upd||'')>(loc.upd||'')){Object.assign(loc,p.student);ch=true}
+ (p.gone||[]).forEach(g=>{if(!S.gone.some(x=>x.id==g.id))S.gone.push(g)});
+ (p.log||[]).forEach(l=>{const x=S.log.find(y=>y.id==l.id);if(!x){S.log.push(l);ch=true}else if((l.upd||'')>(x.upd||'')){Object.assign(x,l);ch=true}});
+ const n0=S.log.length;S.log=S.log.filter(l=>!S.gone.some(g=>g.id==l.id&&(g.t||'')>(l.upd||'')));if(S.log.length!=n0)ch=true;
+ return ch}
+async function sub(n){return dir.getDirectoryHandle(n,{create:true})}
+async function readJSON(h){try{return JSON.parse(await (await h.getFile()).text())}catch(e){return null}}
+async function writeFile(d,name,text){const fh=await d.getFileHandle(name,{create:true}),w=await fh.createWritable();await w.write(text);await w.close()}
+async function findFile(d,id){for await(const [n,h] of d.entries())if(h.kind=='file'&&n.endsWith(` - ${id}.json`))return[n,h];return null}
+function setFS(m){fsMsg=m;renderFolder()}
+function queueFS(){if(!dir||!dirOK)return;clearTimeout(fsT);fsT=setTimeout(folderSave,600)}
+async function folderSave(){
+ if(!dir||!dirOK)return;if(fsBusy){fsAgain=true;return}fsBusy=true;setFS('Saving…');let pulled=false;
+ try{const sd=await sub('Student records'),rd=await sub('Progress reports');
+  const ids=new Set([...S.students.map(s=>s.id),...S.goneStu.map(g=>g.id)]);
+  for(const id of ids){if(lastW[id]===packHash(id))continue;
+   const f=await findFile(sd,id),p=f?await readJSON(f[1]):null;if(p&&mergePack(p))pulled=true;
+   const pk=stuPack(id),fname=`${safeName(pk.student.name)} - ${id}.json`;
+   await writeFile(sd,fname,JSON.stringify(pk,null,1));if(f&&f[0]!=fname)await sd.removeEntry(f[0]).catch(()=>{});
+   const st=S.students.find(s=>s.id==id);
+   if(st)await writeFile(rd,repName(st),reportDoc(id));else if(p&&p.student&&p.student.year)await rd.removeEntry(repName(p.student)).catch(()=>{});
+   lastW[id]=packHash(id)}
+  setFS(`All changes saved at ${new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}.`)}
+ catch(e){if(e&&e.name=='NotAllowedError'){dirOK=false;setFS('')}else setFS('Could not save to the folder. Check it is still there, then click Check for updates.')}
+ fsBusy=false;if(pulled){saveLocal();renderAll()}if(fsAgain){fsAgain=false;folderSave()}}
+async function folderLoad(){
+ const sd=await sub('Student records');let ch=0;
+ for await(const [n,h] of sd.entries()){if(h.kind!='file'||!n.endsWith('.json'))continue;const p=await readJSON(h);if(p&&mergePack(p))ch++}
+ if(ch){saveLocal();renderAll()}lastPull=Date.now();return ch}
+async function connected(){setFS('Loading records…');try{const ch=await folderLoad();await folderSave();if(ch)toast(`Loaded updates for ${ch} student${ch>1?'s':''} from the shared folder.`)}catch(e){setFS('Could not read the folder. Check it is still there.')}}
+async function pickFolder(){
+ try{const h=await window.showDirectoryPicker({id:'making-progress',mode:'readwrite',startIn:'documents'});dir=h;dirOK=true;lastW={};
+  try{await idb('readwrite',s=>s.put(h,'dir'))}catch(e){}
+  await connected();toast(`Saving to “${h.name}”.`)}
+ catch(e){if(!e||e.name!='AbortError')toast('That folder could not be used. Choose another one.')}renderFolder()}
+async function reconnect(){try{if(await dir.requestPermission({mode:'readwrite'})=='granted'){dirOK=true;await connected()}}catch(e){}renderFolder()}
+async function useDir(h){dir=h;dirOK=true;lastW={};await connected();renderFolder()}
+async function initFolder(){
+ if(canFolder){try{const h=await idb('readonly',s=>s.get('dir'));if(h){dir=h;dirOK=(await h.queryPermission({mode:'readwrite'}))=='granted';if(dirOK)await connected()}}catch(e){}}
+ renderFolder()}
+async function downloadApp(){
+ let t='';for(const u of ['index.html',location.href.split('#')[0]]){try{const r=await fetch(u);if(r.ok){t=await r.text();if(/^\s*<!DOCTYPE html>/i.test(t)&&t.includes('Making Progress'))break}}catch(e){}t=''}
+ if(!t||!dl){toast('The laptop copy could not be downloaded here. Ask for the Making Progress file instead.');return}
+ try{await dl.save({filename:'Making Progress.html',data:t});toast('Saved. Copy the file to the laptop and open it in Chrome or Edge.')}catch(e){toast('Not saved.')}}
+function renderFolder(){
+ const st=$('#f-status'),bt=$('#f-btns'),s2=$('#s-fstat');if(!st)return;let m,b='',short='';
+ if(!canFolder){m=window.claude?'Saving to a shared folder works in the laptop copy of Making Progress, opened in Chrome or Microsoft Edge. Download it below, put it on the laptop, then choose the folder there.':'This browser cannot save to a folder. Open Making Progress in Chrome or Microsoft Edge, or use Save to file below.';
+  if(window.claude&&dl)b='<button class="p" id="f-app">Download the laptop copy</button>'}
+ else if(!dir){m='Not connected yet. Choose a folder on your school’s shared drive. Every student’s record and progress report will save there automatically.';b='<button class="p" id="f-pick">Choose shared folder</button>';short='Records are only saved in this browser. Connect a shared folder in the Progress tracker.'}
+ else if(!dirOK){m=`Making Progress needs your permission to use the folder “${dir.name}” again.`;b='<button class="p" id="f-re">Reconnect</button><button id="f-pick">Choose a different folder</button>';short=`Click Reconnect to keep saving to “${dir.name}”.`}
+ else{m=`Saving to “${dir.name}”. ${fsMsg}`;b='<button id="f-sync">Check for updates</button><button id="f-pick">Change folder</button><button class="r" id="f-off">Stop using this folder</button>';short=`Saving to the shared folder “${dir.name}”. ${fsMsg}`}
+ st.textContent=m;bt.innerHTML=b;
+ if(s2)s2.innerHTML=esc(short)+(dir&&!dirOK&&canFolder?' <button type="button" class="sm" id="f-re2">Reconnect</button>':'')}
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.id=='f-pick')pickFolder();else if(t.id=='f-re'||t.id=='f-re2')reconnect();else if(t.id=='f-app')downloadApp();
+ else if(t.id=='f-sync')folderLoad().then(c=>{folderSave();toast(c?`Loaded updates for ${c} student${c>1?'s':''}.`:'Everything is up to date.')}).catch(()=>setFS('Could not read the folder. Check it is still there.'));
+ else if(t.id=='f-off'){const old=dir;dir=null;dirOK=false;idb('readwrite',s=>s.delete('dir')).catch(()=>{});renderFolder();toast(`Stopped saving to “${old.name}”. Your records are still in this browser and in the folder.`)}});
+window.addEventListener('focus',()=>{if(dir&&dirOK&&Date.now()-lastPull>20000)folderLoad().catch(()=>{})});
 
 /* ---------- strategies content ---------- */
 const LAD=[['Self-scaffolding','The student plans, monitors and checks their own work. You watch and wait.','Give them time. Say nothing yet.'],
@@ -1493,7 +1698,7 @@ function route(){
 function renderAll(){renderSession();renderChecks();renderTracker()}
 window.addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 if(!S.ui.stu&&S.students[0])S.ui.stu=S.students[0].id;
-renderChips();newP();renderAll();route();fileStatus();
+renderChips();newP();renderAll();route();fileStatus();initFolder();
 }
 </script>
 </body>

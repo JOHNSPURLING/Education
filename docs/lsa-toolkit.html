@@ -152,7 +152,8 @@ summary{cursor:pointer;font-weight:700;min-height:32px}
 .wb .chips button[aria-pressed=true]{background:var(--pink);color:var(--night);border-color:var(--pink)}
 .wb .word{font:700 clamp(28px,4vw,42px) Lexend,sans-serif;overflow-wrap:anywhere}
 .note{font-size:14px;color:var(--mute);margin-top:8px}
-.thermo{display:flex;gap:14px;align-items:stretch;height:420px}
+.thermo{display:flex;gap:14px;align-items:stretch;height:420px;container-type:inline-size}
+@container (max-width:470px){.th-c{grid-template-columns:minmax(0,1fr)!important}}
 .thermo .th-svg{width:150px;flex:none;height:100%;cursor:pointer}
 .thermo .th-svg svg{display:block;width:100%;height:100%}
 .thermo .th-c{display:grid;gap:8px;align-content:center;grid-template-columns:repeat(2,max-content)}
@@ -164,11 +165,11 @@ summary{cursor:pointer;font-weight:700;min-height:32px}
 .th-sum{font:700 19px Lexend,sans-serif;margin:4px 0 0;min-height:1.3em}
 .th-tip{font-size:14px;color:var(--mute);margin:0;max-width:22ch}
 @media(max-width:520px){.thermo{gap:10px}.thermo .th-svg{width:112px}.thermo .th-c{grid-template-columns:minmax(0,1fr)}.th-btn{font-size:15px;padding:8px 10px}}
-#sv-th{flex:none;padding:18px 20px 18px 0;height:auto}
+#sv-th{flex:none;width:350px;padding:18px 20px 18px 0;height:auto}
 #sv-th[hidden],#p-thc[hidden],#s-thc[hidden]{display:none}
 #sv-th .th-tip{color:#444}#sv .th-btn.up{border-color:#d62839}#sv .th-btn.dn{border-color:#1c4fa0}#sv .th-clr{border-color:#14213d}
 #sv-panel.th-on .stamp{right:auto;left:5%}
-@media(max-width:760px){#sv-panel{flex-direction:column}#sv-th{height:300px;padding:0 12px 12px}#sv-th .th-c{grid-template-columns:max-content}#sv-th [data-d="5"],#sv-th [data-d="-5"],#sv-th .th-tip{display:none}#sv-th .th-svg{width:120px}}
+@media(max-width:760px){#sv-panel{flex-direction:column}#sv-th{width:auto;height:300px;padding:0 12px 12px}#sv-th .th-c{grid-template-columns:max-content}#sv-th [data-d="5"],#sv-th [data-d="-5"],#sv-th .th-tip{display:none}#sv-th .th-svg{width:120px}}
 #pr{position:fixed;inset:0;z-index:25;background:rgba(26,6,51,.72);display:grid;place-items:center;padding:16px}
 #pr[hidden]{display:none}
 .pr-box{background:var(--paper);color:var(--ink);border-radius:20px;padding:20px;max-width:1040px;width:100%;max-height:100%;overflow:auto;box-shadow:0 0 0 3px var(--pink),0 0 30px rgba(255,43,214,.5)}
@@ -513,7 +514,7 @@ const UPA='<svg width="13" height="16" viewBox="0 0 13 16" aria-hidden="true"><p
 const DNA='<svg width="13" height="16" viewBox="0 0 13 16" aria-hidden="true"><path d="M6.5 1v13M1.5 9l5 5 5-5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function thermoSVG(o){
  const lo=o.lo,hi=o.hi,W=o.W||150,H=Math.max(o.H||420,180),f=o.f||14,id=o.id||'t',ink='#14213d';
- const bh=Math.round(f*2),tw=Math.round(W*.15),cx=Math.round(W*.4),br=Math.round(tw*.95);
+ const bh=Math.round(f*2),tw=Math.round(W*.15),cx=Math.round(W*.46),br=Math.round(tw*.95);
  const yT=bh+f*1.4,yB=H-bh-br*2.3-f*.5,k=(yB-yT)/(hi-lo),Y=n=>yT+(hi-n)*k;
  const step=[1,2,5,10,20].find(v=>v*k>=f*1.45)||50,tx=cx-tw/2,tt=yT-f*.7,tb=yB+br*.5,cy=tb+br*.8;
  const badge=(y,up)=>{const c=up?'#d62839':'#1c4fa0',ax=bh*1.18,m=y+bh/2;
@@ -531,7 +532,7 @@ function thermoSVG(o){
   if(maj)g+=`<text x="${tx+tw+len+4}" y="${y+f*.36}" font-size="${z?f*1.15:f}" font-weight="${z?700:600}" fill="${n>0?'#a3172a':n<0?'#163f80':ink}">${neg(n)}</text>`}
  if(o.s!=null&&o.now!=null){const y1=Y(o.s);
   if(o.now!=o.s){const y2=Y(o.now),up=o.now>o.s,c=up?'#d62839':'#1c4fa0',ax=tx-10,d=o.now-o.s,e=up?9:-9;
-   g+=`<line x1="${ax}" x2="${ax}" y1="${y1}" y2="${y2}" stroke="${c}" stroke-width="3.5" stroke-linecap="round"/><path d="M${ax-6} ${y2+e}L${ax} ${y2}L${ax+6} ${y2+e}" stroke="${c}" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="${ax-8}" y="${(y1+y2)/2+f*.36}" text-anchor="end" font-size="${f*1.1}" font-weight="700" fill="${c}">${d>0?'+':'−'}${Math.abs(d)}</text>`}
+   g+=`<line x1="${ax}" x2="${ax}" y1="${y1}" y2="${y2}" stroke="${c}" stroke-width="3.5" stroke-linecap="round"/><path d="M${ax-6} ${y2+e}L${ax} ${y2}L${ax+6} ${y2+e}" stroke="${c}" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="${ax-7}" y="${(y1+y2)/2+f*.36}" text-anchor="end" font-size="${Math.min(f*1.1,(ax-9)/(String(Math.abs(d)).length+1)/.62)}" font-weight="700" fill="${c}">${d>0?'+':'−'}${Math.abs(d)}</text>`}
   g+=`<circle cx="${cx}" cy="${y1}" r="${tw*.3}" fill="#fff" stroke="${ink}" stroke-width="2.5"/>`}
  g=badge(1,true)+g+badge(H-bh-1,false);
  if(o.hit)for(let n=lo;n<=hi;n++)g+=`<rect x="0" y="${Y(n)-k/2}" width="${W}" height="${k}" fill="transparent" data-n="${n}"/>`;

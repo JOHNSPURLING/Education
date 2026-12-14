@@ -34,12 +34,16 @@ header .wrap{position:relative;z-index:1}
 #doodles{position:absolute;right:max(3vw,16px);top:8px;width:min(40vw,520px);max-height:190px;height:auto;pointer-events:none}
 @media(max-width:980px){#doodles{display:none}}
 header .wrap{display:grid;gap:18px}
-.label{background:#fff;color:#14213d;border-radius:16px;padding:16px 22px 12px;max-width:640px;box-shadow:0 0 0 3px var(--pink),0 0 28px rgba(255,43,214,.6)}
+.fsb{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}.fsb svg{width:18px;height:18px;flex:none}.fsb .i-off,.fsb[aria-pressed=true] .i-on{display:none}.fsb[aria-pressed=true] .i-off{display:inline}
+.label .fsb{margin-left:auto;align-self:center;padding:8px 12px}
+@media(min-width:601px){.brand h1{white-space:nowrap}}
+@media(max-width:600px){.label .fsb .t{display:none}.label .fsb{padding:8px 11px}}
+.label{background:#fff;color:#14213d;border-radius:16px;padding:16px 22px 12px;max-width:700px;box-shadow:0 0 0 3px var(--pink),0 0 28px rgba(255,43,214,.6)}
 .brand{display:flex;align-items:center;gap:14px}
 .logo{flex:none;width:52px;height:52px;border-radius:14px;background:var(--lemon);box-shadow:0 0 16px var(--lemon);display:grid;place-items:center;font:700 28px Lexend,sans-serif;color:var(--night)}
 .label h1{margin:0}
 .label .ln{display:flex;gap:10px;border-bottom:2px solid #c9d6ea;padding:4px 0;font-size:15px;color:#4b5a78}
-.label .ln b{color:#14213d;font-weight:700}
+.label .ln b{color:#14213d;font-weight:700;flex:none}
 nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:0;scrollbar-width:thin}
 nav{align-items:flex-end;padding-top:6px}
 nav a{--c:var(--teal);flex:none;text-decoration:none;color:#fff;padding:10px 16px;border-radius:12px 12px 0 0;font-family:Lexend,sans-serif;font-weight:600;font-size:16px;min-height:44px;background:rgba(26,6,51,.35);border:2px solid var(--c);border-bottom:0;box-shadow:0 0 12px var(--c)}
@@ -216,7 +220,7 @@ footer a{color:#fff}
 </g></svg>
  <div class="wrap">
   <div class="label">
-   <div class="brand"><div class="logo" aria-hidden="true">↗</div><h1>Making Progress</h1></div>
+   <div class="brand"><div class="logo" aria-hidden="true">↗</div><h1>Making Progress</h1><button type="button" class="fsb" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="i-on" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="i-off" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg><span class="t">Full screen</span></button></div>
    <div class="ln"><b>Subject:</b> literacy and numeracy support for LSAs and TAs</div>
    <div class="ln"><b>For:</b> Key Stage 3 catch-up, SEND and EAL</div>
   </div>
@@ -493,7 +497,7 @@ footer a{color:#fff}
    <button class="ov" data-bg="#ffe0ea" style="background:#ffe0ea" aria-label="Pink"></button>
    <button class="ov" data-bg="#dff5e3" style="background:#dff5e3" aria-label="Green"></button>
   </div>
-  <div class="row"><button id="sv-sm" aria-label="Smaller text">A−</button><button id="sv-lg" aria-label="Larger text">A+</button><button id="sv-x">Close</button></div>
+  <div class="row"><button id="sv-sm" aria-label="Smaller text">A−</button><button id="sv-lg" aria-label="Larger text">A+</button><button type="button" class="fsb" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="i-on" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="i-off" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg><span class="t">Full screen</span></button><button id="sv-x">Close</button></div>
  </div>
  <div id="sv-panel"><div class="q" id="sv-q"></div><div id="sv-th" class="thermo" hidden></div><div id="sv-stamp"></div></div>
  <div class="row"><button id="sv-prev">Previous</button><button id="sv-say">Read aloud</button><button id="sv-show">Show answer</button><button id="sv-ok" class="ok">Got it ✓</button><button id="sv-no">Not yet</button><button id="sv-next" class="nx">Next</button></div>
@@ -1698,6 +1702,11 @@ function route(){
 function renderAll(){renderSession();renderChecks();renderTracker()}
 window.addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 if(!S.ui.stu&&S.students[0])S.ui.stu=S.students[0].id;
+{const d=document,fsEl=()=>d.fullscreenElement||d.webkitFullscreenElement;
+function fsSync(){const on=!!fsEl();for(const b of d.querySelectorAll('.fsb')){b.setAttribute('aria-pressed',on);b.querySelector('.t').textContent=on?'Exit full screen':'Full screen';b.title=on?'Exit full screen (Esc)':'Fill the whole screen'}}
+async function fsToggle(){try{if(fsEl()){await(d.exitFullscreen?d.exitFullscreen():d.webkitExitFullscreen())}else{const r=d.documentElement,f=r.requestFullscreen||r.webkitRequestFullscreen;if(!f)throw 0;await f.call(r)}}catch(e){toast(/Mac|iPhone|iPad/.test(navigator.platform)?'Full screen is blocked here. On a Mac press Control + Command + F, or use the laptop copy.':'Full screen is blocked here. Press F11 on the keyboard, or use the laptop copy.')}fsSync()}
+for(const b of d.querySelectorAll('.fsb'))b.addEventListener('click',fsToggle);
+d.addEventListener('fullscreenchange',fsSync);d.addEventListener('webkitfullscreenchange',fsSync);fsSync()}
 renderChips();newP();renderAll();route();fileStatus();initFolder();
 }
 </script>

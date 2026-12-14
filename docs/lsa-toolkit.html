@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Making Progress</title>
-<meta name="claude:search" content="Making Progress, a literacy and numeracy toolkit for learning support assistants and teaching assistants working with secondary students. The student types their name to start; staff run timed session plans, practice questions with a thermometer number line, diagnostic checks and printable sheets with an answer copy. Each student gets a progress report with charts, and records can save automatically to a shared school folder. Neon header and backgrounds around calm pastel panels and dyslexia-friendly fonts.">
+<meta name="claude:search" content="Making Progress, a literacy and numeracy toolkit for learning support assistants and teaching assistants working with secondary students. The student types their name to start; staff run step-by-step timed session plans, levelled reading passages, practice questions with a thermometer number line, diagnostic checks and printable sheets with an answer copy. Each student gets a progress report with charts, and records can save automatically to a shared school folder. Neon header and backgrounds around calm pastel panels and dyslexia-friendly fonts.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Lexend:wght@500;600;700&display=swap" rel="stylesheet">
@@ -119,6 +119,17 @@ summary{cursor:pointer;font-weight:700;min-height:32px}
 #sv-panel{flex:1;min-height:0;display:flex;border-radius:22px;background:#fff;color:#111;box-shadow:0 0 0 3px var(--teal),0 0 30px rgba(0,240,224,.6);overflow:hidden}
 #sv .q{flex:1;display:grid;place-items:center;text-align:center;font-size:clamp(28px,5.5vw,56px);line-height:1.3;font-family:"Atkinson Hyperlegible",Verdana,sans-serif;padding:20px;overflow:auto}
 #sv .q .a{display:block;font-size:.7em;color:#1b7f4b;margin-top:.4em}
+.use{display:inline-block;margin:0 0 6px;padding:2px 10px;border-radius:99px;background:#e6edfb;color:#163a7d;font:600 13px/1.5 Lexend,sans-serif}
+.need{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0 6px;font-size:15px}.need ul{margin:4px 0 0;padding-left:1.2em}
+.how{font-size:15px;background:#fff6d1;border-radius:10px;padding:10px 12px;margin:0 0 10px;color:#3d3200}
+.rule{background:#f0ebff;border-left:4px solid #6d5bd0;border-radius:8px;padding:8px 12px;margin:0 0 10px;font-size:15px;color:#22164f}
+#s-wu h4{margin:4px 0}#s-wu ol{margin:0 0 10px}
+ol.qs li.pass{list-style:none;margin:6px 0 12px -1.3em;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;line-height:1.6;font-family:"Atkinson Hyperlegible",Verdana,sans-serif}
+.pass .ptitle,.svp .ptitle{margin:0 0 8px;font:700 18px Lexend,sans-serif}.pass p{margin:0 0 .7em}
+.pass sup.wc{font:700 11px Lexend,sans-serif;color:#5b3fc0;margin-left:2px}
+#sv .q.long{place-items:start center}#sv .svp{font-size:.5em;text-align:left;max-width:62ch;line-height:1.65}#sv .svp p{margin:0 0 .8em}#sv .svp .ptitle{font-size:1.25em}
+.guide{margin-bottom:18px}.guide summary{font:700 17px Lexend,sans-serif;cursor:pointer}.guide ol{margin:10px 0 6px;padding-left:1.3em}.guide li{margin:6px 0}.guide ul{padding-left:1.2em}
+
 #sv button{border-color:#fff;background:#fff;color:#111}
 #sv .row{justify-content:center}
 #sv-n{text-align:center;margin:0;font-weight:700}
@@ -240,6 +251,19 @@ footer a{color:#fff}
 <main>
 <!-- RUN A SESSION -->
 <section id="v-session" class="band"><div class="wrap">
+ <details class="card guide" id="s-guide" open><summary>How a session works: your laptop, Student view and printing</summary>
+  <ol>
+   <li><b>The laptop stays with you.</b> This screen is your plan. Each step says what you do, what the student does, and what to use. Lines in italics are things you could say.</li>
+   <li><b>Type the student’s name</b> below, then choose the session plan and level. Read the plan and its <b>You need</b> list once before you start.</li>
+   <li><b>Press Start.</b> The timer moves through the steps and highlights the one you are on. You can pause it at any time.</li>
+   <li><b>For the practice, choose one way.</b> The practice card on the right says which suits this session.
+    <ul><li><b>Student view:</b> press it and turn the laptop round. The student sees one large question at a time, with no answers. You press <b>Got it</b> or <b>Not yet</b>, then <b>Close</b> and turn the laptop back. Their score goes into the log.</li>
+    <li><b>Print:</b> the student gets a question sheet and you get a copy with the answers, to prompt and mark with. Good for a group, or if you would rather not share the screen.</li>
+    <li><b>Read aloud:</b> read the questions from your screen. Keep <b>Answers</b> off if the student can see it.</li></ul></li>
+   <li><b>Finish by logging the session:</b> add the score and a short note, then press <b>Save to tracker</b>.</li>
+  </ol>
+  <p class="small muted" style="margin:0">You only need to print if you choose to: every session can run from this laptop.</p>
+ </details>
  <div class="card who">
   <form id="s-who" class="row" style="align-items:flex-end" autocomplete="off">
    <label style="flex:1 1 260px">Who’s working today?<input id="s-name" list="stu-names" maxlength="40" placeholder="Type your name" autocomplete="off"></label>
@@ -267,8 +291,12 @@ footer a{color:#fff}
    <div class="card" id="s-practice">
     <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px">
      <h3 style="margin:0">Practice for this session</h3>
-     <div class="row"><button class="sm" id="s-new">New set</button><button class="sm" id="s-ans" aria-pressed="false">Answers</button><button class="sm" id="s-sv">Student view</button><button class="sm" id="s-print">Print</button></div>
+     <div class="row"><button class="sm" id="s-new">New set</button><button class="sm" id="s-ans" aria-pressed="false">Answers</button><button class="sm" id="s-sv">Student view</button><button class="sm" id="s-print">Print</button><button class="sm" id="s-1m">1 min timer</button></div>
     </div>
+    <p class="how" id="s-how"></p>
+    <div class="row" id="s-opt" style="margin-bottom:10px" hidden></div>
+    <p class="rule" id="s-rule" hidden></p>
+    <div id="s-wu"></div>
     <ol class="qs" id="s-qs"></ol>
     <div id="s-thc" style="margin-top:14px" hidden><h4>Thermometer number line</h4><p class="note" style="margin:0 0 8px">Tap a number to start, then go up (+) or down (−).</p><div id="s-th" class="thermo"></div></div>
    </div>
@@ -497,7 +525,7 @@ footer a{color:#fff}
    <button class="ov" data-bg="#ffe0ea" style="background:#ffe0ea" aria-label="Pink"></button>
    <button class="ov" data-bg="#dff5e3" style="background:#dff5e3" aria-label="Green"></button>
   </div>
-  <div class="row"><button id="sv-sm" aria-label="Smaller text">A−</button><button id="sv-lg" aria-label="Larger text">A+</button><button type="button" class="fsb" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="i-on" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="i-off" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg><span class="t">Full screen</span></button><button id="sv-x">Close</button></div>
+  <div class="row"><button id="sv-1m" type="button">1 min timer</button><button id="sv-sm" aria-label="Smaller text">A−</button><button id="sv-lg" aria-label="Larger text">A+</button><button type="button" class="fsb" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="i-on" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="i-off" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg><span class="t">Full screen</span></button><button id="sv-x">Close</button></div>
  </div>
  <div id="sv-panel"><div class="q" id="sv-q"></div><div id="sv-th" class="thermo" hidden></div><div id="sv-stamp"></div></div>
  <div class="row"><button id="sv-prev">Previous</button><button id="sv-say">Read aloud</button><button id="sv-show">Show answer</button><button id="sv-ok" class="ok">Got it ✓</button><button id="sv-no">Not yet</button><button id="sv-next" class="nx">Next</button></div>
@@ -636,6 +664,45 @@ const VOCAB={
 1:[["describe","say what something is like","Describe the setting of the story."],["explain","give reasons why or how something happens","Explain why ice melts in the sun."],["compare","say how things are similar and different","Compare the two poems."],["identify","pick out or name something","Identify the noun in the sentence."],["summarise","give the main points briefly","Summarise the chapter in three sentences."],["evaluate","judge how good or important something is, using evidence","Evaluate how well the plan worked."],["estimate","find a sensible rough answer","Estimate 49 × 21 as 50 × 20."],["justify","give reasons that support your answer","Justify your choice with two reasons."]],
 2:[["significant","important, or big enough to notice","There was a significant rise in prices."],["consequence","a result of an action","Missing the bus had one consequence: I was late."],["evidence","information that shows whether something is true","The footprints were evidence that someone had been there."],["infer","work something out from clues","From his frown, I infer he is unhappy."],["approximately","close to, but not exactly","The trip takes approximately two hours."],["analyse","examine something closely, part by part","Analyse the results of the experiment."],["sufficient","enough","We have sufficient time to finish."],["contrast","a clear difference between things","There is a contrast between the calm sea and the storm."],["method","a way of doing something","Show your method, not just the answer."],["impact","a strong effect","The new park had a big impact on the town."]],
 3:[["reluctant","unwilling, not keen","He was reluctant to leave the party."],["inevitable","certain to happen","After weeks of rain, flooding was inevitable."],["ambiguous","able to be understood in more than one way","The ending of the story is ambiguous."],["hypothesis","a prediction that can be tested","My hypothesis is that plants grow faster in light."],["perspective","a point of view","The story is told from the dog's perspective."],["substantial","large in amount or importance","She made a substantial donation."],["diminish","become smaller or weaker","The pain will diminish over time."],["interpret","explain the meaning of","How do you interpret the last line?"],["fluctuate","rise and fall unpredictably","Temperatures fluctuate in spring."],["deduce","reach a conclusion by reasoning","From the clues, we can deduce who did it."]]};
+
+const SPAT=[
+{l:1,n:'Doubling the last letter',r:'When a short word ends in one short vowel and one consonant, double the last letter before adding -ing, -ed or -er: stop → stopping.',w:[["stopping","The bus is stopping at the lights."],["hopped","The frog hopped onto the log."],["running","We were running for the bus."],["sitting","She was sitting at the back."],["planned","We planned a trip to the coast."],["dropped","He dropped his phone on the stairs."],["swimming","Swimming is good exercise."],["bigger","My bag is bigger than yours."]]},
+{l:1,n:'Dropping the e',r:'When a word ends in a silent e, drop the e before adding an ending that starts with a vowel (-ing, -ed, -er): hope → hoping.',w:[["hoping","I am hoping for sunshine."],["making","They are making a cake."],["writing","Her writing is very neat."],["smiling","The baby was smiling at me."],["used","I used a ruler to draw the line."],["caring","He is a kind and caring friend."],["deciding","We are still deciding where to go."],["closed","The shop closed early today."]]},
+{l:1,n:'Changing y to i',r:'When a word ends in a consonant and y, change the y to i before adding an ending: happy → happily. Keep the y before -ing: carrying.',w:[["happily","The children played happily."],["carried","She carried the box upstairs."],["tried","I tried my best in the test."],["easier","This question is easier."],["families","Many families came to the fair."],["babies","The babies were asleep."],["business","Her business sells cakes."],["funniest","That was the funniest film."]]},
+{l:2,n:'The -tion ending',r:'The "shun" sound at the end of a word is most often spelt -tion. Many of these words come from a verb: inform → information, act → action.',w:[["information","Read the information on the board."],["action","The film was full of action."],["education","Education is important."],["direction","Which direction is the station?"],["competition","She won the art competition."],["population","The population of the town is growing."],["invention","The telephone was a famous invention."],["addition","Check your addition carefully."]]},
+{l:2,n:'The -sion ending',r:'When the end of a word sounds like "zhun", it is usually spelt -sion. Verbs ending in -de or -se often change to -sion: decide → decision, revise → revision.',w:[["decision","It was a hard decision."],["confusion","There was confusion about the time."],["television","Please turn off the television."],["explosion","We heard a loud explosion."],["division","Check your division with multiplication."],["revision","Start your revision early."],["conclusion","Write a short conclusion."],["invasion","The Norman invasion was in 1066."]]},
+{l:2,n:'Adding a prefix',r:'Adding a prefix never changes the spelling of the root word. If the prefix ends with the same letter the root starts with, you get a double letter: mis + spell = misspell.',w:[["disappear","The magician made the coin disappear."],["dissatisfied","The customer was dissatisfied with the meal."],["misspell","It is easy to misspell this word."],["misunderstand","Please don't misunderstand me."],["unnecessary","It is unnecessary to shout."],["unnatural","The colour looked unnatural."],["rearrange","Let's rearrange the desks."],["overreact","Try not to overreact."]]},
+{l:3,n:'The -able and -ible endings',r:'If a whole word comes before the ending, it is usually -able: enjoy → enjoyable. If the part before the ending is not a word on its own, it is usually -ible: poss + ible = possible.',w:[["enjoyable","We had an enjoyable day out."],["comfortable","This chair is very comfortable."],["reasonable","That is a reasonable price."],["dependable","She is a dependable friend."],["possible","Is it possible to finish today?"],["terrible","The weather was terrible."],["visible","The stars were visible last night."],["horrible","The medicine tasted horrible."]]},
+{l:3,n:'The -ous ending',r:'-ous makes a describing word meaning "full of": danger → dangerous. A final e is dropped (fame → famous), y changes to i (vary → various), but -ge keeps its e (courage → courageous).',w:[["dangerous","The river is dangerous after rain."],["poisonous","Some mushrooms are poisonous."],["mountainous","Wales is a mountainous country."],["famous","He wants to be famous one day."],["various","There are various ways to solve it."],["courageous","It was a courageous rescue."],["nervous","I was nervous before the test."],["jealous","He was jealous of his brother."]]},
+{l:3,n:'The -cial and -tial endings',r:'The "shul" ending is usually -cial after a vowel (special, official) and -tial after a consonant (partial, essential). Learn the exceptions: initial, financial, commercial.',w:[["special","Today is a special day."],["official","Wait for the official result."],["social","Humans are social animals."],["crucial","This is a crucial moment in the match."],["facial","The actor's facial expressions were funny."],["partial","There was a partial eclipse of the sun."],["essential","Water is essential for life."],["confidential","Please keep this letter confidential."]]}];
+const PASS=[
+{l:1,t:'The Hedgehog Highway',p:['Maya first saw the hedgehog on a warm night in June. It was snuffling along the edge of the lawn, looking for beetles and worms. She kept very still and watched it until it pushed under the fence and was gone.','The next day, Maya found out that a hedgehog can walk up to two kilometres in one night to find food. Garden fences can stop them. Some people cut a small hole, about thirteen centimetres wide, at the bottom of their fence. This makes a hedgehog highway from one garden to the next.','Maya asked her dad if they could make a hole in their fence. He agreed, and they made one that afternoon. A week later, Maya saw the hedgehog again. This time, it walked straight through the gap and into the next garden.'],
+m:[['Why can garden fences be a problem for hedgehogs?','They stop hedgehogs getting to food in other gardens.'],['What did Maya and her dad do to help?','They cut a small hole at the bottom of their fence.']],
+pred:'It will be about a way for hedgehogs to travel, because of the word highway.',clar:['snuffling','sniffing noisily, as an animal does when it searches for food'],q:'Why did Maya keep very still? (So she would not scare the hedgehog away.)',sum:'Maya and her dad cut a gap in their fence so hedgehogs could pass through.'},
+{l:1,t:'The Wrong Bus',p:['Leo got on the bus without looking at the number. He found a seat at the back and put his headphones in. It was only when the bus turned left at the shops, instead of right, that he looked up.','Nothing outside looked familiar. His heart began to thump. He did not have much charge left on his phone, and the bus was getting further from home every minute.','Leo took a deep breath. He walked to the front and told the driver what had happened. The driver smiled. “Get off at the next stop,” she said. “The number 12 goes back the way we came. You’ll be home in twenty minutes.”','Leo thanked her. On the way home, he checked the number twice.'],
+m:[['How did Leo know something was wrong?','The bus turned left at the shops instead of right.'],['How did Leo solve the problem?','He told the driver, and she told him which bus to catch home.']],
+pred:'Someone gets on the wrong bus and gets lost, because of the title.',clar:['familiar','known to you, or seen before'],q:'Why did Leo’s heart begin to thump? (He was worried that he was lost and getting further from home.)',sum:'Leo caught the wrong bus, asked the driver for help, and got home safely.'},
+{l:2,t:'The Top of the World',p:['Mount Everest is the highest mountain on Earth. Its peak is 8,849 metres above sea level, nearly nine kilometres up. It sits on the border between Nepal and China, in a mountain range called the Himalayas.','For many years, people wondered whether anyone could reach the top. The air there holds only about a third of the oxygen found at sea level, so every step is exhausting. Temperatures can fall below minus 30 degrees, and strong winds can knock climbers off their feet.','In 1953, Edmund Hillary and Tenzing Norgay became the first people known to stand on the summit. They spent only about fifteen minutes there before starting the dangerous climb down.','Today, hundreds of people reach the top each year. However, the mountain has become crowded, and climbers sometimes queue for hours in the “death zone”, where the body cannot recover. Many experts now argue that the number of climbers should be limited.'],
+m:[['Give two reasons why climbing Everest is so hard.','Any two of: there is little oxygen, it is extremely cold, and the winds are strong.'],['What problem does the mountain have today?','It is crowded, so climbers queue for hours in the death zone.']],
+pred:'It will be about Mount Everest or climbing a very high mountain, because of the phrase top of the world.',clar:['summit','the very top of a mountain'],q:'Why do some experts want to limit the number of climbers? (Fewer people would mean shorter queues and less time in the dangerous death zone.)',sum:'Everest is dangerous to climb and now so crowded that experts want limits.'},
+{l:2,t:'The Audition',p:['Priya had practised the song every night for three weeks. She knew every word, every breath and every high note. But as she waited outside the hall, her hands were shaking so much that she had to hold them together.','Through the door she could hear Jordan singing. He was brilliant. Everyone said he would get the lead part. Priya wondered if there was any point in going in at all.','“Priya Shah?” called Mrs Okafor. Priya stood up, and her legs felt like jelly.','The first line came out as a whisper. Mrs Okafor waited. Priya closed her eyes, pictured her bedroom, and started again. This time her voice filled the hall. When she finished, nobody spoke for a moment.','“Thank you,” said Mrs Okafor, writing something down. “The list goes up on Friday.”','Priya walked out into the corridor. She did not know whether she had the part, but she knew she had not given up.'],
+m:[['How do we know Priya was nervous? Give two clues.','Any two of: her hands were shaking, her legs felt like jelly, and her first line came out as a whisper.'],['What did Priya do when her first line went wrong?','She closed her eyes, pictured her bedroom and started again.']],
+pred:'Someone will try out for a part in a show, because an audition is a try-out.',clar:['audition','a short performance to try to win a part in a show'],q:'Why do you think nobody spoke for a moment at the end? (They were surprised and impressed by how well she sang.)',sum:'Priya was very nervous at her audition, but she kept going and sang well.'},
+{l:3,t:'The Mystery of the Mary Celeste',p:['In December 1872, the crew of a ship called the Dei Gratia spotted another vessel drifting in the Atlantic Ocean, between the Azores and Portugal. Her sails were torn and she was moving erratically, as though no one was steering. When sailors rowed across and climbed aboard, they discovered that the ship, the Mary Celeste, was completely deserted.','The vessel was still seaworthy. There was plenty of food and fresh water, and the crew’s belongings had been left behind. Her cargo of more than 1,700 barrels of alcohol was almost untouched. However, the lifeboat was missing, and so were the captain, his wife, their two-year-old daughter and seven crew members. None of them was ever seen again.','Over the years, people have suggested many explanations, from pirates to sea monsters. Most historians now favour a simpler theory. Perhaps fumes leaked from the barrels, or the captain feared the ship was sinking, and he ordered everyone into the lifeboat as a precaution. If the lifeboat then became separated from the ship, the people inside would have been lost at sea.','Without any survivors, the truth may never be known.'],
+m:[['What clues suggest the people on board left in the lifeboat?','The lifeboat was missing, but their belongings, food and water were left behind.'],['Which theory do most historians favour, and why?','That the captain ordered everyone into the lifeboat, perhaps fearing fumes or sinking. It is the simplest explanation and fits the missing lifeboat.']],
+pred:'It will be about an unsolved mystery involving a ship or a person called Mary Celeste.',clar:['erratically','in an uneven way that keeps changing, with no clear pattern'],q:'Why might pirates be an unlikely explanation? (The valuable cargo and belongings were left untouched.)',sum:'The Mary Celeste was found empty in 1872; probably everyone left in the lifeboat.'},
+{l:3,t:'Should Homework Be Banned?',p:['Few topics cause as many arguments in schools as homework. Some people believe it is essential; others think it does more harm than good.','Supporters argue that homework gives students time to practise what they have learned, so that new knowledge sticks. It can also build habits such as organisation and independence, which will be needed at college and at work. Parents may welcome it too, because it shows them what their children are studying.','Critics point out that not every student has a quiet place to work, a computer or an adult who can help. For these students, homework may widen the gap between them and their classmates rather than closing it. Others worry about stress and lost sleep, especially when several subjects set tasks on the same night.','Research suggests that the answer depends on the type of homework. Short, focused tasks that are linked to classwork appear to help secondary students most, while long tasks set out of habit seem to add little.','Perhaps, then, the real question is not whether homework should exist, but what kind of homework is worth doing.'],
+m:[['Give one argument for homework and one against it.','For (any one): practice helps learning stick; it builds organisation and independence; parents see what is being studied. Against (any one): not everyone has a quiet place, a computer or help; it causes stress and lost sleep.'],['Why might homework widen the gap between students?','Some students have no quiet place to work, no computer or no adult to help, so they fall further behind.']],
+pred:'It will argue for and against homework, because the title is a question.',clar:['critics','people who disagree with something or point out its faults'],q:'What does the writer think by the end? (That it depends on the type: short tasks linked to classwork are worth doing.)',sum:'Homework has benefits and problems; short tasks linked to classwork seem most useful.'}];
+
+const wcount=t=>t.split(/\s+/).filter(w=>/[A-Za-z0-9]/.test(w)).length;
+const sents=t=>{const m=t.match(/[^.!?]+[.!?]+[’”]?\s*/g)||[];const j=m.join('');return j.length<t.length?m.concat(t.slice(j.length)):m};
+const pwords=p=>wcount(p.p.join(' '));
+function passHTML(p,counts){let n=0;return`<h4 class="ptitle">${esc(p.t)}</h4>`+p.p.map(par=>`<p>${sents(par).map(x=>{n+=wcount(x);return esc(x.trim())+(counts?`<sup class="wc" title="${n} words so far">${n}</sup>`:'')}).join(' ')}</p>`).join('')}
+const dq=(w,s)=>[`<b>${w}</b> · ${s}`,w,`${w}. ${s} ${w}.`,'Listen, then write the word.'];
+let lastPass=-1;
+function passPick(l){const c=PASS.map((x,i)=>i).filter(i=>PASS[i].l==l&&i!=lastPass);lastPass=pick(c.length?c:PASS.map((x,i)=>i).filter(i=>PASS[i].l==l));return PASS[lastPass]}
+function passQ(p){const q=[`<b>${esc(p.t)}</b> ${esc(p.p.join(' '))}`,`${pwords(p)} words`];q.pass=p;return q}
 
 /* ---------- generators ---------- */
 const G={
@@ -787,164 +854,210 @@ seq:{a:'num',n:'Number sequences',h:'Find the jump between the terms. Is it goin
 subsci:dictG('Science spellings',SUBJ.sci),
 subhum:dictG('Geography, history and RE spellings',SUBJ.hum),
 subme:dictG('Maths and English spellings',SUBJ.me),
-better:{a:'lit',n:'Better word choice',h:'Read the sentence aloud. Which word paints a clearer picture?',f:l=>{const [s,w,a]=pick(BETTER[l]);return[`${s} <span class="muted">A better word for “${w}”?</span>`,a]}}
+better:{a:'lit',n:'Better word choice',h:'Read the sentence aloud. Which word paints a clearer picture?',f:l=>{const [s,w,a]=pick(BETTER[l]);return[`${s} <span class="muted">A better word for “${w}”?</span>`,a]}},
+spellpat:{a:'lit',n:'Spelling patterns',h:'One pattern at a time. Read the word, the sentence, then the word again, or press Say.',say:true,
+ f:l=>{const p=pick(SPAT.filter(x=>x.l==l));const [w,t]=pick(p.w);return dq(w,t)},
+ set:(l,n,o)=>{let p=SPAT[o];if(!p)p=pick(SPAT.filter(x=>x.l==l));const r=p.w.map(([w,t])=>dq(w,t));r.note=`<b>Pattern: ${esc(p.n)}.</b> ${esc(p.r)}`;return r}},
+read:{a:'lit',n:'Reading passage',h:'The student reads aloud. On your copy, the small numbers give the running word count.',pass:1,
+ f:l=>{const p=pick(PASS.filter(x=>x.l==l));return[p.t,`${pwords(p)} words`]},
+ set:l=>{const p=passPick(l),r=[passQ(p),...p.m.map(x=>[esc(x[0]),x[1]])];r.pass=p;return r}},
+recip:{a:'lit',n:'Reciprocal reading',h:'Predict, clarify, question, summarise. Turn on Answers for a model answer to each.',pass:1,
+ f:l=>{const p=pick(PASS.filter(x=>x.l==l));return[p.t,p.sum]},
+ set:l=>{const p=passPick(l),r=[passQ(p),['<b>Predict:</b> read only the title and the first sentence. What will this text be about? Why do you think so?',p.pred],[`<b>Clarify:</b> what does “${esc(p.clar[0])}” mean? How can you work it out?`,p.clar[1]],['<b>Question:</b> ask one question the text answers, and one that needs clues put together.','Example: '+p.q],['<b>Summarise:</b> sum up the whole text in one sentence of 15 words or fewer.',p.sum]];r.pass=p;return r}}
 });
 
-function makeSet(id,l,n){
+function makeSet(id,l,n,o){
+ if(G[id].set)return G[id].set(+l,n,o);
  const out=[],seen=new Set();let guard=0;
  while(out.length<n&&guard++<n*25){const q=G[id].f(+l);const k=q[0];if(seen.has(k)&&guard<n*20)continue;seen.add(k);out.push(q)}
  return out;
 }
-const qsHTML=(set,id)=>set.map((q,i)=>`<li>${q[0]}${G[id].say?` <button class="sm" data-say="${i}" aria-label="Read aloud">Say</button>`:''} <span class="a">→ ${esc(q[1])}</span></li>`).join('');
+const qsHTML=(set,id)=>set.map((q,i)=>q.pass?`<li class="pass">${passHTML(q.pass,G[id].pass==1)}</li>`:`<li${set[0]&&set[0].pass?` value="${i}"`:''}>${q[0]}${G[id].say?` <button class="sm" data-say="${i}" aria-label="Read aloud">Say</button>`:''} <span class="a">→ ${esc(q[1])}</span></li>`).join('');
 
 /* ---------- plans ---------- */
 const PLANS=[
 {id:'decode',a:'lit',n:'Reading longer words',g:'chunk',who:'Students who read short words but guess at or stall on longer ones.',goal:'Break unfamiliar words into chunks (prefix, root, suffix, syllables) and read them accurately.',
-ph:[[3,'Warm-up','Student reads last session\'s 8–10 words. Note any still misread.','Read these as quickly as you can, but carefully.'],
-[5,'Teach (I do)','Model one routine: spot the prefix and suffix, find the vowel sounds, split into syllables, read each chunk, blend, then check it is a real word that makes sense.','Watch me. Un-for-tun-ate-ly. I found the prefix un, the suffix ly, then the chunks in the middle.'],
-[7,'Practise together (we do)','Student draws lines between chunks on the practice list, then reads. Prompt before you tell.','Where is the prefix? How many vowel sounds can you hear?'],
-[8,'Apply in text (you do)','Student reads a short passage from their class text containing target words. Tally errors; let them self-correct before prompting.','Have a go at the chunks. Does that sound like a word you know?'],
-[2,'Review','Student picks the hardest word and explains how they worked it out. Record words to revisit.','Which word was trickiest? How did you crack it?']],
+need:['A pencil and paper or a mini whiteboard','The practice words: in Student view, or printed','A short passage to read: their class text, or a passage from the Fluency session'],
+pr:'Use Student view: turn the laptop to the student. They read each word aloud and say where the chunks are. Press Show answer to check the chunks, then Got it or Not yet. Or print the sheet, and the student draws lines between the chunks.',
+ph:[[3,'Warm-up: reread','Student: reads aloud the words from last session (or the first 4 practice words, if this is the first session). You: note any still misread.','Read these as quickly as you can, but carefully.','Practice words'],
+[5,'Teach (I do)','You: write one long word and model the routine. Find the prefix and suffix, find the vowel sounds, split it into chunks, read each chunk, blend them, then check it is a real word. Student: watches and listens.','Watch me. Un-for-tun-ate-ly. I found the prefix un, the suffix ly, then the chunks in the middle.','Paper or mini whiteboard'],
+[7,'Practise together (we do)','Student: reads each practice word, says where the chunks are, then blends. You: prompt before you tell, and mark Got it or Not yet.','Where is the prefix? How many vowel sounds can you hear?','Student view or printed sheet'],
+[8,'Apply in text (you do)','Student: reads a short passage aloud. You: tally errors quietly, and let them self-correct before you prompt.','Have a go at the chunks. Does that sound like a word you know?','Class text or reading passage'],
+[2,'Review','Student: picks the hardest word and explains how they worked it out. You: write the words to revisit in the log note.','Which word was trickiest? How did you crack it?','Talk, then log']],
 tips:['Use the same chunking routine every time so it becomes automatic.','Pre-teach two or three hard words from the next lesson\'s text so the student can join in.'],
 watch:['Guessing from the first letter: slow down and point to the middle of the word.','Dropping endings (-ed, -ing, -s): these change the meaning, so point them out.']},
-{id:'fluency',a:'lit',n:'Fluency: repeated reading',g:'chunk',who:'Accurate but slow, flat or hesitant readers.',goal:'Read a short passage with accuracy, pace and expression.',
-ph:[[2,'Set up','Choose 150–250 words from the class text that the student can read with about 95% accuracy. Agree a target.','Today we\'ll read this three times and get smoother each time.'],
-[3,'Model','Read aloud with expression while the student follows with a finger or ruler.','Listen to how my voice pauses at the comma and drops at the full stop.'],
-[4,'Echo and paired reading','Read a sentence; student echoes it. Then read together, dropping your voice when they are confident.','Your turn: make it sound like mine.'],
-[8,'Repeated reads','Student reads the passage twice more. Time a one-minute read and count words correct per minute (WCPM).','That\'s 92 words a minute. Last time it was 81.'],
-[5,'Meaning check','Ask two quick questions about the passage. Fluency is for understanding, not speed for its own sake.','What was the main thing happening in that paragraph?'],
-[3,'Record','Log WCPM and errors in the tracker and show the student their progress line.','Look how far that line has climbed since September.']],
-tips:['Use texts from the student\'s lessons so the practice also builds subject knowledge.','Never make a weak reader read aloud cold in front of peers.'],
+{id:'fluency',a:'lit',n:'Fluency: repeated reading',g:'read',who:'Accurate but slow, flat or hesitant readers.',goal:'Read a short passage with accuracy, pace and expression.',
+need:['The reading passage: the student reads it in Student view or from a printed copy','Your copy is on this screen: the small numbers give the running word count','The 1 min timer on the practice card'],
+pr:'The student reads the passage in Student view or from a printed copy. Your screen shows the same passage with a small running word count after each sentence. For the timed read, press 1 min timer. When it ends, note the last word read, count the words using the small numbers, and take away the errors. Type that number in WCPM.',
+ph:[[2,'Set up','You: check the passage suits the student. They should read about 95 words in every 100 correctly. If not, change the level. Agree a target together.','Today we\'ll read this three times and get smoother each time.','Your screen'],
+[3,'Model','You: read the passage aloud with expression. Student: follows with a finger or ruler on their copy.','Listen to how my voice pauses at the comma and drops at the full stop.','Student view or printed passage'],
+[4,'Echo and paired reading','You: read one sentence and the student echoes it. Then read together, and drop your voice when they are confident.','Your turn: make it sound like mine.','Student view or printed passage'],
+[8,'Repeated reads','Student: reads the passage twice more. On the second read, press 1 min timer. When it ends, count the words read (use the small numbers) and take away errors. That gives the words correct per minute (WCPM).','That\'s 92 words a minute. Last time it was 81.','1 min timer, then WCPM'],
+[5,'Meaning check','You: ask the two questions under the passage. Fluency is for understanding, not speed for its own sake.','What was the main thing happening in that paragraph?','Questions under the passage'],
+[3,'Record','You: type the WCPM and a note in Log this session, then save. Show the student their progress in the tracker.','Look how far that line has climbed since September.','Log form']],
+tips:['A text from the student\'s lessons works well too, so the practice also builds subject knowledge.','Never make a weak reader read aloud cold in front of peers.'],
 watch:['Racing for speed and losing meaning: praise phrasing and expression too.','Text too hard (below about 90% accuracy): fluency practice stalls, so drop down a level.']},
-{id:'recip',a:'lit',n:'Reciprocal reading',g:'vocab',who:'Students who can decode but don\'t understand or remember what they read.',goal:'Use four strategies (predict, clarify, question, summarise) to understand a text.',
-ph:[[3,'Predict','Look at the title, picture and first line. Student predicts and gives a reason.','I think this will be about … because …'],
-[5,'Read and clarify','Read one paragraph. Stop to clarify unknown words or confusing sentences: reread, read on, look at word parts, ask.','Which word or sentence didn\'t make sense? How could we work it out?'],
-[6,'Question','Student asks one question answered directly in the text, and one that needs clues put together.','Ask me a question the text can answer. Now one that needs a clue.'],
-[6,'Summarise','Student sums up the paragraph in one sentence of no more than 15 words.','Who or what? Did what? Why?'],
-[5,'Swap roles','Student leads one strategy for the next paragraph while you take part.','You be the teacher: what should we predict now?']],
+{id:'recip',a:'lit',n:'Reciprocal reading',g:'recip',who:'Students who can decode but don\'t understand or remember what they read.',goal:'Use four strategies (predict, clarify, question, summarise) to understand a text.',
+need:['The reading passage: in Student view, or printed','The four strategy prompts, under the passage on the practice card','Turn on Answers to see a model answer for each strategy'],
+pr:'The student reads from Student view or a printed copy. Work through the four strategy prompts in order. Turn on Answers to see a model answer for each one; any sensible answer the student can explain is fine.',
+ph:[[3,'Predict','Student: looks only at the title and the first sentence, and predicts what the text is about, with a reason.','I think this will be about … because …','Strategy prompt: Predict'],
+[5,'Read and clarify','Together: read the first paragraph. Student: picks any word or sentence that is unclear, and you work it out together (reread, read on, look at word parts). If they find nothing, use the word on the Clarify prompt.','Which word or sentence didn\'t make sense? How could we work it out?','Passage, then Clarify prompt'],
+[6,'Question','Read on. Student: asks you one question the text answers directly, and one that needs clues put together. Then you ask them one of each.','Ask me a question the text can answer. Now one that needs a clue.','Strategy prompt: Question'],
+[6,'Summarise','Student: finishes the text, then sums it up in one sentence of 15 words or fewer.','Who or what? Did what? Why?','Strategy prompt: Summarise'],
+[5,'Swap roles','Student: leads one strategy on the last paragraph as the "teacher", and you take part.','You be the teacher: what should we predict now?','Talk together']],
 tips:['Model each strategy over several sessions before handing it over.','Use strategy cards with sentence starters until the student no longer needs them.'],
 watch:['Summaries that retell everything: insist on one sentence and the main point only.','Questions that are all literal: model a "why" or "how" question.']},
 {id:'vocab',a:'lit',n:'Explicit vocabulary',g:'vocab',who:'Students, including EAL learners, held back by gaps in academic vocabulary.',goal:'Learn 3–5 high-value words from upcoming lessons well enough to use them.',
-ph:[[2,'Choose words','Pick 3–5 words from the next lesson that are used across subjects (analyse, significant, consequence). Ask the teacher which matter most.','Today\'s words come from your science lesson tomorrow.'],
-[6,'Say it, see it, mean it','For each word: say it together, clap the syllables, write it, give a student-friendly definition and an example.','Consequence: something that happens because of something else.'],
-[6,'Word parts and family','Find the prefix, root and suffix, and related words. For EAL learners, find the word in their first language.','What other words share this root?'],
-[6,'Examples and non-examples','Student sorts examples and non-examples, or completes a Frayer model: definition, features, examples, non-examples.','Is a detention a consequence? Is a birthday?'],
-[5,'Use it','Student says and writes a sentence with each word, using a sentence stem if needed. Revisit the words next session.','Use significant to talk about something in your week.']],
+need:['3–5 words from the student\'s next lessons (ask the class teacher), or the practice words','Paper or a personal word book','For EAL students: a bilingual dictionary the school allows'],
+pr:'Choose 3–5 words from the list, or swap in words from the next lesson. You read each word to the student. Turn on Answers to see a student-friendly meaning and an example sentence for you to use.',
+ph:[[2,'Choose words','You: pick 3–5 words the student will meet in lessons soon. Use the practice list if you have no list from the teacher.','Today\'s words come from your science lesson tomorrow.','Practice list'],
+[6,'Say it, see it, mean it','For each word: say it together and clap the syllables. Student: writes it. You: give the meaning and an example (turn on Answers to see them).','Consequence: something that happens because of something else.','Paper or word book'],
+[6,'Word parts and family','Together: find the prefix, root and suffix, and other words in the same family. For EAL students, find the word in their first language.','What other words share this root?','Paper, or the word builder in Maths and word tools'],
+[6,'Examples and non-examples','You: give examples and non-examples, and the student sorts them and says why. Or fill in a Frayer model together: meaning, features, examples, non-examples.','Is a detention a consequence? Is a birthday?','Paper'],
+[5,'Use it','Student: says a sentence with each word, then writes it. Give a sentence starter if needed. You: note the words to revisit next session.','Use significant to talk about something in your week.','Paper, then log']],
 tips:['Retrieve last week\'s words at the start of every session.','Keep a personal word book the student takes to lessons.'],
 watch:['Copying dictionary definitions: they rarely help. Use student-friendly wording.','Knowing a word but not using it: insist on spoken use before written.']},
-{id:'spell',a:'lit',n:'Spelling patterns',g:'spell',who:'Students whose spelling errors follow patterns: suffixes, doubling, common tricky words.',goal:'Learn one spelling pattern or rule, not a random list.',
-ph:[[3,'Retrieve','Dictate 5 words from last session\'s pattern. Student self-checks.','Write these. Then check them against the list.'],
-[5,'Teach the pattern','Show 6–8 words that share the pattern. Student spots the rule; you confirm it explicitly.','What\'s the same about hopping, running and sitting? When do we double the letter?'],
-[7,'Practise','Sort words, build words from parts (root + suffix), and say–spell by syllable.','Say it in syllables: sep-a-rate. Which part is tricky?'],
-[7,'Dictation','Dictate 6–10 words and one sentence. Student checks against the model and corrects.','Write: The beginning of the story was exciting.'],
-[3,'Review','Student explains the rule in their own words and chooses 3 words to keep.','Tell me the rule as if you were teaching a Year 6.']],
-tips:['Teach patterns and word parts for most words; keep look-say-cover-write-check for the few truly irregular ones.','Mnemonics help for a small number of very tricky words (necessary: one collar, two sleeves).'],
+{id:'spell',a:'lit',n:'Spelling patterns',g:'spellpat',who:'Students whose spelling errors follow patterns: suffixes, doubling, common endings.',goal:'Learn one spelling pattern and its rule, not a random list.',
+need:['This week\'s pattern: choose it on the practice card (one pattern per week)','Paper or a mini whiteboard for the student','The 3 words kept from last session (in last session\'s log note)'],
+pr:'Choose this week\'s pattern; its rule is shown above the words. For dictation, read the word, its sentence, then the word again (or press Say). The student writes on paper without seeing the screen. Student view hides the words and has a Read aloud button. Afterwards, show the list so the student can check their own spelling.',
+ph:[[3,'Retrieve','You: read out the words kept from last session. Student: writes them, then checks and corrects. First session? Skip this and give the time to Teach.','Write these. Then check them against the list.','Paper'],
+[5,'Teach the pattern','You: show the student the first 4 words (keep Answers off). Student: spots what they have in common. You: read out the rule from the card and explain it.','What\'s the same about these words? What happens to the root word?','Practice card: rule and words'],
+[7,'Practise','Together: build each word from its parts (root + ending), say it in syllables, and name the tricky part. Student: writes each word.','Say it in syllables. Which part is tricky?','Paper or mini whiteboard'],
+[7,'Dictation','You: read the other 4 words, each with its sentence (or press Say). Student: writes them without seeing the screen, then checks against the list and corrects.','Listen to the word, the sentence, then the word again.','Student view (Read aloud) or printed sheet'],
+[3,'Review','Student: explains the rule in their own words and picks 3 words to keep. You: write them in the log note for next time.','Tell me the rule as if you were teaching a Year 6.','Talk, then log']],
+tips:['Teach patterns and word parts for most words; keep look, say, cover, write, check for the few truly irregular ones.','Mnemonics help for a small number of very tricky words (necessary: one collar, two sleeves).'],
 watch:['Copying words out many times without thinking: it rarely sticks.','Long lists with no pattern: keep to one pattern per week.']},
-{id:'bbs',a:'lit',n:'Sentences: because, but, so',g:'bbs',who:'Students who write short, unconnected or run-on sentences.',goal:'Write clear, extended sentences that link ideas accurately.',
-ph:[[3,'Warm-up','Fix two sentences with missing capital letters and full stops (use the punctuation generator).','What\'s missing? How do you know where the sentence ends?'],
-[5,'Model','Take one statement from a current topic. Finish it three ways: because (a reason), but (a contrast), so (a result).','Plants need light because… Plants need light, but… Plants need light, so…'],
-[8,'Practise','Student completes 3–4 stems aloud first, then in writing. Check each is true and makes sense.','Say it out loud first. Does that make sense with but?'],
-[6,'Expand','Add detail with who, what, when, where, why or how, or combine two short sentences into one.','When did that happen? Add it to the start.'],
-[3,'Review','Student reads their best sentence aloud and explains their choice of conjunction.','Why so and not because?']],
+{id:'bbs',a:'lit',n:'Sentences: because, but, so',g:'bbs',wu:'punct',who:'Students who write short, unconnected or run-on sentences.',goal:'Write clear, extended sentences that link ideas accurately.',
+need:['The two warm-up sentences, on the practice card','Paper or the student\'s exercise book','A statement from the student\'s current lessons (optional)'],
+pr:'Warm-up: the student rewrites the two warm-up sentences with correct punctuation. Practice: the student finishes each sentence stem aloud, then in writing. Answers shows one possible ending; any true, sensible ending is right.',
+ph:[[3,'Warm-up','Student: rewrites the two warm-up sentences with capital letters and full stops. You: check them together.','What\'s missing? How do you know where the sentence ends?','Practice card: warm-up'],
+[5,'Model (I do)','You: take one statement from a current topic and finish it three ways, writing them so the student can see: because (a reason), but (a contrast), so (a result).','Plants need light because… Plants need light, but… Plants need light, so…','Paper or mini whiteboard'],
+[8,'Practise (we do)','Student: finishes 3–4 sentence stems aloud first, then in writing. You: check each one is true and makes sense.','Say it out loud first. Does that make sense with but?','Student view or printed sheet'],
+[6,'Expand (you do)','Student: adds detail to one sentence (who, what, when, where, why or how), or joins two short sentences into one.','When did that happen? Add it to the start.','Paper'],
+[3,'Review','Student: reads their best sentence aloud and explains their choice of conjunction.','Why so and not because?','Talk, then log']],
 tips:['Take statements from the student\'s current lessons, so the writing also checks their subject knowledge.','The approach comes from The Writing Revolution (Hochman and Wexler).'],
 watch:['Repeating the stem in other words ("because it needs it"): ask for new information.','Comma splices ("it was late, everyone left"): teach the full stop or a conjunction.']},
-{id:'pv',a:'num',n:'Place value: × and ÷ by 10, 100, 1000',g:'pv',who:'Students who line up digits wrongly, "add a zero", or muddle decimals.',goal:'Understand the value of each digit and how it moves when multiplying or dividing by powers of ten.',
-ph:[[3,'Warm-up','Student reads and writes three numbers, including one with a zero place holder (40,060).','Read this number aloud. What job is the 0 doing?'],
-[6,'Teach with a place value chart','Use a chart from thousands to hundredths. Show that × 10 moves every digit one place to the left while the decimal point stays still.','The digits move, not the point. Watch the 3 move from ones to tens.'],
-[7,'Practise together','Student moves digit cards on the chart for × and ÷ by 10, 100 and 1000.','How many places will the digits move for ÷ 100? Which way?'],
-[7,'Independent practice','Mixed questions from the generator, checked by estimating.','Should the answer be bigger or smaller? Does it make sense?'],
-[2,'Review','Student explains why "add a zero" fails for 2.5 × 10.','What happens if we add a zero to 2.5?']],
-tips:['Use money and measures: 0.35 m is 35 cm; £0.40 is 40p.','Say decimals properly: "nought point three five", not "point thirty-five".'],
-watch:['"Add a zero" gives 2.50 for 2.5 × 10: teach digit movement instead.','Thinking 0.35 > 0.4 because 35 > 4: compare 35p with 40p.']},
-{id:'facts',a:'num',n:'Number facts fluency',g:'tables',who:'Students whose slow recall of bonds and tables blocks everything else.',goal:'Recall target facts quickly and derive unknown facts from known ones.',
-ph:[[3,'Retrieval sprint','One-minute set on the target facts. Student competes with their own last score.','Beat your score from Tuesday. It\'s just you against you.'],
-[6,'Teach a strategy','Teach one derived-fact strategy: × 4 is double double; × 9 is × 10 minus one lot; 7 × 8 is 7 × 4 doubled.','If you know 10 × 7 = 70, how can you find 9 × 7?'],
-[8,'Practise','Generator questions on 2–3 new facts mixed with known ones. Student says the full fact aloud.','Say the whole fact: seven eights are fifty-six.'],
-[5,'Apply','Use the facts in division (the inverse) or a short problem.','56 ÷ 7: which times-table fact helps?'],
-[3,'Track','Second one-minute sprint; log both scores.','Five more than this morning.']],
-tips:['Teach a few facts at a time and keep revisiting them; little and often beats long sessions.','In class, let the student use a multiplication grid so their reasoning isn\'t blocked while recall catches up.'],
-watch:['Timed tests can raise anxiety: keep sprints private and against the student\'s own score.','Counting on fingers for every fact: teach a derived-fact strategy instead.']},
-{id:'calc',a:'num',n:'Written calculation',g:'addsub',who:'Students who make errors in column methods or don\'t know when to exchange.',goal:'Use the school\'s written methods accurately, with understanding of exchange.',
-ph:[[3,'Estimate first','Round the numbers to estimate the answer before calculating.','Roughly what will 348 + 275 be?'],
-[7,'Concrete, then pictures, then numbers','Model with place value counters or base 10, then draw them, then write the column method. Use the department\'s method.','When we have ten ones, we exchange them for one ten.'],
-[8,'Guided practice','Student talks through each column; you prompt rather than tell.','Which column first? What do you do when the top digit is smaller?'],
-[5,'Independent practice','3–5 generator questions; student checks with the inverse or their estimate.','Check it: add your answer back on.'],
-[2,'Review','Student names the step they find hardest. Note it for the teacher.','Which step do you want to practise next time?']],
-tips:['Squared paper helps students line up columns.','Ask the maths department for the exact method and vocabulary they use.'],
-watch:['Subtracting the smaller digit from the larger whatever its position (502 − 168 = 466).','Misaligned decimals: line up the decimal points and fill gaps with zeros.']},
-{id:'frac',a:'num',n:'Fractions with bar models',g:'fracamt',who:'Students who find fractions abstract or confusing.',goal:'Find fractions of amounts and recognise equivalent fractions using bar models.',
-ph:[[3,'Warm-up','Halve and quarter amounts mentally.','What\'s half of 36? A quarter?'],
-[7,'Model the bar','Draw a bar for the whole, split it into equal parts (the denominator) and shade the parts needed (the numerator).','For 3/4 of 20, the bar is 20. Four equal parts, so each is 5. Three parts make 15.'],
-[7,'Equivalence','Draw two bars of the same length to show 1/2 = 2/4 = 4/8, then simplify by dividing top and bottom by the same number.','Same bar, more pieces: is it still the same amount?'],
-[6,'Practise','Generator questions on fractions of amounts and equivalence. Draw the bar first.','Draw it, then calculate.'],
-[2,'Review','Student explains why 1/3 is bigger than 1/4 even though 3 is less than 4.','More pieces means each piece is…?']],
-tips:['Fraction walls and folded paper strips make equivalence visible.','Always say "equal parts".'],
-watch:['Thinking 1/4 > 1/3 because 4 > 3.','Adding tops and bottoms (1/2 + 1/4 = 2/6).']},
-{id:'fdp',a:'num',n:'Percentages and decimals',g:'fdp',who:'Students who can\'t find percentages of amounts or link them to fractions and decimals.',goal:'Find percentages of amounts from 10%, and convert between fractions, decimals and percentages.',
-ph:[[3,'Warm-up','Find 10% and 50% of round amounts.','10% of 70? 50% of 70?'],
-[6,'Build from 10%','Model finding 10% by dividing by 10, then build 5%, 20%, 25% and 35% from it. Use a bar split into tenths.','35% is three lots of 10% plus 5%.'],
-[6,'Three ways to write it','On a hundred square, shade 30 squares: 30/100 = 0.3 = 30%.','How many hundredths is that? Write it three ways.'],
-[7,'Practise','Generator questions. Money answers have two decimal places.','Write £4.5 as £4.50.'],
-[3,'Apply','Sale price problem: 20% off £45.','What do we pay, not just what we save?']],
-tips:['Use real contexts: sales, tips, test scores, phone battery.','Keep a fractions, decimals and percentages card for the most common equivalents.'],
-watch:['Finding 10% by subtracting 10.','Giving the discount instead of the new price.']},
-{id:'neg',a:'num',n:'Negative numbers',g:'neg',who:'Students unsure about ordering, adding and subtracting negative numbers.',goal:'Order and calculate with negative numbers using a number line.',
-ph:[[3,'Context','Start with a vertical number line drawn as a thermometer.','It\'s −2°C. If it warms up by 5 degrees, what is it now?'],
-[7,'Model','Show adding as moving up and subtracting as moving down. Compare and order numbers on the line.','Which is colder, −6 or −2? So which number is smaller?'],
-[7,'Practise','Temperature and number-line questions from the generator. Draw the line each time.','Show me the jump on the line.'],
-[5,'Extend','Subtracting a negative: look at the pattern 3 − 1, 3 − 0, 3 − (−1)…','What is happening to the answers each time?'],
-[3,'Review','Student orders five numbers including negatives and explains their order.','How do you know −7 is smaller than −3?']],
-tips:['Use contexts students know: temperatures, lifts below ground, bank balances.','Read −3 as "negative three", not "minus three", when it is a number.'],
-watch:['Thinking −7 > −3 because 7 > 3.','Applying "two minuses make a plus" everywhere (−3 − 4 = 7).']},
-{id:'words',a:'num',n:'Word problems with bar models',g:'words',who:'Students who can calculate but don\'t know which calculation a problem needs.',goal:'Understand the structure of a problem and represent it before calculating.',
-ph:[[3,'Read twice','Student reads the problem twice (or you read it), then retells it without the numbers.','Tell me the story without any numbers.'],
-[5,'Know and want','Underline the facts and circle the question.','What do we know? What do we want to find?'],
-[7,'Draw it','Draw a bar model: parts and a whole, or bars to compare. Label what is known and put ? on the unknown.','Is this parts of a whole, or comparing two things?'],
-[7,'Calculate and check','Estimate, calculate, then check that the answer makes sense and has units.','Does £270 for six pens sound right?'],
-[3,'Review','Student writes a similar problem for you to solve.','Make one up for me with the same structure.']],
-tips:['Reading the problem aloud removes reading as a barrier for students with literacy needs.','Stick to one or two problem structures per session.'],
-watch:['Keyword tricks ("altogether means add") mislead: "how many more" usually means subtract.','Using every number in the question even when one is not needed.']}];
-PLANS.push(
-{id:'time',a:'num',n:'Time and timetables',g:'time',who:'Students who struggle to convert between 12- and 24-hour times or to work out how long something takes.',goal:'Read and convert times, and calculate time intervals with a time number line.',
-ph:[[3,'Warm-up','Quick-fire: minutes in an hour, half an hour, a quarter of an hour, two hours.','How many minutes are in three quarters of an hour?'],
-[6,'Teach (I do)','Model a time interval on a number line: jump to the next whole hour, jump in hours, then jump the last minutes. Add up the jumps.','Watch me. 9:40 to 11:15 is 20 minutes to 10:00, an hour to 11:00, then 15 minutes. That makes 1 hour 35 minutes.'],
-[6,'Together (we do)','The student says the jumps and you draw them. Then swap.','What is the first jump, to the next hour?'],
-[7,'Practise (you do)','Questions from the generator. Insist on a number line for every interval question.','Show me your jumps.'],
-[3,'Review','The student explains why column subtraction does not work for times.','Why does 1115 − 940 give the wrong answer?']],
-tips:['Use real timetables: buses, the school day, TV listings.','Say 24-hour times aloud, like fifteen forty-five, and link them to pm times.'],
-watch:['Treating time as decimal: 1.30 hours read as 1 hour 30 minutes.','Subtracting times in columns as if there were 100 minutes in an hour.']},
-{id:'equations',a:'num',n:'Solving equations',g:'equations',who:'Students who find letters in maths confusing or guess at equations.',goal:'Solve one- and two-step equations with inverse operations, using bar models and balancing.',
-ph:[[3,'Warm-up','Missing-number facts: □ + 7 = 12, 4 × □ = 28.','What goes in the box? How do you know?'],
-[6,'Teach (I do)','Show x + 7 = 12 as a bar model, then as a balance: do the same to both sides. Then two steps: undo + or − first, then × or ÷.','Watch me. 3x + 4 = 19. Take 4 from both sides: 3x = 15. Divide both sides by 3: x = 5.'],
-[6,'Together (we do)','The student tells you each inverse step and you write it. Check by putting the answer back in.','What has been done to x? What is the opposite?'],
-[7,'Practise (you do)','Questions from the generator at the right level. One step per line.','Check it: put your answer back in. Does it work?'],
-[3,'Review','The student makes up an equation with the answer 6, then solves it.','Can you make an equation where x = 6?']],
-tips:['Read x as "a number": three lots of a number, add four, makes nineteen.','Keep the equals signs lined up, one step per line.'],
-watch:['Reading 3x as thirty-something.','Doing the inverse on one side only.']},
-{id:'units',a:'num',n:'Measures and unit conversion',g:'units',who:'Students who mix up units or multiply when they should divide.',goal:'Convert between metric units by knowing the key facts and multiplying or dividing by 10, 100 or 1000.',
-ph:[[3,'Warm-up','Key facts: 10 mm = 1 cm, 100 cm = 1 m, 1000 m = 1 km, 1000 g = 1 kg, 1000 ml = 1 litre.','How many grams are in a kilogram?'],
-[6,'Teach (I do)','Use a real ruler, a metre stick and a bag of sugar. Bigger unit to smaller unit: there will be more of them, so multiply. Smaller to bigger: divide.','Watch me. 2.5 m in centimetres: centimetres are smaller, so there will be more. 2.5 × 100 = 250 cm.'],
-[6,'Together (we do)','The student decides first: more or fewer? Then which number to multiply or divide by. Use the place value chart in the tools tab.','Will the number get bigger or smaller? Why?'],
-[7,'Practise (you do)','Questions from the generator. Estimate first by picturing the real thing.','Does 3 kg = 30 g sound right for a bag of potatoes?'],
-[3,'Review','The student makes a fact card of the conversions they used today.','Which fact did you use most?']],
-tips:['Handle real objects: weigh, pour and measure.','Link to the place value chart: the digits move, the point stays still.'],
-watch:['Always multiplying by 100, whatever the units.','Writing 1.5 kg as 1500 kg, keeping the old unit.']},
-{id:'subj',a:'lit',n:'Subject spellings',g:'subsci',who:'Students who avoid writing subject words because they can\'t spell them.',goal:'Learn to spell and use key subject words with a look, say, cover, write, check routine.',
-ph:[[3,'Warm-up','Re-test last session\'s words. Note any that are still wrong for today.','Let\'s see which words have stuck.'],
-[6,'Teach (I do)','Model one word: say it in syllables, spot the tricky part, link it to a word family and say what it means in the subject.','Watch me. Pho-to-syn-the-sis. Photo means light, like photograph. The tricky part is the y.'],
-[6,'Together (we do)','Look, say, cover, write, check for each word. The student names the tricky part before writing.','Which part of this word will catch you out?'],
-[7,'Practise (you do)','Dictation from the generator: say the word, the sentence, then the word again. For other subjects, use the Practice generator lists.','Write the word, then put it in a sentence of your own.'],
-[3,'Review','The student uses two of today\'s words in a sentence about the subject.','Tell me one thing you learned in science, using one of today\'s words.']],
+{id:'subj',a:'lit',n:'Subject spellings',g:'subsci',alt:['subsci','subhum','subme'],who:'Students who avoid writing subject words because they can\'t spell them.',goal:'Learn to spell and use key subject words with a look, say, cover, write, check routine.',
+need:['The word list: choose the subject on the practice card','Paper or a mini whiteboard','The words still wrong from last session (in its log note)'],
+pr:'Choose the subject. For dictation, read the word, its sentence, then the word again (or press Say); the student writes without seeing the screen. Student view hides the words and has a Read aloud button.',
+ph:[[3,'Warm-up','You: read out last session\'s words. Student: writes them. You: note any still wrong, to use again today.','Let\'s see which words have stuck.','Paper'],
+[6,'Teach (I do)','You: show one word. Say it in syllables, point out the tricky part, link it to a word family, and say what it means in the subject.','Watch me. Pho-to-syn-the-sis. Photo means light, like photograph. The tricky part is the y.','Practice list (your screen)'],
+[6,'Together (we do)','Look, say, cover, write, check for 4 words. Student: names the tricky part before writing. Hide the screen for the write and check steps.','Which part of this word will catch you out?','Paper'],
+[7,'Practise (you do)','You: dictate the other words with their sentences (or press Say). Student: writes each word, then puts one in a sentence of their own.','Write the word, then put it in a sentence of your own.','Student view (Read aloud) or printed sheet'],
+[3,'Review','Student: uses two of today\'s words in a sentence about the subject. You: note the words still wrong in the log.','Tell me one thing you learned in science, using one of today\'s words.','Talk, then log']],
 tips:['Ask subject teachers for the next topic\'s word list and pre-teach it.','Make a personal word mat the student takes to lessons.'],
 watch:['Learning the spelling without the meaning.','Spelling it right in the session, then wrong in lessons: check their books.']},
 {id:'better',a:'lit',n:'Word choice',g:'better',who:'Students whose writing is accurate but plain, or who repeat said, good and nice.',goal:'Choose precise vocabulary and explain the effect of a word choice.',
-ph:[[3,'Warm-up','Show a plain sentence. The student says how it could be more interesting.','What picture does this sentence put in your head?'],
-[6,'Teach (I do)','Model swapping a plain word for a precise one, and explain the difference. Build a word ladder: big, large, huge, enormous.','Watch me. Went tells me nothing. Crept tells me he was quiet and nervous.'],
-[6,'Together (we do)','Build a word ladder together, from weakest to strongest.','Which word is stronger? Why?'],
-[7,'Practise (you do)','Sentences from the generator. The student picks a word and says why it fits.','Why is that word better here?'],
-[3,'Review','The student improves one sentence from their own class writing.','Find a plain word in your book and upgrade it.']],
+need:['The practice sentences: in Student view, or printed','Paper','A piece of the student\'s own class writing, for the review'],
+pr:'Each sentence has a plain word in bold. The student suggests a better word and says why it fits. Answers shows some good choices for you; other words are fine if they fit the meaning.',
+ph:[[3,'Warm-up','You: show a plain sentence. Student: says how it could be more interesting.','What picture does this sentence put in your head?','Practice list'],
+[6,'Teach (I do)','You: model swapping a plain word for a precise one, and explain the difference. Build a word ladder on paper: big, large, huge, enormous.','Watch me. Went tells me nothing. Crept tells me he was quiet and nervous.','Paper'],
+[6,'Together (we do)','Together: build another word ladder, from weakest to strongest.','Which word is stronger? Why?','Paper'],
+[7,'Practise (you do)','Student: works through the practice sentences, choosing a word and saying why it fits.','Why is that word better here?','Student view or printed sheet'],
+[3,'Review','Student: improves one sentence from their own class writing.','Find a plain word in your book and upgrade it.','Their exercise book, then log']],
 tips:['Precise beats long: crept is better than moved stealthily.','Keep a word bank grouped by idea: ways to say, ways to move.'],
-watch:['Picking a thesaurus word with the wrong meaning or tone.','Loading every sentence with adjectives.']});
+watch:['Picking a thesaurus word with the wrong meaning or tone.','Loading every sentence with adjectives.']},
+{id:'pv',a:'num',n:'Place value: × and ÷ by 10, 100, 1000',g:'pv',who:'Students who line up digits wrongly, "add a zero", or muddle decimals.',goal:'Understand the value of each digit and how it moves when multiplying or dividing by powers of ten.',
+need:['The place value chart in Maths and word tools (or one drawn on paper, from thousands to hundredths)','A mini whiteboard or paper'],
+pr:'Student view shows one calculation at a time, in large print. The student answers aloud or on a whiteboard, then you press Got it or Not yet. Use the place value chart in Maths and word tools to show the digits moving.',
+ph:[[3,'Warm-up','You: say three numbers, including one with a zero place holder, such as 40,060. Student: writes them and reads them back.','Read this number aloud. What job is the 0 doing?','Mini whiteboard'],
+[6,'Teach (I do)','You: open the place value chart in Maths and word tools. Show that × 10 moves every digit one place to the left, and the decimal point stays still.','The digits move, not the point. Watch the 3 move from ones to tens.','Maths and word tools: place value chart'],
+[7,'Practise together (we do)','Student: works the chart for × and ÷ by 10, 100 and 1000. You: ask which way and how many places before they press.','How many places will the digits move for ÷ 100? Which way?','Maths and word tools: place value chart'],
+[7,'Independent practice (you do)','Student: answers the practice questions, estimating first: should the answer be bigger or smaller?','Should the answer be bigger or smaller? Does it make sense?','Student view or printed sheet'],
+[2,'Review','Student: explains why "add a zero" gives the wrong answer for 2.5 × 10.','What happens if we add a zero to 2.5?','Talk, then log']],
+tips:['Use money and measures: 0.35 m is 35 cm; £0.40 is 40p.','Say decimals properly: "nought point three five", not "point thirty-five".'],
+watch:['"Add a zero" gives 2.50 for 2.5 × 10: teach digit movement instead.','Thinking 0.35 > 0.4 because 35 > 4: compare 35p with 40p.']},
+{id:'facts',a:'num',n:'Number facts fluency',g:'tables',who:'Students whose slow recall of bonds and tables blocks everything else.',goal:'Recall target facts quickly and derive unknown facts from known ones.',
+need:['Student view, for the two sprints','The student\'s last sprint score (in the tracker)','A mini whiteboard'],
+pr:'For a sprint, open Student view and press 1 min timer at the top. The student answers aloud and you press Got it or Not yet. When you close Student view, the score goes into the log form. Press New set before the second sprint.',
+ph:[[3,'Retrieval sprint','Student: answers as many practice questions as they can in one minute, aloud. You: press 1 min timer in Student view, then Got it or Not yet for each. Write the score in the log note.','Beat your score from Tuesday. It\'s just you against you.','Student view, with 1 min timer'],
+[6,'Teach a strategy (I do)','You: teach one way to work out an unknown fact from a known one: × 4 is double double; × 9 is × 10 take away one lot; 7 × 8 is 7 × 4 doubled.','If you know 10 × 7 = 70, how can you find 9 × 7?','Mini whiteboard'],
+[8,'Practise (we do)','Press New set. Student: works through the questions, saying the whole fact aloud each time.','Say the whole fact: seven eights are fifty-six.','Student view or printed sheet'],
+[5,'Apply (you do)','You: give a division question or a short problem. Student: says which fact helps, then answers.','56 ÷ 7: which times-table fact helps?','Mini whiteboard'],
+[3,'Track','Press New set. Student: does a second one-minute sprint. You: log the score (the first sprint goes in the note).','Five more than this morning.','Student view, then log']],
+tips:['Teach a few facts at a time and keep revisiting them; little and often beats long sessions.','In class, let the student use a multiplication grid so their reasoning isn\'t blocked while recall catches up.'],
+watch:['Timed tests can raise anxiety: keep sprints private and against the student\'s own score.','Counting on fingers for every fact: teach a derived-fact strategy instead.']},
+{id:'calc',a:'num',n:'Written calculation',g:'addsub',who:'Students who make errors in column methods or don\'t know when to exchange.',goal:'Use the school\'s written methods accurately, with understanding of exchange.',
+need:['Place value counters or base 10 blocks (ask the maths department)','Squared paper','The maths department\'s written method and words'],
+pr:'The student works on squared paper. Student view shows one calculation at a time, in large print; or print a sheet with working boxes. Turn on Answers to check.',
+ph:[[3,'Estimate first','Student: rounds the numbers in the first question and estimates the answer before calculating.','Roughly what will 348 + 275 be?','Mini whiteboard'],
+[7,'Counters, then pictures, then numbers (I do)','You: model one calculation with counters or base 10, then draw it, then write the column method. Use the department\'s method and words.','When we have ten ones, we exchange them for one ten.','Counters, then squared paper'],
+[8,'Guided practice (we do)','Student: works the next questions, talking through each column. You: prompt rather than tell.','Which column first? What do you do when the top digit is smaller?','Student view or printed sheet, with squared paper'],
+[5,'Independent practice (you do)','Student: does 3–5 questions alone and checks each one with the inverse or their estimate.','Check it: add your answer back on.','Student view or printed sheet'],
+[2,'Review','Student: names the step they find hardest. You: note it for the teacher.','Which step do you want to practise next time?','Talk, then log']],
+tips:['Squared paper helps students line up columns.','Ask the maths department for the exact method and vocabulary they use.'],
+watch:['Subtracting the smaller digit from the larger whatever its position (502 − 168 = 466).','Misaligned decimals: line up the decimal points and fill gaps with zeros.']},
+{id:'frac',a:'num',n:'Fractions with bar models',g:'fracamt',who:'Students who find fractions abstract or confusing.',goal:'Find fractions of amounts and recognise equivalent fractions using bar models.',
+need:['The bar model in Maths and word tools, or paper strips','Paper or a mini whiteboard'],
+pr:'For each question the student draws a bar first, then calculates. Use the bar model in Maths and word tools to show equal parts. Turn on Answers to check.',
+ph:[[3,'Warm-up','You: ask quick halves and quarters of amounts. Student: answers aloud.','What\'s half of 36? A quarter?','Talk'],
+[7,'Model the bar (I do)','You: draw a bar for the whole, split it into equal parts (the bottom number), and shade the parts needed (the top number). Show it in the bar model tool too.','For 3/4 of 20, the bar is 20. Four equal parts, so each is 5. Three parts make 15.','Maths and word tools: bar model'],
+[7,'Equivalence (we do)','Together: draw two bars the same length to show 1/2 = 2/4 = 4/8. Then simplify by dividing the top and bottom by the same number.','Same bar, more pieces: is it still the same amount?','Paper or bar model tool'],
+[6,'Practise (you do)','Student: works through the practice questions, drawing the bar first each time.','Draw it, then calculate.','Student view or printed sheet'],
+[2,'Review','Student: explains why 1/3 is bigger than 1/4, even though 3 is less than 4.','More pieces means each piece is…?','Talk, then log']],
+tips:['Fraction walls and folded paper strips make equivalence visible.','Always say "equal parts".'],
+watch:['Thinking 1/4 > 1/3 because 4 > 3.','Adding tops and bottoms (1/2 + 1/4 = 2/6).']},
+{id:'fdp',a:'num',n:'Percentages and decimals',g:'fdp',who:'Students who can\'t find percentages of amounts or link them to fractions and decimals.',goal:'Find percentages of amounts from 10%, and convert between fractions, decimals and percentages.',
+need:['A hundred square (a 10 by 10 grid on paper)','Paper or a mini whiteboard'],
+pr:'Student view shows one question at a time; the student works on paper. Turn on Answers to check.',
+ph:[[3,'Warm-up','You: ask for 10% and 50% of round amounts. Student: answers aloud.','10% of 70? 50% of 70?','Talk'],
+[6,'Build from 10% (I do)','You: show 10% as dividing by 10, then build 5%, 20%, 25% and 35% from it. Draw a bar split into tenths.','35% is three lots of 10% plus 5%.','Paper'],
+[6,'Three ways to write it (we do)','Together: shade 30 squares on a hundred square and write it as 30/100, 0.3 and 30%. Repeat with other amounts.','How many hundredths is that? Write it three ways.','Hundred square'],
+[7,'Practise (you do)','Student: works through the practice questions. Money answers have two decimal places.','Write £4.5 as £4.50.','Student view or printed sheet'],
+[3,'Apply','You: set a sale problem, such as 20% off £45. Student: finds the new price.','What do we pay, not just what we save?','Mini whiteboard, then log']],
+tips:['Use real contexts: sales, tips, test scores, phone battery.','Keep a fractions, decimals and percentages card for the most common equivalents.'],
+watch:['Finding 10% by subtracting 10.','Giving the discount instead of the new price.']},
+{id:'neg',a:'num',n:'Negative numbers',g:'neg',who:'Students unsure about ordering, adding and subtracting negative numbers.',goal:'Order and calculate with negative numbers using a number line.',
+need:['The thermometer number line: it appears on the practice card and in Student view','Paper or a mini whiteboard'],
+pr:'Each question with negative numbers shows a thermometer. The student taps the start number, then presses + to go up (warmer) or − to go down (colder). It is a visual aid: the student still says or writes the answer.',
+ph:[[3,'Context','You: ask a temperature question and show it on the thermometer.','It\'s −2°C. If it warms up by 5 degrees, what is it now?','Thermometer'],
+[7,'Model (I do)','You: show that adding moves up and subtracting moves down. Compare and order numbers on the thermometer.','Which is colder, −6 or −2? So which number is smaller?','Thermometer'],
+[7,'Practise (we do, then you do)','Student: works through the practice questions, showing each jump on the thermometer.','Show me the jump on the line.','Student view or printed sheet'],
+[5,'Extend','You: write the pattern 3 − 1, 3 − 0, 3 − (−1)… Student: continues it and explains what is happening.','What is happening to the answers each time?','Mini whiteboard'],
+[3,'Review','Student: orders five numbers, including negatives, and explains the order.','How do you know −7 is smaller than −3?','Talk, then log']],
+tips:['Use contexts students know: temperatures, lifts below ground, bank balances.','Read −3 as "negative three", not "minus three", when it is a number.'],
+watch:['Thinking −7 > −3 because 7 > 3.','Applying "two minuses make a plus" everywhere (−3 − 4 = 7).']},
+{id:'words',a:'num',n:'Word problems with bar models',g:'words',who:'Students who can calculate but don\'t know which calculation a problem needs.',goal:'Understand the structure of a problem and represent it before calculating.',
+need:['The problems: printed is best, so the student can underline','Paper, or the bar model in Maths and word tools','A pencil or highlighter'],
+pr:'Read each problem aloud if reading is a barrier. The student draws a bar model before calculating. Turn on Answers to check.',
+ph:[[3,'Read twice','You or the student: read the first problem twice. Student: retells it without the numbers.','Tell me the story without any numbers.','Printed sheet or Student view'],
+[5,'Know and want','Student: underlines the facts and circles the question.','What do we know? What do we want to find?','Printed sheet or paper'],
+[7,'Draw it','Student: draws a bar model (parts and a whole, or bars to compare), labels what is known, and puts ? on the unknown.','Is this parts of a whole, or comparing two things?','Paper or bar model tool'],
+[7,'Calculate and check','Student: estimates, calculates, then checks the answer makes sense and has units. Repeat with the next problems.','Does £270 for six pens sound right?','Paper'],
+[3,'Review','Student: makes up a similar problem for you to solve.','Make one up for me with the same structure.','Talk, then log']],
+tips:['Reading the problem aloud removes reading as a barrier for students with literacy needs.','Stick to one or two problem structures per session.'],
+watch:['Keyword tricks ("altogether means add") mislead: "how many more" usually means subtract.','Using every number in the question even when one is not needed.']},
+{id:'time',a:'num',n:'Time and timetables',g:'time',who:'Students who struggle to convert between 12- and 24-hour times or to work out how long something takes.',goal:'Read and convert times, and calculate time intervals with a time number line.',
+need:['Paper for time number lines','A real timetable (optional): bus times, the school day or TV listings'],
+pr:'Student view shows one question at a time. For every "how long" question, the student draws a time number line on paper. Turn on Answers to check.',
+ph:[[3,'Warm-up','You: ask quick-fire questions: minutes in an hour, half an hour, a quarter of an hour, two hours. Student: answers aloud.','How many minutes are in three quarters of an hour?','Talk'],
+[6,'Teach (I do)','You: model a time interval on a number line: jump to the next whole hour, jump in hours, then jump the last minutes. Add up the jumps.','Watch me. 9:40 to 11:15 is 20 minutes to 10:00, an hour to 11:00, then 15 minutes. That makes 1 hour 35 minutes.','Paper'],
+[6,'Together (we do)','Student: says the jumps while you draw them. Then swap.','What is the first jump, to the next hour?','Paper'],
+[7,'Practise (you do)','Student: works through the practice questions, drawing a number line for every interval question.','Show me your jumps.','Student view or printed sheet'],
+[3,'Review','Student: explains why column subtraction does not work for times.','Why does 1115 − 940 give the wrong answer?','Talk, then log']],
+tips:['Use real timetables: buses, the school day, TV listings.','Say 24-hour times aloud, like fifteen forty-five, and link them to pm times.'],
+watch:['Treating time as decimal: 1.30 hours read as 1 hour 30 minutes.','Subtracting times in columns as if there were 100 minutes in an hour.']},
+{id:'equations',a:'num',n:'Solving equations',g:'equations',who:'Students who find letters in maths confusing or guess at equations.',goal:'Solve one- and two-step equations with inverse operations, using bar models and balancing.',
+need:['Paper or a mini whiteboard','The bar model in Maths and word tools (optional)'],
+pr:'Student view shows one equation at a time; the student writes one step per line on paper. Turn on Answers to check.',
+ph:[[3,'Warm-up','You: write missing-number facts, such as □ + 7 = 12 and 4 × □ = 28. Student: says what goes in the box and how they know.','What goes in the box? How do you know?','Mini whiteboard'],
+[6,'Teach (I do)','You: show x + 7 = 12 as a bar model, then as a balance: do the same to both sides. Then a two-step equation: undo + or − first, then × or ÷.','Watch me. 3x + 4 = 19. Take 4 from both sides: 3x = 15. Divide both sides by 3: x = 5.','Paper'],
+[6,'Together (we do)','Student: tells you each inverse step and you write it. Check by putting the answer back in.','What has been done to x? What is the opposite?','Paper'],
+[7,'Practise (you do)','Student: solves the practice equations, one step per line, and checks each answer.','Check it: put your answer back in. Does it work?','Student view or printed sheet'],
+[3,'Review','Student: makes up an equation with the answer 6, then solves it.','Can you make an equation where x = 6?','Talk, then log']],
+tips:['Read x as "a number": three lots of a number, add four, makes nineteen.','Keep the equals signs lined up, one step per line.'],
+watch:['Reading 3x as thirty-something.','Doing the inverse on one side only.']},
+{id:'units',a:'num',n:'Measures and unit conversion',g:'units',who:'Students who mix up units or multiply when they should divide.',goal:'Convert between metric units by knowing the key facts and multiplying or dividing by 10, 100 or 1000.',
+need:['A ruler, a metre stick and something that weighs 1 kg (such as a bag of sugar), if you can','The place value chart in Maths and word tools','Paper or a mini whiteboard'],
+pr:'Student view shows one conversion at a time. Before answering, the student says whether the number will get bigger or smaller. Turn on Answers to check.',
+ph:[[3,'Warm-up','You: ask the key facts: 10 mm = 1 cm, 100 cm = 1 m, 1000 m = 1 km, 1000 g = 1 kg, 1000 ml = 1 litre. Student: answers aloud.','How many grams are in a kilogram?','Talk'],
+[6,'Teach (I do)','You: use a ruler, a metre stick and a 1 kg bag. Bigger unit to smaller unit: there will be more of them, so multiply. Smaller to bigger: divide.','Watch me. 2.5 m in centimetres: centimetres are smaller, so there will be more. 2.5 × 100 = 250 cm.','Real objects'],
+[6,'Together (we do)','Student: decides first: more or fewer? Then which number to multiply or divide by. Show it on the place value chart.','Will the number get bigger or smaller? Why?','Maths and word tools: place value chart'],
+[7,'Practise (you do)','Student: works through the practice questions, estimating first by picturing the real thing.','Does 3 kg = 30 g sound right for a bag of potatoes?','Student view or printed sheet'],
+[3,'Review','Student: makes a fact card of the conversions they used today.','Which fact did you use most?','Paper, then log']],
+tips:['Handle real objects: weigh, pour and measure.','Link to the place value chart: the digits move, the point stays still.'],
+watch:['Always multiplying by 100, whatever the units.','Writing 1.5 kg as 1500 kg, keeping the old unit.']}];
+
 const P=Object.fromEntries(PLANS.map(p=>[p.id,p]));
 const COL=['#1c4fa0','#3a74d0','#d62839','#e8a400','#1b7f4b','#6d5bd0'];
 
@@ -952,8 +1065,9 @@ function planCard(p){
  const tot=p.ph.reduce((s,x)=>s+x[0],0);
  return `<article class="card"><span class="tag ${p.a=='num'?'n':''}">${p.a=='num'?'Numeracy':'Literacy'} · ${tot} min</span>
  <h3 style="margin-top:10px">${esc(p.n)}</h3><p class="small"><b>For:</b> ${esc(p.who)}<br><b>Goal:</b> ${esc(p.goal)}</p>
+ <p class="small"><b>You need:</b> ${p.need.map(esc).join('; ')}.</p>
  <div class="bar">${p.ph.map((x,i)=>`<i style="width:${x[0]/tot*100}%;background:${COL[i%6]}" title="${esc(x[1])}"></i>`).join('')}</div>
- <ol class="small" style="padding-left:1.3em">${p.ph.map(x=>`<li><b>${esc(x[1])}</b> (${x[0]} min). ${esc(x[2])}</li>`).join('')}</ol>
+ <ol class="small" style="padding-left:1.3em">${p.ph.map(x=>`<li><b>${esc(x[1])}</b> (${x[0]} min${x[4]?'; use: '+esc(x[4]):''}). ${esc(x[2])}</li>`).join('')}</ol>
  <details><summary>Tips and misconceptions</summary><p class="small"><b>Tips</b></p><ul class="small">${p.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><p class="small"><b>Watch for</b></p><ul class="small">${p.watch.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></details>
  <div class="row" style="margin-top:12px"><button class="p" data-run="${p.id}">Run this session</button></div></article>`;
 }
@@ -994,17 +1108,26 @@ function renderSession(){
  const st=S.students.find(s=>s.id==S.ui.stu);
  $('#s-planbox').innerHTML=`<span class="tag ${p.a=='num'?'n':''}">${p.a=='num'?'Numeracy':'Literacy'} · ${tot} minutes</span>
  <h2 style="margin-top:12px">${esc(p.n)}</h2>
- <p><b>Goal:</b> ${esc(p.goal)}</p>${st?`<p class="small muted">${esc(st.name)}: ${esc(st.needs||'')}${st.focus?' · Focus: '+esc(st.focus):''}</p>`:''}
- <div id="s-phases">${p.ph.map((x,i)=>`<div class="phase" data-i="${i}"><div class="m">${x[0]}<small>min</small></div><div><h4 style="margin:0 0 4px;color:${COL[i%6]}">${esc(x[1])}</h4><div>${esc(x[2])}</div>${x[3]?`<div class="say">“${esc(x[3])}”</div>`:''}</div></div>`).join('')}</div>
+ <p><b>Goal:</b> ${esc(p.goal)}</p><div class="need"><b>You need</b><ul>${p.need.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>${st&&(st.needs||st.focus)?`<p class="small muted">${esc(st.name)}: ${esc(st.needs||'')}${st.focus?(st.needs?' · ':'')+'Focus: '+esc(st.focus):''}</p>`:''}
+ <div id="s-phases">${p.ph.map((x,i)=>`<div class="phase" data-i="${i}"><div class="m">${x[0]}<small>min</small></div><div><h4 style="margin:0 0 4px;color:${COL[i%6]}">${esc(x[1])}</h4>${x[4]?`<span class="use">Use: ${esc(x[4])}</span>`:''}<div>${esc(x[2])}</div>${x[3]?`<div class="say">“${esc(x[3])}”</div>`:''}</div></div>`).join('')}</div>
  <details style="margin-top:14px"><summary>Tips and misconceptions</summary><ul class="small">${p.tips.concat(p.watch.map(w=>'Watch for: '+w)).map(t=>`<li>${esc(t)}</li>`).join('')}</ul></details>`;
  $('#s-bar').innerHTML=p.ph.map((x,i)=>`<i style="width:${x[0]/tot*100}%;background:${COL[i%6]}"></i>`).join('');
  if(!timer.run){timer.total=timer.left=tot*60;showTime()}
  $('#l-mins').value=tot;
+ const o=$('#s-opt');
+ if(p.g=='spellpat'){o.hidden=false;o.innerHTML=`<label>This week’s pattern<select id="s-pat"><option value="">Any pattern at this level</option>${SPAT.map((x,i)=>`<option value="${i}">Level ${x.l}: ${esc(x.n)}</option>`).join('')}</select></label>`;$('#s-pat').value=S.ui.pat??'';$('#s-pat').onchange=e=>{S.ui.pat=e.target.value;save();newSessionSet()}}
+ else if(p.alt){o.hidden=false;o.innerHTML=`<label>Word list<select id="s-alt">${p.alt.map(id=>`<option value="${id}">${esc(G[id].n)}</option>`).join('')}</select></label>`;$('#s-alt').value=curGen(p);$('#s-alt').onchange=e=>{S.ui.alt=e.target.value;save();newSessionSet()}}
+ else{o.hidden=true;o.innerHTML=''}
  newSessionSet();
 }
+const curGen=p=>p.alt&&p.alt.includes(S.ui.alt)?S.ui.alt:p.g;
+const nQ=set=>set.filter(q=>!q.pass).length;
 function newSessionSet(){
- const p=P[S.ui.plan];sSet=makeSet(p.g,S.ui.lvl,8);
- $('#s-qs').innerHTML=qsHTML(sSet,p.g);$('#l-total').value=sSet.length;thAid($('#s-thc'),$('#s-th'),sSet);
+ const p=P[S.ui.plan],g=curGen(p);sSet=makeSet(g,S.ui.lvl,8,g=='spellpat'&&S.ui.pat!==''&&S.ui.pat!=null?+S.ui.pat:undefined);
+ $('#s-how').textContent=p.pr||'';
+ $('#s-rule').hidden=!sSet.note;$('#s-rule').innerHTML=sSet.note||'';
+ $('#s-wu').innerHTML=p.wu?`<h4>Warm-up</h4><ol class="qs">${qsHTML(makeSet(p.wu,S.ui.lvl,2),p.wu)}</ol><h4>Practice</h4>`:'';
+ $('#s-qs').innerHTML=qsHTML(sSet,g);$('#l-total').value=nQ(sSet);thAid($('#s-thc'),$('#s-th'),sSet);
 }
 function showTime(){
  const m=Math.floor(timer.left/60),s=timer.left%60;$('#s-time').textContent=`${m}:${pad(s)}`;
@@ -1023,9 +1146,15 @@ $('#s-reset').onclick=()=>{clearInterval(timer.iv);timer.run=false;timer.left=ti
 sPlan.onchange=e=>{S.ui.plan=e.target.value;save();clearInterval(timer.iv);timer.run=false;$('#s-start').textContent='Start';renderSession()};
 $('#s-lvl').onchange=e=>{S.ui.lvl=e.target.value;save();newSessionSet()};
 $('#s-new').onclick=newSessionSet;
+if(S.ui.guide=='closed')$('#s-guide').open=false;
+$('#s-guide').addEventListener('toggle',()=>{S.ui.guide=$('#s-guide').open?'open':'closed';saveLocal()});
+function oneMin(b){if(b._iv){clearInterval(b._iv);b._iv=null;b.textContent=b.dataset.l;return}
+ b.dataset.l=b.dataset.l||b.textContent;let t=60;const tick=()=>{b.textContent=`Stop ${Math.floor(t/60)}:${pad(t%60)}`};tick();
+ b._iv=setInterval(()=>{t--;if(t<=0){clearInterval(b._iv);b._iv=null;b.textContent=b.dataset.l;toast('Time! One minute is up.')}else tick()},1000)}
+$('#s-1m').onclick=e=>oneMin(e.currentTarget);
 $('#s-ans').onclick=e=>{const on=e.target.getAttribute('aria-pressed')!='true';e.target.setAttribute('aria-pressed',on);$('#s-practice').classList.toggle('showa',on)};
-$('#s-sv').onclick=()=>openSV(sSet,P[S.ui.plan].g,true);
-$('#s-print').onclick=()=>openPrint(sSet,P[S.ui.plan].g,S.ui.lvl,S.students.find(x=>x.id==S.ui.stu)?.name);
+$('#s-sv').onclick=()=>openSV(sSet,curGen(P[S.ui.plan]),true);
+$('#s-print').onclick=()=>openPrint(sSet,curGen(P[S.ui.plan]),S.ui.lvl,S.students.find(x=>x.id==S.ui.stu)?.name);
 $('#s-qs').onclick=e=>{const b=e.target.closest('[data-say]');if(b)speak(sSet[+b.dataset.say][2]||sSet[+b.dataset.say][1])};
 $('#s-log').onsubmit=e=>{
  e.preventDefault();
@@ -1040,7 +1169,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-run]');if(
 let pSet=[];
 const chip=id=>`<button class="sm" data-gen="${id}" aria-pressed="${S.ui.gen==id}">${esc(G[id].n)}</button>`;
 function renderChips(){$('#p-num').innerHTML=Object.keys(G).filter(k=>G[k].a=='num').map(chip).join('');$('#p-lit').innerHTML=Object.keys(G).filter(k=>G[k].a=='lit').map(chip).join('')}
-function newP(){const id=S.ui.gen;pSet=makeSet(id,$('#p-lvl').value,+$('#p-n').value);$('#p-title').textContent=G[id].n+' · level '+$('#p-lvl').value;$('#p-hint').textContent=G[id].h;$('#p-qs').innerHTML=qsHTML(pSet,id);thAid($('#p-thc'),$('#p-th'),pSet)}
+function newP(){const id=S.ui.gen;pSet=makeSet(id,$('#p-lvl').value,+$('#p-n').value);$('#p-title').textContent=G[id].n+' · level '+$('#p-lvl').value;$('#p-hint').innerHTML=esc(G[id].h)+(pSet.note?`<br><span class="rule" style="display:block;margin-top:8px">${pSet.note}</span>`:'');$('#p-qs').innerHTML=qsHTML(pSet,id);thAid($('#p-thc'),$('#p-th'),pSet)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-gen]');if(!b)return;S.ui.gen=b.dataset.gen;save();renderChips();newP()});
 $('#p-new').onclick=newP;$('#p-lvl').onchange=newP;$('#p-n').onchange=newP;
 $('#p-ans').onclick=e=>{const on=e.target.getAttribute('aria-pressed')!='true';e.target.setAttribute('aria-pressed',on);$('#p-qs').parentElement.classList.toggle('showa',on)};
@@ -1067,8 +1196,9 @@ try{sv.bg=localStorage.getItem(KEY+'-bg')||'#ffffff'}catch(e){sv.bg='#ffffff'}
 const STAMPS=[['NAILED','IT!','great method'],['SPOT','ON!','keep going'],['GREAT','METHOD','you showed it'],['BRILL','IANT','well reasoned']];
 function openSV(set,gen,fromS){if(!set.length)return;sv.set=set;sv.gen=gen;sv.i=0;sv.show=false;sv.res=set.map(()=>null);sv.fromS=!!fromS;sv.thi=-1;$('#sv').classList.add('on');$('#sv-panel').style.background=sv.bg;$('#sv-say').style.display=G[gen].say?'':'none';drawSV();$('#sv-next').focus()}
 function drawSV(){
- const q=sv.set[sv.i];const prompt=q[3]?`${q[3]}<br><span style="font-size:.6em">Word ${sv.i+1}</span>`:q[0];
- $('#sv-q').innerHTML=`<div style="font-size:${sv.size}em">${prompt}${sv.show?`<span class="a">${esc(q[1])}</span>`:''}</div>`;
+ const q=sv.set[sv.i],off=sv.set[0].pass?1:0;const prompt=q.pass?`<div class="svp">${passHTML(q.pass,false)}</div>`:q[3]?`${q[3]}<br><span style="font-size:.6em">Word ${sv.i+1}</span>`:q[0];
+ $('#sv-q').classList.toggle('long',!!q.pass);
+ $('#sv-q').innerHTML=`<div style="font-size:${sv.size}em">${prompt}${sv.show&&!q.pass?`<span class="a">${esc(q[1])}</span>`:''}</div>`;
  const r=sv.res[sv.i];
  if(r===true){const t=STAMPS[sv.i%STAMPS.length];$('#sv-stamp').innerHTML=`<div class="stamp" role="img" aria-label="Stamp: ${t[0]} ${t[1]}">${t[0]}<span>${t[1]}</span><small>${t[2]}</small></div>`}
  else if(r===false)$('#sv-stamp').innerHTML='<div class="stamp go" role="img" aria-label="Stamp: have another go">have another go</div>';
@@ -1076,12 +1206,12 @@ function drawSV(){
  const got=sv.res.filter(x=>x===true).length;
  const the=$('#sv-th');the.hidden=!q.nl;$('#sv-panel').classList.toggle('th-on',!!q.nl);
  if(q.nl&&sv.thi!==sv.i){sv.thi=sv.i;thermo(the,q.nl[0],q.nl[1],16)}
- $('#sv-n').textContent=`Question ${sv.i+1} of ${sv.set.length} · ${got} got it`;$('#sv-show').textContent=sv.show?'Hide answer':'Show answer';
+ $('#sv-n').textContent=q.pass?`Reading passage · ${sv.set.length-1} question${sv.set.length==2?'':'s'} after it`:`Question ${sv.i+1-off} of ${sv.set.length-off} · ${got} got it`;$('#sv-show').textContent=sv.show?'Hide answer':'Show answer';
 }
 function closeSV(){
  $('#sv').classList.remove('on');
  const marked=sv.res.filter(x=>x!==null).length;
- if(sv.fromS&&marked){$('#l-score').value=sv.res.filter(x=>x===true).length;$('#l-total').value=sv.set.length;toast('Score added to the log form.')}
+ if(sv.fromS&&marked){$('#l-score').value=sv.res.filter(x=>x===true).length;$('#l-total').value=nQ(sv.set);toast('Score added to the log form.')}
 }
 $('#sv-next').onclick=()=>{if(sv.i<sv.set.length-1){sv.i++;sv.show=false;drawSV()}};
 $('#sv-prev').onclick=()=>{if(sv.i>0){sv.i--;sv.show=false;drawSV()}};
@@ -1090,6 +1220,7 @@ $('#sv-ok').onclick=()=>{sv.res[sv.i]=sv.res[sv.i]===true?null:true;drawSV()};
 $('#sv-no').onclick=()=>{sv.res[sv.i]=sv.res[sv.i]===false?null:false;drawSV()};
 $('#sv-say').onclick=()=>{const q=sv.set[sv.i];speak(q[2]||strip(q[0]))};
 $('#sv-x').onclick=closeSV;
+$('#sv-1m').onclick=e=>oneMin(e.currentTarget);
 $('#sv-sm').onclick=()=>{sv.size=Math.max(.6,sv.size-.15);drawSV()};
 $('#sv-lg').onclick=()=>{sv.size=Math.min(1.8,sv.size+.15);drawSV()};
 $$('[data-bg]').forEach(b=>b.onclick=()=>{sv.bg=b.dataset.bg;$('#sv-panel').style.background=sv.bg;try{localStorage.setItem(KEY+'-bg',sv.bg)}catch(e){}});
@@ -1098,7 +1229,7 @@ document.addEventListener('keydown',e=>{if(!$('#sv').classList.contains('on'))re
 /* ---------- print sheets ---------- */
 const BRAND='Making Progress';
 const PRS={tables:{},bonds:{},pv:{},round:{},addsub:{w:14},mult:{w:16},div:{w:16},fracamt:{w:8},fraceq:{w:6},fdp:{w:8},neg:{},words:{w:18},order:{w:8},time:{w:10},units:{},ratio:{w:12},equations:{w:14},area:{w:12},seq:{},
- spell:{d:1},subsci:{d:1},subhum:{d:1},subme:{d:1},chunk:{l:1,i:'Split each word into chunks, like fan / tas / tic.'},morph:{l:1,i:'Write what the part in bold means.'},homo:{i:'Write the correct word on the line.'},bbs:{l:2,i:'Finish each sentence so it makes sense.'},punct:{l:2,i:'Rewrite each sentence with the correct punctuation.'},vocab:{l:2,i:'Explain the word, then use it in a sentence.'},better:{l:1,i:'Write a better word on the line.'}};
+ spell:{d:1},spellpat:{d:1},subsci:{d:1},subhum:{d:1},subme:{d:1},chunk:{l:1,i:'Split each word into chunks, like fan / tas / tic.'},morph:{l:1,i:'Write what the part in bold means.'},homo:{i:'Write the correct word on the line.'},bbs:{l:2,i:'Finish each sentence so it makes sense.'},punct:{l:2,i:'Rewrite each sentence with the correct punctuation.'},vocab:{l:2,i:'Explain the word, then use it in a sentence.'},better:{l:1,i:'Write a better word on the line.'}};
 const PROMPTS={num:['What do you know already?','Can you estimate first?','Show me how you worked it out.','How could you check it?'],nl:['Where do you start on the thermometer?','Up (+) or down (−)? How many jumps?','Is the answer warmer or colder than the start?'],lit:['Read it aloud to me first.','Can you split it into chunks?','Read it back: does it make sense?']};
 const PRCSS=`.pg{width:210mm;height:297mm;padding:7mm;position:relative;background:#fff;color:#111;display:grid;gap:8mm;overflow:hidden;box-sizing:border-box;font:12pt/1.35 "Atkinson Hyperlegible",Verdana,sans-serif;text-align:left;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .pg *{box-sizing:border-box;min-width:0}
@@ -1127,6 +1258,8 @@ const PRCSS=`.pg{width:210mm;height:297mm;padding:7mm;position:relative;backgrou
 .pg .muted{color:#555}
 .pg .ft{margin-top:auto;display:flex;justify-content:space-between;font-size:.8em;color:#444;padding-top:1.2mm;border-top:.3mm solid #ddd}
 .pg .ft i{display:inline-block;width:10mm;border-bottom:.3mm solid #333;margin:0 1.5mm}
+.pg .psg{font-size:1.12em;line-height:1.6}.pg .psg p{margin:0 0 2.4mm}.pg .psg .ptitle{display:none}.pg .psg sup{font:700 .6em Lexend,sans-serif;color:#5b3fc0;margin-left:.5mm}
+.pg .lsa .psg{font-size:1em;line-height:1.5}.pg .box{border:.4mm solid #4a1490;border-radius:2mm;padding:2mm 3mm;font-size:.92em}.pg .box i{display:inline-block;width:16mm;border-bottom:.3mm solid #333;margin:0 1.5mm}
 .pg .cut{position:absolute;pointer-events:none}
 .pg .cut.h{left:0;right:0;top:148.5mm;border-top:.3mm dashed #888}
 .pg .cut.v{top:0;bottom:0;left:105mm;border-left:.3mm dashed #888}
@@ -1174,14 +1307,21 @@ function layout(o,n,mode){let best=null;
  prM.innerHTML='';return best}
 function pagesHTML(L){const per=CPP[L.z],cut=L.z=='half'?'<i class="cut h"></i>':L.z=='quarter'?'<i class="cut h"></i><i class="cut v"></i>':'';let h='';
  for(let i=0;i<L.cells.length;i+=per)h+=`<div class="pg ${L.z}">${L.cells.slice(i,i+per).map(c=>`<div class="cell ${c[0]}">${c[1]}</div>`).join('')}${cut}</div>`;return h}
+
+function passCell(kind,set,id,lvl,name){
+ const p=set.pass,qs=set.filter(q=>!q.pass),stu=kind=='stu';
+ const hd=`<div class="hd"><div class="tt">${esc(p.t)}<small>${esc(G[id].n)} · Level ${esc(lvl)}</small></div><div class="nm">${stu?(name?`Name <b>${esc(name)}</b> &nbsp;Date<i></i>`:'Name<i></i>Date<i></i>'):'<b>LSA copy with answers</b>'}</div></div>`;
+ const box=!stu&&id=='read'?`<p class="box"><b>Timed read:</b> words read in 1 minute<i></i> − errors<i></i> = WCPM<i></i> &nbsp;(${pwords(p)} words in all)</p>`:'';
+ const li=qs.map((q,j)=>`<li><b class="nb">${j+1}.</b><span class="qt">${q[0]}</span>${stu?'<span class="ln"></span><span class="ln"></span>':` <span class="aa">${esc(q[1])}</span>`}</li>`).join('');
+ return hd+box+`<div class="psg">${passHTML(p,!stu)}</div>`+`<ol class="qs" style="--c:1">${li}</ol>`+`<div class="ft"><span>${stu?'Read it, then answer the questions.':'Small numbers: running word count.'}</span><span>${BRAND}</span></div>`}
 async function prRender(){
  $('#pr-sum').textContent='Laying out the sheets…';try{await document.fonts.ready}catch(e){}
- const n=+$('#pr-n').value,o={set:pr.set,id:pr.id,lvl:pr.lvl,nl:nlRange(pr.set),name:n==1?pr.name:''},L=layout(o,n,$('#pr-mode').value);
+ const n=+$('#pr-n').value,o={set:pr.set,id:pr.id,lvl:pr.lvl,nl:nlRange(pr.set),name:n==1?pr.name:''},L=G[pr.id].pass?{z:'full',spare:0,pages:n+1,cells:[...Array(n).fill(['stu',passCell('stu',pr.set,pr.id,pr.lvl,o.name)]),['lsa',passCell('lsa',pr.set,pr.id,pr.lvl,'')]]}:layout(o,n,$('#pr-mode').value);
  pr.L=L;pr.html=pagesHTML(L);
  const k=.34,tmp=document.createElement('div');tmp.innerHTML=pr.html;
  $('#pr-prev').innerHTML=[...tmp.children].map((pg,i)=>`<div class="pv" style="width:${210*k}mm;height:${297*k}mm" role="img" aria-label="Page ${i+1}"><div style="transform:scale(${k});transform-origin:0 0;width:210mm">${pg.outerHTML}</div></div>`).join('');
  const how={full:'One sheet per page.',half:'Cut each page in half along the dashed line.',quarter:'Cut each page into quarters along the dashed lines.'}[L.z];
- $('#pr-sum').textContent=`${L.pages} page${L.pages>1?'s':''} of A4. ${how} ${n} student cop${n>1?'ies':'y'}${L.spare?`, ${L.spare} spare`:''}, then your copy with the answers.`;
+ $('#pr-sum').textContent=G[pr.id].pass?`${L.pages} pages of A4: a reading copy for each student, then your copy with the word count and answers.`:`${L.pages} page${L.pages>1?'s':''} of A4. ${how} ${n} student cop${n>1?'ies':'y'}${L.spare?`, ${L.spare} spare`:''}, then your copy with the answers.`;
 }
 function openPrint(set,id,lvl){if(!set.length)return;pr={set,id,lvl,name:arguments[3]||''};$('#pr').hidden=false;
  $('#pr-go').textContent=dl?'Download to print':'Print';

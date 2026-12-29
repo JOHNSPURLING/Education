@@ -3,6 +3,7 @@ import { World, Director, DEFAULT_VIEW } from './engine/world.js';
 import { Timeline } from './engine/timeline.js';
 import { PracticeMap } from './map.js';
 import { lessons, byId } from './lessons/index.js';
+import { createAsk } from './ask.js';
 
 const $ = (s) => document.querySelector(s);
 const el = (tag, cls, html) => {
@@ -140,6 +141,7 @@ function render() {
     ['safety', 'Safety'],
     state.mode === 'teacher' ? ['teacher', 'Teaching notes'] : ['check', 'Quick check'],
   ];
+  if (ask) tabs.push(['ask', 'Ask']);
   if (!tabs.some(([id]) => id === state.tab)) state.tab = 'steps';
   $('#tabs').replaceChildren(...tabs.map(([id, label]) => {
     const b = el('button', 'tab', esc(label));
@@ -151,8 +153,14 @@ function render() {
   }));
 
   const body = $('#notes-body');
-  body.replaceChildren();
-  if (state.tab === 'steps') {
+  if (state.tab === 'ask') {
+    // Keep the Ask panel in place (and anything half-typed) as the steps move on.
+    ask.update();
+    if (body.firstChild !== ask.el) body.replaceChildren(ask.el);
+  } else body.replaceChildren();
+  if (state.tab === 'ask') {
+    // rendered above
+  } else if (state.tab === 'steps') {
     const ol = el('ol', 'steps');
     S.steps.forEach((s, i) => {
       const li = el('li', `steps__item${i === state.step ? ' is-current' : ''}${i < state.step ? ' is-done' : ''}`);
@@ -337,6 +345,27 @@ addEventListener('keydown', (e) => {
   else if (e.key.toLowerCase() === 't') setMode(state.mode === 'teacher' ? 'student' : 'teacher');
   else if (e.key.toLowerCase() === 'l') openPicker();
 });
+
+// Ask the instructor: only where this page can ask Claude.
+let ask = null;
+function askContext() {
+  const L = state.lesson, S = L.stages[state.stage];
+  const text = [
+    `Lesson: ${L.title} (${L.place})`,
+    `Stage ${state.stage + 1} of ${L.stages.length}: ${S.title}. ${S.lede}`,
+    `Steps in this stage: ${S.steps.map((s, i) => `${i + 1}. ${s.label}`).join('; ')}`,
+    `Why: ${S.why.join(' ')}`,
+    `Safety: ${S.safety.join(' ')}`,
+    state.mode === 'teacher' && S.teacher ? `Teaching notes: ${[...(S.teacher.say ?? []), ...(S.teacher.ask ?? [])].join(' ')}` : '',
+    `Other stages in this lesson: ${L.stages.map((s) => s.title).join('; ')}`,
+  ].filter(Boolean).join('\n');
+  return { lessonId: L.id, stageNumber: state.stage + 1, step: S.steps[state.step].label, text };
+}
+self.claude?.use?.('sample').then((sample) => {
+  if (!sample) return;
+  ask = createAsk(sample, { context: askContext, mode: () => state.mode, onFocus: () => setPlaying(false) });
+  render();
+}).catch(() => {});
 
 const q = new URLSearchParams(location.search);
 setMode(q.get('mode') === 'teacher' ? 'teacher' : 'student');

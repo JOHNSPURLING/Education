@@ -17,6 +17,10 @@ steps, with the reasons, the safety points and a quick check for each stage.
 Switch with the toggle in the top right or press **T**. Other keys: **space** to play
 or pause, **← →** to step, **R** to reset the view, **L** for the lesson list.
 
+**Ask** (for viewers signed in to Claude): questions about the step on screen, answered
+by Claude from that lesson's content, with safety rules built in. Viewers who aren't
+signed in see the lessons without it.
+
 Links can point straight at a step, e.g. `?lesson=fire&stage=4&step=2&mode=teacher`.
 **Print lesson card** prints a plain one-page summary of the whole lesson.
 

@@ -1,6 +1,6 @@
 // page.mjs: the ink page: captions, the presenter and the map. Shared by the videos after the first.
-import { L, P, T, G, O, inked, fig, port, disc, box, clip, clamp, go, arms, HANG, YOU, RED } from './look.mjs';
-import { WORLDS, VIEWS } from './worlds.mjs';
+import { L, P, T, G, O, inked, fig, port, disc, box, clip, clamp, mix, ease, go, arms, HANG, YOU, RED } from './look.mjs';
+import { WORLDS, VIEWS, WIN } from './worlds.mjs';
 const I = '#1d1d20', MID = 'middle', PAPER = '#fbfaf6';
 export const cap = (t, a, b, s, c = '#fff4e2', y = 74, z = 42, x = 560, an = MID, f = 'FR') => { const o = Math.min(go(t, a, .35), 1 - go(t, b - .3, .3)); return O(o, T(x, y + 10 * (1 - go(t, a, .4)), s, z, c, an, f)); };
 export const wipe = (x, y, w, h, u, inner) => u <= 0 ? '' : u >= 1 ? inner : clip(box(x, y, w * u, h), inner);
@@ -11,3 +11,9 @@ export const TR = [[40, 545], ...STOPS, [1090, 330]], trail = TR.slice(1).map((b
 export const badge = (i, x, y, r, t, s = 1, red = 0) => s <= 0 ? '' : G(x, y, s, port(0, 0, r, VIEWS[i], WORLDS[i](1, t)) + inked(() => L(disc(0, 0, r), 2.4) + L(disc(2, 2, r + 5), red ? 3 : 1, red ? RED : I)));
 export const hill = (x, y, s) => G(x, y, s, P('M-70 40L-8 -56L18 -22L34 -40L84 40Z', PAPER) + `<path d="M-70 40L-8 -56L-22 40Z" fill="url(#h2)"/>`);
 export const map = (t, { lit = () => 0, tx = 1140, grow = () => 1, show = () => 1 } = {}) => inked(() => hill(470, 190, .9) + hill(1000, 150, .7) + hill(120, 250, .6) + L('M300 545q14 -12 28 0t28 0t28 0M800 560q14 -12 28 0t28 0t28 0M560 575q14 -12 28 0t28 0', 1.6) + clip(box(0, 0, Math.max(1, tx), 630), trail) + STOPS.map(([x, y], i) => { const s = show(i); return s > 0 && lit(i) < 1 ? G(x, y, s, P(disc(0, 0, RR), PAPER)) : ''; }).join('')) + STOPS.map(([x, y], i) => { const s = show(i), u = lit(i); return (s > .4 && u < 1 ? T(x, y + 18 * s, i + 1, 50 * s, I, MID) : '') + (u > 0 ? badge(i, x, y, RR, t, Math.max(.01, u) * grow(i)) : ''); }).join('');
+// a world seen through a window that opens from (x, y, r) to fill the picture: u 0 to 1. slide: one page pushes the last one out
+export const open = (i, inner, u, [x, y, r]) => { if (u >= 1) return inner; const e = ease(u / .62), e2 = clamp((u - .55) / .45), [cx, cy, s] = WIN[i], z0 = 2 * r / s, z = z0 * (1 / z0) ** e, px = mix(x, cx, e), py = mix(y, cy, e), R = mix(s / 2, 1000, e2 * e2); return `<g transform="translate(${px} ${py}) scale(${z}) translate(${-cx} ${-cy})">${clip(disc(cx, cy, R), inner)}${O(1 - e2, `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${I}" stroke-width="${2.4 / z}"/>`)}</g>`; };
+export const slide = (t, a, A, Bf, d = .6) => { const u = go(t, a, d); return u <= 0 ? A() : u >= 1 ? Bf() : G(-1120 * u, 0, 1, A()) + G(1120 * (1 - u), 0, 1, `<rect width="1120" height="630" fill="${PAPER}"/>` + Bf()); };
+export const stop = i => [...STOPS[i], RR];
+// which mouth to draw while a word is being said
+export const mouth = (WORDS, t) => { const w = WORDS.find(w => t >= w[1] - .02 && t < w[2] + .03); if (!w) return null; const s = [...w[0].toLowerCase().replace(/[^a-z]/g, '')].map(c => 'ou'.includes(c) || c === 'w' ? 'oh' : 'ai'.includes(c) ? 'laugh' : 'ey'.includes(c) ? 'talk' : 'mbpfv'.includes(c) ? 'flat' : null).filter((v, i, a) => v && v !== a[i - 1]); return s.length ? s[Math.min(s.length - 1, Math.floor((t - w[1]) / Math.max(.01, w[2] - w[1]) * s.length))] : 'talk'; };

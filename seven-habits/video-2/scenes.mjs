@@ -33,9 +33,9 @@ export const inkStop = (t = 0) => inked(() => P(box(690, 196, 340, 14, 2), '#fbf
 const UMB = 'M-150 -408C-140 -500 72 -500 82 -408C62 -424 40 -424 24 -408C6 -424 -14 -424 -34 -408C-54 -424 -74 -424 -92 -408C-108 -424 -130 -424 -150 -408Z';
 // a hand holding something, drawn over the wrist (0, 0) and pointing up. inkd: outlined, for the ink page
 const SK = '#8a5a45', cap2 = (d, w, c, inkd) => (inkd ? L(d, w + 2.6, '#1d1d20') : '') + L(d, w, c);
-const holdPhone = (c, inkd, o = 1) => cap2('M-7 -6L-12 -16L-11.500 -24', 5.4, c, inkd) + O(o, `<g transform="rotate(-6 0 -10)">${P(box(-11.500, -54, 23, 45, 4.500), inkd ? '#fbfaf6' : '#8ba0b8', 2) + (inkd ? '' : L('M-11.500 -50V-14', 2.4, '#e6f7fd')) + P(box(1.500, -51, 7, 10, 2.500), inkd ? '#1d1d20' : '#26364d', 0)}</g>`)
+export const holdPhone = (c, inkd, o = 1) => cap2('M-7 -6L-12 -16L-11.500 -24', 5.4, c, inkd) + O(o, `<g transform="rotate(-6 0 -10)">${P(box(-11.500, -54, 23, 45, 4.500), inkd ? '#fbfaf6' : '#8ba0b8', 2) + (inkd ? '' : L('M-11.500 -50V-14', 2.4, '#e6f7fd')) + P(box(1.500, -51, 7, 10, 2.500), inkd ? '#1d1d20' : '#26364d', 0)}</g>`)
   + [[-6.5, -29], [-1.4, -33], [3.700, -31.500], [8.600, -26]].map(([x, y]) => cap2(`M${x * .8} -8L${x} ${y}`, 5.2, c, inkd)).join('') + P('M-9 -13H10.500C11.500 -6 9 2 6.500 6H-6C-9 1 -10 -7 -9 -13Z', c, 0) + L('M-3.900 -14L-4 -27M1.100 -14L1.200 -30M6 -14L6.200 -26', .9, inkd ? '#1d1d20' : '#6b4433');
-const fist = c => P(box(-8.500, -11, 18, 20, 6.500), c) + L('M-3 -6H9M-3 -1H9.500M-3 4H9', 1, '#6b4433') + L('M-6 6L-4 -9', 5, c);
+export const fist = c => P(box(-8.500, -11, 18, 20, 6.500), c) + L('M-3 -6H9M-3 -1H9.500M-3 4H9', 1, '#6b4433') + L('M-6 6L-4 -9', 5, c);
 const PH = { e: [54, -238], w: [82, -282], none: 1 }, UM = { e: [58, -240], w: [80, -290], none: 1 };
 // the woman at the bus stop. x: where; phone 1 = held up, 0 = put away; umb 0 to 1 = umbrella; up 1 = head up; walk = leg angle
 export const her = (x, { phone = 1, umb = 0, up = 0, walk = 0, bob = 0, sway = 0 } = {}) => { const R = arms(arms(HANG, UM, umb), PH, phone), has = phone > .3, um = umb > .02, [wx, wy] = R.w, o = clamp((phone - .3) * 4); R.none = has || um;

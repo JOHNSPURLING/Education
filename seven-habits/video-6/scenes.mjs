@@ -1,0 +1,20 @@
+// The new places in video 6. All of them move with t.
+import { L, P, T, shade, sky, glow, G, O, box, disc, clip, fig, mix, inked, clamp, ease, arms, HANG, LIN, JO } from '../style/look.mjs';
+import { night } from '../style/worlds.mjs'; import { holdPhone } from '../video-2/scenes.mjs'; export { zoom } from '../video-3/scenes.mjs';
+const S = Math.sin, MID = 'middle', W = '#fff4e2', I = '#1d1d20', RED = '#b9482f', PAPER = '#fbfaf6', GOLD = '#ffdca6', OR = '#f0a24e', TL = '#5fb6bd', SK = '#e0a987';
+// ink: what he is really thinking. n: how much of the reply is typed
+export const inkReply = (t = 0, n = 1) => { const s = 'What I’d do is'.slice(0, Math.round(14 * n)); return inked(() => P(box(610, 170, 430, 170, 46), '#fff', 2.6) + P(disc(566, 214, 15), '#fff', 2.4) + P(disc(524, 200, 8), '#fff', 2.2)) + T(650, 268, s, 44, I) + (S(t * 7) > -.2 ? L(`M${654 + s.length * 23} 232V276`, 3, RED) : ''); };
+// the line of speech, from her to him. k 0 tangled to 1 straight; d how far it has come; mess: extra knots; y: a bend
+export const line = (t, { k = 0, d = 1, mess = 0, rev = 0, x0 = 392, x1 = 722, c = GOLD } = {}) => { const N = 300, s = 1 - k; let p = ''; for (let i = 0; i <= N * clamp(d); i++) { const u = i / N, a = u * (46 + 26 * mess) + t * .8 * s, e = Math.abs(S(u * Math.PI)) ** .6, x = mix(x0, x1, rev ? 1 - u : u); p += `${i ? 'L' : 'M'}${(x + s * e * (58 + 10 * mess) * Math.cos(a)).toFixed(1)} ${(368 + s * e * (62 + 20 * mess) * S(a * 1.29) + k * 7 * S(u * 9 - t * 3)).toFixed(1)}`; } return d <= 0 ? '' : L(p, 12, 'rgba(255,205,140,.14)') + L(p, 2.8, c); };
+// the two of them under the lanterns. phone: he is half looking at it; care: he leans in; turn: now he is the one talking
+export const talk = (t = 0, { l = {}, none = 0, phone = 0, care = 0, turn = 0, dim = 0, low = 0 } = {}) => { let g = night(1, t, 0, 1) + (none ? '' : line(t, l));
+  const open = { e: [60, -258], w: [98 + 4 * S(t * 2.4), -272 + 8 * S(t * 1.9)], open: 1 }, PH = { e: [54, -238], w: [82, -282], none: 1 }, hear = { e: [60, -244], w: [84, -232], open: 1 };
+  g += fig(290, 605, .88, { ...LIN, tilt: 3 * S(t * 2) * (1 - turn) + 6 * low, R: arms(HANG, open, 1 - Math.max(turn, low)), L: HANG }) + fig(830, 605, .9, { ...JO, flip: 1, tilt: 7 * Math.max(care, phone) + S(t * 1.6), R: phone ? PH : turn ? open : arms(HANG, hear, care), L: HANG });
+  if (phone) g += glow(830 - 62 * .9, 605 - 330 * .9, 90, '#bfe3f0', .45) + G(830 - 82 * .9, 605 - 282 * .9, 1, `<g transform="scale(-1 1)">${holdPhone(SK, 0)}</g>`, -8);
+  return g + O(dim * .5, '<rect width="1120" height="630" fill="#0b0920"/>'); };
+// a speech bubble. m: 1 tail down to the right, -1 down to the left, 0 none
+export const say = (x, y, s, { w = 12.2 * s.length + 46, c = W, ink = I, m = 0, u = 1, r = 0, z = 24 } = {}) => u <= 0 ? '' : O(clamp(u * 3), G(x, y, mix(.7, 1, ease(u)), (m ? P(`M${m * (w / 2 - 70)} 24L${m * (w / 2 - 18)} 58L${m * (w / 2 - 30)} 20Z`, c) : '') + P(box(-w / 2, -32, w, 64, 24), c) + T(0, 10, s, z, ink, MID, 'IN'), r));
+// one lantern with two colours of glass. side: where he stands, 0 his own side, 1 round on hers
+export const lamp = (t = 0, side = 0) => { let g = sky('#120f2b', '#241d46', '#3d2d57'); for (let i = 0; i < 34; i++) g += P(disc((i * 197) % 1120, (i * 67) % 380, 1 + i % 3 * .5), 'rgba(255,236,203,.6)'); g += P('M-5 540H1125V640H-5Z', '#2b2450') + clip(box(0, 0, 560, 630), glow(560, 300, 430, OR, .75)) + clip(box(560, 0, 560, 630), glow(560, 300, 430, TL, .75));
+  const a = 2 * S(t * 1.1); g += G(560, 0, 1, L('M0 -5V190', 4, '#0b0818') + P('M-76 206L0 150L76 206Z', '#0b0818') + P('M-62 206H0V392H-62Z', OR) + P('M0 206H62V392H0Z', TL) + P('M-44 222H-16V376H-44Z', 'rgba(255,255,255,.3)') + P('M16 222H44V376H16Z', 'rgba(255,255,255,.3)') + L('M0 206V392', 5, '#0b0818') + P(box(-72, 388, 144, 18, 4), '#0b0818'), a * .5);
+  const x = mix(890, 130, ease(side)), wk = side > 0 && side < 1; return g + fig(250, 620, .96, { ...LIN, tilt: S(t * 1.2), L: HANG, R: HANG }) + fig(x, 620, .98, { ...JO, flip: side < 1 ? 1 : 0, tilt: S(t + 1), ...(wk ? { walk: x / 9 } : {}) }); };

@@ -1,1 +1,5 @@
 __pycache__/
+# voice recordings stay out while this repository is public
+**/audio/voice/
+*.mp4
+*.wav

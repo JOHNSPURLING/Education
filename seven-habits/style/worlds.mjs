@@ -25,13 +25,13 @@ export const plan = (k, t = 0, d = 1) => {
 };
 const bits = [['r', 34, 54, '#6d7f92'], ['o', 20, 0, '#c98a3a'], ['r', 56, 36, '#d8c7a6'], ['r', 30, 30, '#4f7f86'], ['o', 15, 0, '#8d6a86'], ['r', 62, 24, '#8a4d42']];
 const bit = (i, x, y, r = 0) => { const [s, a, b, c] = bits[i % 6]; return G(x, y, 1, s === 'o' ? P(disc(0, 0, a), c) : P(box(-a / 2, -b / 2, a, b, 4), c), r); };
-export const station = (k, t = 0, f = 1) => {
+export const station = (k, t = 0, f = 1, empty = 0) => {
   let g = sky('#1a0f1c', '#3d1a26', '#7a3233') + P('M60 -5H1060L1125 60H-5Z', '#140c16'); const roll = 900 * (1 - ease(f * 1.7)) ** 1.5; for (const x of [120, 1000]) g += L(`M${x} 0V54`, 3, '#140c16') + glow(x, 74, 170, '#ffca86', .6) + P(`M${x - 26} 72L${x - 12} 52H${x + 12}L${x + 26} 72Z`, '#ffe2ad');
   let tr = P(box(-10, 172, 2100, 248), '#6a2229') + P(box(-10, 172, 2100, 22), '#8d3134') + L('M-5 336H2100', 4, '#c8803f'); for (let i = 0; i < 13; i++) tr += P(box(28 + i * 160, 216, 122, 88, 10), '#ffcf8c') + shade(box(28 + i * 160, 216, 122, 88, 10), `M${28 + i * 160} 216H${80 + i * 160}L${50 + i * 160} 304H${28 + i * 160}Z`, .12);
   g += G(-roll, 1.2 * S(t * 9) * (roll > 1), 1, tr) + P(box(-10, 418, 1140, 230), '#4a2f3a') + L('M-5 446H1125', 5, '#b98a4a');
   for (let i = 0; i < 7; i++) { const u = (t * .16 + i / 7) % 1; g += glow(-40 + 1000 * u + 60 * S(i * 3), 430 - 40 * u - 14 * S(t + i), 70 + 90 * u, '#f1dcd6', Math.sin(u * Math.PI) * .3); }
   g += fig(250, 610, .92, { ...SAM, tilt: 2 * S(t * .9), R: { e: [66, -246], w: [106, -250 + 6 * S(t * 1.6)], open: 1 } }) + P(box(520, 360, 330, 130, 12), '#3a2219') + P(box(534, 374, 302, 116, 6), '#170e12');
-  for (let i = 0; i < 24; i++) { const n = pop(f * 3, .8 + i * .07), u = seg(k * 1.6, i * .022, .55 + i * .022), x = mix(562 + (i * 43) % 250, 890 + (i % 8) * 28, u), y = mix(480 - (i % 5) * 27, 598 - Math.floor(i / 8) * 28, u) - 190 * S(u * Math.PI) - 320 * (1 - Math.min(1, n)); if (n > 0) g += bit(i, x, y, (i * 47) % 60 - 30 + 200 * u); }
+  for (let i = 0; i < 24; i++) { const n = empty ? 0 : pop(f * 3, .8 + i * .07), u = seg(k * 1.6, i * .022, .55 + i * .022), x = mix(562 + (i * 43) % 250, 890 + (i % 8) * 28, u), y = mix(480 - (i % 5) * 27, 598 - Math.floor(i / 8) * 28, u) - 190 * S(u * Math.PI) - 320 * (1 - Math.min(1, n)); if (n > 0) g += bit(i, x, y, (i * 47) % 60 - 30 + 200 * u); }
   [[905, 452, 552, 420, 128, 'Family', '#b9643a'], [925, 524, 690, 420, 128, 'Health', '#3c7f88'], [912, 380, 612, 350, 150, 'Big goal', '#8a5a7c']].forEach(([a, b, c, d, w, s, col], i) => { const u = seg(k, .4 + i * .15, .68 + i * .15), x = mix(a, c, u), y = mix(b, d, u) - 150 * S(u * Math.PI); g += P(box(x, y, w, 66, 5), col) + T(x + w / 2, y + 42, s, 23, '#fff4e2', 'middle', 'IN'); });
   return g + P(box(508, 484, 354, 104, 12), '#8a5232') + shade(box(508, 484, 354, 104, 12), 'M500 480H610L580 600H500Z', .25) + L('M642 518V534H728V518', 7, '#2b1710') + P(box(556, 480, 16, 30, 3), '#d9a95c') + P(box(798, 480, 16, 30, 3), '#d9a95c');
 };

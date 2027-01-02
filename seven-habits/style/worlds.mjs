@@ -35,13 +35,13 @@ export const station = (k, t = 0, f = 1, empty = 0) => {
   [[905, 452, 552, 420, 128, 'Family', '#b9643a'], [925, 524, 690, 420, 128, 'Health', '#3c7f88'], [912, 380, 612, 350, 150, 'Big goal', '#8a5a7c']].forEach(([a, b, c, d, w, s, col], i) => { const u = seg(k, .4 + i * .15, .68 + i * .15), x = mix(a, c, u), y = mix(b, d, u) - 150 * S(u * Math.PI); g += P(box(x, y, w, 66, 5), col) + T(x + w / 2, y + 42, s, 23, '#fff4e2', 'middle', 'IN'); });
   return g + P(box(508, 484, 354, 104, 12), '#8a5232') + shade(box(508, 484, 354, 104, 12), 'M500 480H610L580 600H500Z', .25) + L('M642 518V534H728V518', 7, '#2b1710') + P(box(556, 480, 16, 30, 3), '#d9a95c') + P(box(798, 480, 16, 30, 3), '#d9a95c');
 };
-export const canyon = (k, t = 0) => {
+export const canyon = (k, t = 0, bare = 0) => {
   let g = sky('#2a2340', '#8a4b56', '#e59a62') + glow(560, 290, 400 + 12 * S(t), '#ffc98a', mix(.6, .85, k)) + P(disc(560, 290, 70), '#ffd9a0') + P('M-5 400L130 330L250 372L400 300L520 390L660 340L800 385L930 310L1125 390V640H-5Z', '#7c5560');
   const a = 'M-5 420H300L330 428L318 470L345 520L330 640H-5Z', b = 'M1125 420H820L790 428L802 470L775 520L790 640H1125Z', W = '#160f1a', b1 = seg(k, 0, .5), sway = 1.5 * S(t * 1.4) * b1; g += P(a, '#4a2f3c') + shade(a, 'M210 420L400 420V640H250L275 540L230 490Z') + P(b, '#4a2f3c') + shade(b, 'M1130 420L960 420L985 500L930 560L960 640H1130Z');
   for (let i = 0; i < 9; i++) { const n = Math.min(i, 8 - i), u = n < 2 ? 1 : ease(b1 * 3 - (n - 2) * .8); g += O(u, P(box(315 + i * 55, 420 + n * 3.6 + sway * n * .4 - 60 * (1 - u), 50, 11), W)); }
   const y = i => 340 + 42 * S(Math.min(i, 9 - i) / 9 * Math.PI) + sway; let r = 'M318 340Q440 384 560 384Q680 384 802 340'; for (let i = 0; i < 10; i++) r += `M${318 + i * 53.8} ${y(i)}V${424 + Math.min(i, 9 - i) * 3.4}`; const w = mix(112, 246, b1); g += clip(`M300 300H${318 + w}V460H300ZM820 300H${802 - w}V460H820Z`, L(r, 3, W));
   const wk = seg(k, .42, 1), x = mix(240, 484, wk), at = v => 420 + Math.max(0, 1 - Math.abs(v - 560) / 245) * 15, ph = wk > 0 && wk < 1 ? x / 9 : 0, ex = (e, h) => arms(HANG, { e: [62, e], w: [100, h], open: 1 }, seg(k, .85, 1));
-  return g + fig(x, at(x), .52, { ...ELLA, walk: ph, R: ex(-262, -270) }) + fig(1120 - x, at(1120 - x), .54, { ...SAM, flip: 1, walk: ph, R: ex(-258, -264) });
+  return bare ? g : g + fig(x, at(x), .52, { ...ELLA, walk: ph, R: ex(-262, -270) }) + fig(1120 - x, at(1120 - x), .54, { ...SAM, flip: 1, walk: ph, R: ex(-258, -264) });
 };
 export const night = (k, t = 0, d = 1) => {
   let g = sky('#120f2b', '#2d2450', '#5a3f6e'); for (let i = 0; i < 40; i++) g += `<circle cx="${(i * 197) % 1120}" cy="${(i * 67) % 260}" r="${1 + i % 3 * .5}" fill="#ffeccb" opacity="${(.5 + .3 * S(t * 1.5 + i * 2)).toFixed(2)}"/>`;

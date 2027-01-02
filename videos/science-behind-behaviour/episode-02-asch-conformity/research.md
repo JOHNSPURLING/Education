@@ -2,21 +2,21 @@
 
 ## How the sources were checked
 
-Checked in January 2027 through search results showing abstracts and extracts. The publishers' pages were blocked by this workspace's network settings, so **no full paper has been read**. Items marked † rest on a secondary source or a short extract and should be checked against the full paper before publishing.
+Checked in January 2027. Four papers were opened in full text, and the passages behind our claims were checked there: sources 3, 8, 10 and 14. They were not read from start to finish. Everything else was checked through search results showing abstracts, extracts or summaries. Items marked † rest on a secondary source or a short extract and should be checked against the original before publishing.
 
 ## What the script claims, and how strong it is
 
 | Claim | Kind | Strength | Source |
 |---|---|---|---|
-| With a unanimous wrong group, people gave the wrong answer on about a third of key rounds; alone, under 1% | Established finding | Strong; repeated many times | 1, 2, 3 |
+| With a unanimous wrong group, people gave the wrong answer on about a third of key rounds (36.8%, 123 people, as reported in source 3); alone, under 1% † | Established finding | Strong; repeated many times | 1, 2, 3 |
 | About a quarter never went along; only a few always did (one account says 6 of 123) | Established finding | Good; secondary sources † | 1, 2, 6 |
 | One partner giving the right answer cut conformity to about a quarter of its usual level | Established finding | Good; secondary sources † | 1 |
 | The effect shrank in US studies after the 1950s and varies between cultures | Review of 133 studies, 17 countries | Good | 4 |
-| A 2023 Swiss replication found 33%, or 25% when people were paid to be right | Experiment, 210 people, mostly students | Good | 3 |
+| A Swiss replication published in 2023 found 33%, or 25% when people were paid for right answers | Experiment carried out in 2021; 210 people recruited on a university campus, split at random between the two versions | Good; checked in full text | 3 |
 | Two pulls: wanting to be right, and wanting to fit in | Long-standing theory | Good; the two often overlap | 5 |
 | 18 of 24 four-year-olds went along at least once; fewer did when answering in secret | Experiment | Good; small groups | 7 |
-| Younger adolescents may be especially open to influence; whose view counts most is unclear | Experiments | Mixed: a 2015 study and a 2020 study disagree on teenagers versus adults | 8, 9 |
-| Sign-ups 11 points lower when classmates would know; no drop in honours classes | Field experiment, Los Angeles, 11th grade | Good; about study choices, not answers | 10 |
+| Younger adolescents may be especially open to influence; whose view counts most is unclear | Experiments | Mixed; source 8 checked in full text. A 2015 study and a 2020 study disagree on teenagers versus adults | 8, 9 |
+| Sign-ups 11 points lower when classmates would know; no drop in honours classes | Field experiment, Los Angeles, 11th grade | Good; checked in full text. Four schools, average age about 16.7. About study choices, not answers | 10 |
 | Shows of hands nudge students towards the majority answer | Classroom studies | Good; university students | 11, 12 |
 | Research on autism and conformity is mixed | Several small studies | Mixed | 13, 14 |
 

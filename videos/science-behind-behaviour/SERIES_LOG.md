@@ -6,7 +6,7 @@
 |---|---|---|
 | 1. The Lombard Effect | Complete | **Approved by John**, January 2027. 4K version not made |
 | 2. The Asch Conformity Effect | Complete | **Approved by John**, January 2027. 4K version not made |
-| 3. Descriptive Norms | 4. Approval | Research, script and storyboard **waiting for John** |
+| 3. Descriptive Norms | 8. Delivery | Script approved. Finished video **waiting for John to check** |
 | 4. Shifting Baseline Syndrome | – | Not started |
 
 Episodes 5 to 21 follow the order in the master brief.

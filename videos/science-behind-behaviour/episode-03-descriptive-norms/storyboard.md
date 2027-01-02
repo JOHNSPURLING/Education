@@ -2,13 +2,13 @@
 
 **Stop Telling Pupils “Too Many of You Are Late”**
 
-Storyboard for approval: 21 scenes. 1316 spoken words (7181 characters). About 8:27, estimated from your pace in Episode 2.
+Approved storyboard: 21 scenes. 1316 spoken words. Finished film: 8:17. Times come from the JONO 3 recording.
 
-Reference numbers point to the source list in `research.md`. “Model file” is `simulation/lateness_model.py`.
+Reference numbers point to the source list in `research.md`. “Model file” is `simulation/lateness_model.py`. Some details were simplified in the finished film.
 
 ## Scene 1: Too many of you
 
-**0:00 to 0:16** (about 16 seconds)
+**0:00 to 0:14** (about 14 seconds)
 
 > “Too many of you are late.” You've said it. I've said it. It's true, it's fair, and it's meant to fix the problem. But listen again, as a pupil who was on time. What did I just say everybody else is doing?
 
@@ -23,7 +23,7 @@ Reference numbers point to the source list in `research.md`. “Model file” is
 
 ## Scene 2: Advertising the problem
 
-**0:16 to 0:46** (about 30 seconds)
+**0:14 to 0:39** (about 26 seconds)
 
 > You may have just told the pupils who made the effort that they're the odd ones out. Psychologists call it a descriptive norm: our sense of what most people around us actually do. Use it well and it might help you. Use it badly and you could be advertising the very thing you want to stop. So here's the experiment that shows it, the evidence that says be careful with it, and four ways to change your wording tomorrow.
 
@@ -38,7 +38,7 @@ Reference numbers point to the source list in `research.md`. “Model file” is
 
 ## Scene 3: The stone forest
 
-**0:46 to 1:07** (about 22 seconds)
+**0:39 to 1:01** (about 22 seconds)
 
 > The story starts in Arizona, in a forest that turned to stone. Visitors to the Petrified Forest National Park kept pocketing pieces of it. So a sign told them the park was being vandalised every day, losing fourteen tons a year, mostly a small piece at a time. You can see the thinking. Shock people into stopping.
 
@@ -53,7 +53,7 @@ Reference numbers point to the source list in `research.md`. “Model file” is
 
 ## Scene 4: Two signs
 
-**1:07 to 1:25** (about 18 seconds)
+**1:01 to 1:19** (about 18 seconds)
 
 > Researchers put up different signs, placed marked pieces of wood along the paths, and counted what went missing. One sign said that many past visitors had removed the wood. Another said, please don't remove it. Which one do you think worked better?
 
@@ -68,7 +68,7 @@ Reference numbers point to the source list in `research.md`. “Model file” is
 
 ## Scene 5: What went missing
 
-**1:25 to 1:40** (about 15 seconds)
+**1:19 to 1:34** (about 15 seconds)
 
 > With “please don't,” under two per cent of the pieces were taken. With “many visitors have,” it was nearly eight. Of the four signs they tested, the one that told people how common stealing was had the most theft.
 
@@ -83,7 +83,7 @@ Reference numbers point to the source list in `research.md`. “Model file” is
 
 ## Scene 6: The part people leave out
 
-**1:40 to 2:00** (about 20 seconds)
+**1:34 to 1:55** (about 21 seconds)
 
 > Now, here's the part that often gets left out. They also tried the cheerful version: the vast majority of visitors have left the wood alone. Five per cent was taken. That's lower, but not clearly better. The gap could've been chance. So the winner wasn't a clever statistic. It was a clear “please don't.”
 
@@ -98,7 +98,7 @@ Reference numbers point to the source list in `research.md`. “Model file” is
 
 ## Scene 7: Two kinds of norm
 
-**2:00 to 2:17** (about 17 seconds)
+**1:55 to 2:12** (about 17 seconds)
 
 > Why? There are two kinds of norm. One is what people do. The other is what people approve of. “Too many of you are late” mixes them up. What you mean is, “This isn't okay.” What they may hear is, “This is normal here.”
 
@@ -113,7 +113,7 @@ Reference numbers point to the source list in `research.md`. “Model file” is
 
 ## Scene 8: The ones you notice
 
-**2:17 to 2:41** (about 23 seconds)
+**2:12 to 2:37** (about 25 seconds)
 
 > And trouble is easy to see. Six pupils walk in late, and everybody watches. Twenty-four sat down on time, and nobody noticed. In one study of five American middle schools, pupils believed bullying was three to four times more common than pupils themselves reported. Researchers do argue about how big that gap usually is, but it's worth knowing it can be there.
 
@@ -128,7 +128,7 @@ Reference numbers point to the source list in `research.md`. “Model file” is
 
 ## Scene 9: Simulation: two sentences
 
-**2:41 to 3:12** (about 31 seconds)
+**2:37 to 3:07** (about 30 seconds)
 
 > Here's a simplified model. Thirty pupils, and six are late. You say, “Too many of you are late,” and we assume they now picture half the class. In our model, everyone drifts just a little towards what they think is normal. Next lesson, about eight are late instead of six. Run it again, but tell them the truth: “Twenty-four of you were on time.” It stays at about six. That's not a miracle. You've just stopped pushing the wrong way.
 
@@ -143,7 +143,7 @@ Reference numbers point to the source list in `research.md`. “Model file” is
 
 ## Scene 10: Don't print the posters yet
 
-**3:12 to 3:37** (about 25 seconds)
+**3:07 to 3:32** (about 25 seconds)
 
 > So should you cover the corridors in posters saying, “Most of us do the right thing”? Not so fast. In twenty twenty-five, a review pooled eighty-nine studies of messages like that. They were about health, and for people aged sixteen and over. At first glance, they had a small effect. Once the researchers allowed for the studies that tend not to get published, it all but disappeared.
 
@@ -158,7 +158,7 @@ Reference numbers point to the source list in `research.md`. “Model file” is
 
 ## Scene 11: When praise misfires
 
-**3:37 to 3:58** (about 22 seconds)
+**3:32 to 3:54** (about 22 seconds)
 
 > Even rewards can send the wrong signal. In California, researchers gave surprise awards to pupils who'd already managed a month of perfect attendance. Afterwards, they missed more school than similar pupils who got nothing. One possible reason is that the award told them they'd been turning up more than their classmates, and more than the school expected.
 
@@ -173,7 +173,7 @@ Reference numbers point to the source list in `research.md`. “Model file” is
 
 ## Scene 12: Hear it everywhere
 
-**3:58 to 4:19** (about 20 seconds)
+**3:54 to 4:15** (about 21 seconds)
 
 > Once you listen for it, you hear it everywhere. In form time: “Half of you still haven't handed it in.” On a poster: “Phones are out of control.” In the staff email: “Too many colleagues are missing their duties.” Each one's meant as a warning. Each one also tells people the score.
 
@@ -188,7 +188,7 @@ Reference numbers point to the source list in `research.md`. “Model file” is
 
 ## Scene 13: Strategy 1: say the rule, not the problem
 
-**4:19 to 4:52** (about 33 seconds)
+**4:15 to 4:47** (about 32 seconds)
 
 > So, four changes. One: say the rule, not the problem. Swap “Too many of you are late” for “Please don't arrive after nine. In your seat, planner out.” Swap “Half of you are talking” for “No talking now, please. Eyes on the board.” That's close to the sign that won. It said what not to do, and it left out how many people were doing it. So “don't” is fine. Just add what you'd like instead. If somebody still needs correcting, talk to them, not to the whole room.
 
@@ -203,7 +203,7 @@ Reference numbers point to the source list in `research.md`. “Model file” is
 
 ## Scene 14: Strategy 2: count what's going right
 
-**4:52 to 5:16** (about 24 seconds)
+**4:47 to 5:10** (about 24 seconds)
 
 > Two: if most of them are doing it, say so. But count first. “Twenty-four of you were here on time.” Keep it true, keep it recent, and keep it about this class. Never make the number up. They were there. And don't expect magic. In one German hotel, cards saying that most guests reuse their towels did no better than an ordinary request.
 
@@ -218,7 +218,7 @@ Reference numbers point to the source list in `research.md`. “Model file” is
 
 ## Scene 15: Strategy 3: add your approval
 
-**5:16 to 5:42** (about 26 seconds)
+**5:10 to 5:36** (about 26 seconds)
 
 > Three: add your approval. In one American study, households were shown how their energy use compared with their neighbours'. Heavy users cut down. But the ones already using less started using more. That didn't happen when a smiley face was added. So don't stop at the number. Say, “Twenty-four of you on time. That's what I want to see.” The pupils already getting it right need to know it matters.
 
@@ -233,7 +233,7 @@ Reference numbers point to the source list in `research.md`. “Model file” is
 
 ## Scene 16: Strategy 4: show the change
 
-**5:42 to 6:12** (about 31 seconds)
+**5:36 to 6:04** (about 29 seconds)
 
 > Four: if most of them aren't doing it yet, don't pretend. Show the change instead. “Last week, twelve of you started straight away. Today, it was seventeen.” In one café study, diners who read that people were starting to eat less meat were twice as likely to order a meat-free lunch as diners who read that some people already do. It's one study, and it's about lunch. But it gives you something honest to say when the majority isn't with you yet.
 
@@ -248,7 +248,7 @@ Reference numbers point to the source list in `research.md`. “Model file” is
 
 ## Scene 17: Nine o'clock again
 
-**6:12 to 6:40** (about 28 seconds)
+**6:04 to 6:29** (about 25 seconds)
 
 > So let's run that lesson again. It's nine o'clock, and six pupils come in late. You don't announce it. You say good morning, point to the task, and make a quiet note. Then, to the room: “Twenty-four of you were ready at nine. Thank you. That's what we do here. Question one, off you go.” And later, you find each of the six, one at a time, and ask what got in the way.
 
@@ -263,7 +263,7 @@ Reference numbers point to the source list in `research.md`. “Model file” is
 
 ## Scene 18: What it can't do
 
-**6:40 to 7:14** (about 34 seconds)
+**6:29 to 7:02** (about 33 seconds)
 
 > That last part matters. The pupil who's late might be caring for somebody, or anxious, or waiting for a bus that never came. Better wording won't fix that. And don't use this to make serious things sound small. If there's bullying, racism or harassment, say plainly that it happens, that it's wrong, and who to tell. A pupil who's being hurt doesn't need to hear that most people are kind. One more thing. We couldn't find this tested in UK classrooms. So treat these as things to try, and watch what happens.
 
@@ -278,7 +278,7 @@ Reference numbers point to the source list in `research.md`. “Model file” is
 
 ## Scene 19: Read your own walls
 
-**7:14 to 7:38** (about 24 seconds)
+**7:02 to 7:25** (about 23 seconds)
 
 > If you lead a school, take one walk this week. Read every poster, every assembly slide, every email to all staff, and ask one question: what does this say most people here do? Imagine a new Year 7 who believes every word on your walls. Would they think they'd joined a calm school, or one in trouble? Then pick one, and rewrite it.
 
@@ -293,7 +293,7 @@ Reference numbers point to the source list in `research.md`. “Model file” is
 
 ## Scene 20: What's normal here
 
-**7:38 to 7:51** (about 13 seconds)
+**7:25 to 7:39** (about 14 seconds)
 
 > So, remember: pupils don't just hear what you want. They hear what's normal. Tomorrow, when you feel the words “too many of you” coming, stop, and say what you want them to do instead.
 
@@ -308,7 +308,7 @@ Reference numbers point to the source list in `research.md`. “Model file” is
 
 ## Scene 21: Over to you
 
-**7:51 to 8:27** (about 36 seconds)
+**7:39 to 8:17** (about 38 seconds)
 
 > What's the “too many of you” line in your school? Put it in the comments, and have a go at rewriting it. If this helped, give it a like, subscribe for more evidence-informed behaviour content, and share it with whoever writes the assembly slides. And if you want to see what one pupil can do to a whole room, watch the Asch conformity video. Next time: how standards slip so slowly that nobody notices.
 

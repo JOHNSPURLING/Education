@@ -2,13 +2,13 @@
 
 **Why Pupils Who Know the Answer Still Get It Wrong**
 
-Storyboard for approval: 22 scenes. 1295 spoken words (7132 characters). About 7:59, estimated from your pace in Episode 1.
+Approved storyboard: 22 scenes. 1295 spoken words. Finished film: 8:14. Times come from the JONO 3 recording.
 
-Reference numbers point to the source list in `research.md`. “Model file” is `simulation/hands_up_model.py`.
+Reference numbers point to the source list in `research.md`. “Model file” is `simulation/hands_up_model.py`. Some details were simplified in the finished film.
 
 ## Scene 1: Hands up for B
 
-**0:00 to 0:16** (about 16 seconds)
+**0:00 to 0:14** (about 15 seconds)
 
 > “Hands up if you think it's B.” Three confident hands shoot up. Then a few more. And at the back, a pupil who's written C, and who's right, looks around the room, crosses it out, and puts their hand up for B.
 
@@ -23,7 +23,7 @@ Reference numbers point to the source list in `research.md`. “Model file” is
 
 ## Scene 2: They knew
 
-**0:16 to 0:40** (about 24 seconds)
+**0:14 to 0:37** (about 23 seconds)
 
 > They didn't get it wrong. They knew. So what just happened? It's called the Asch conformity effect, and it can shape more than answers. It may help explain the sensible pupil who joins in the silliness, and the group where nobody wants to be first to start. So let's see how it works, why one person can weaken it, and four things you can change next lesson.
 
@@ -38,7 +38,7 @@ Reference numbers point to the source list in `research.md`. “Model file” is
 
 ## Scene 3: Your turn
 
-**0:40 to 0:50** (about 10 seconds)
+**0:37 to 0:50** (about 13 seconds)
 
 > First, try it. Here's a line. Which of these three is the same length: A, B or C? It's C. Easy.
 
@@ -68,7 +68,7 @@ Reference numbers point to the source list in `research.md`. “Model file” is
 
 ## Scene 5: Asch's experiment
 
-**1:09 to 1:30** (about 21 seconds)
+**1:09 to 1:30** (about 20 seconds)
 
 > In the early nineteen fifties, the psychologist Solomon Asch ran that test. Everyone else in the room was working with him, and on most rounds they gave the same wrong answer on purpose. Left alone, people almost never made a mistake. With the group against them, they gave the wrong answer about a third of the time.
 
@@ -83,7 +83,7 @@ Reference numbers point to the source list in `research.md`. “Model file” is
 
 ## Scene 6: The part people leave out
 
-**1:30 to 1:49** (about 19 seconds)
+**1:30 to 1:48** (about 18 seconds)
 
 > But here's the part that often gets left out. Most answers were still right. About a quarter of people never went along at all, and only a few went along every time. So this isn't a story about people being sheep. It's about what a group costs you when you disagree.
 
@@ -98,7 +98,7 @@ Reference numbers point to the source list in `research.md`. “Model file” is
 
 ## Scene 7: Does it still happen?
 
-**1:49 to 2:15** (about 26 seconds)
+**1:48 to 2:13** (about 26 seconds)
 
 > You might think that's the fifties for you. Studies in the United States did find the effect shrinking over the decades, and it varies between cultures. But a Swiss study published in twenty twenty-three ran it again, with two hundred and ten people. Wrong answers? Thirty-three per cent. Very close to what Asch found. Half the group were paid for every right answer, and even then it only fell to twenty-five.
 
@@ -113,7 +113,7 @@ Reference numbers point to the source list in `research.md`. “Model file” is
 
 ## Scene 8: Two reasons we go along
 
-**2:15 to 2:34** (about 19 seconds)
+**2:13 to 2:33** (about 20 seconds)
 
 > So why do it? Psychologists describe two pulls. One is, “Maybe they know something I don't.” The other is, “I know I'm right, but I don't want to be the odd one out.” From the front of the room, those two pupils look identical. One needs teaching. The other needs cover.
 
@@ -128,7 +128,7 @@ Reference numbers point to the source list in `research.md`. “Model file” is
 
 ## Scene 9: Younger than you think
 
-**2:34 to 2:53** (about 19 seconds)
+**2:33 to 2:51** (about 18 seconds)
 
 > It starts early. In one study of four-year-olds, eighteen out of twenty-four went along with a wrong answer at least once. But in a follow-up, when children could point to their answer in secret, fewer went along. Many of them still knew. They just didn't want to say so out loud.
 
@@ -143,7 +143,7 @@ Reference numbers point to the source list in `research.md`. “Model file” is
 
 ## Scene 10: And teenagers?
 
-**2:53 to 3:18** (about 25 seconds)
+**2:51 to 3:20** (about 28 seconds)
 
 > What about teenagers? The evidence is mixed on whose opinion counts most, but there are signs that younger adolescents are especially open to influence. And visibility matters. In some Los Angeles classes, sixteen and seventeen-year-olds were offered free exam preparation. When they were told classmates would find out, sign-ups were eleven percentage points lower. In the honours classes, there was no such drop. So it depends on the room.
 
@@ -158,7 +158,7 @@ Reference numbers point to the source list in `research.md`. “Model file” is
 
 ## Scene 11: Simulation: hands up
 
-**3:18 to 3:42** (about 24 seconds)
+**3:20 to 3:44** (about 25 seconds)
 
 > Here's a simplified model of a class. It borrows Asch's numbers, which come from a laboratory, so treat it as an illustration. Thirty pupils, and twenty of them know the answer. Now ask for hands up, and let the first three hands be wrong. Of your twenty, only about thirteen still show you the right answer. Seven have disappeared, and you'd never know.
 
@@ -173,7 +173,7 @@ Reference numbers point to the source list in `research.md`. “Model file” is
 
 ## Scene 12: One ally
 
-**3:42 to 4:02** (about 20 seconds)
+**3:44 to 4:05** (about 21 seconds)
 
 > Now change one thing. Make just one of those early hands right. In Asch's studies, a single partner who gave the true answer cut conformity to about a quarter of its usual level. In our model, eighteen of the twenty now show what they know. Not because the majority lost. Because somebody wasn't alone.
 
@@ -188,7 +188,7 @@ Reference numbers point to the source list in `research.md`. “Model file” is
 
 ## Scene 13: It isn't just answers
 
-**4:02 to 4:27** (about 25 seconds)
+**4:05 to 4:30** (about 25 seconds)
 
 > I think the same pressure can reach behaviour, though that's my reading, not something Asch tested. You say, “Off you go,” and nobody picks up a pen, because nobody else has. Someone makes a cruel joke and the whole table laughs, including the pupil who's wincing. You ask who threw it, and the room goes silent. Each pupil may think they're the only one who disagrees.
 
@@ -203,7 +203,7 @@ Reference numbers point to the source list in `research.md`. “Model file” is
 
 ## Scene 14: Strategy 1: commit, then compare
 
-**4:27 to 4:54** (about 27 seconds)
+**4:30 to 4:59** (about 29 seconds)
 
 > So, four ways to make it safer to be right. One: commit, then compare. Everyone writes an answer before anyone shows one. Mini whiteboards, face down, then three, two, one, show me. By the time they can see each other, they've already answered. You'll still get a few sideways glances, so read the boards for patterns, and never hold up one pupil's mistake. And if writing is a barrier, let them point, or use cards.
 
@@ -218,7 +218,7 @@ Reference numbers point to the source list in `research.md`. “Model file” is
 
 ## Scene 15: Strategy 2: change who goes first
 
-**4:54 to 5:16** (about 22 seconds)
+**4:59 to 5:22** (about 24 seconds)
 
 > Two: change who goes first. In university classes, researchers found that a show of hands can nudge students towards the majority answer, so the quickest hands may be steering the rest. Give ten seconds of thinking time. Then invite a few pupils to share, and don't say whether the first answer's right. Just say, “Thank you. Who's got something different?”
 
@@ -233,7 +233,7 @@ Reference numbers point to the source list in `research.md`. “Model file” is
 
 ## Scene 16: Strategy 3: build in an ally
 
-**5:16 to 5:38** (about 22 seconds)
+**5:22 to 5:46** (about 24 seconds)
 
 > Three: build in an ally. Remember, it took one. So make disagreeing a normal job. Ask, “What would somebody who disagrees say?” That way a pupil can voice the doubt without owning it. Or offer a wrong answer yourself, and thank the person who challenges you. Don't push an anxious pupil into being the lone voice. You be the ally first.
 
@@ -248,7 +248,7 @@ Reference numbers point to the source list in `research.md`. “Model file” is
 
 ## Scene 17: Strategy 4: take away the audience
 
-**5:38 to 6:03** (about 25 seconds)
+**5:46 to 6:10** (about 24 seconds)
 
 > Four: take away the audience. If you correct a pupil in front of the group, they may have to choose between you and their friends. So crouch down, keep it quiet, say what you need, and walk away. It gives them room to do the right thing without a crowd watching. If somebody's unsafe, act straight away. But for most low-level behaviour, private gives you a better chance.
 
@@ -263,7 +263,7 @@ Reference numbers point to the source list in `research.md`. “Model file” is
 
 ## Scene 18: The same question again
 
-**6:03 to 6:26** (about 23 seconds)
+**6:10 to 6:32** (about 22 seconds)
 
 > Let's ask that question again. Ten seconds to think. Boards down. Three, two, one, show me. And there it is at the back: C. You don't say who's right. You say, “I can see some Bs and some Cs. Who can make the case for C?” This time there are six of them. And the pupil at the back puts a hand up.
 
@@ -278,7 +278,7 @@ Reference numbers point to the source list in `research.md`. “Model file” is
 
 ## Scene 19: What this doesn't explain
 
-**6:26 to 6:53** (about 27 seconds)
+**6:32 to 7:02** (about 30 seconds)
 
 > A few cautions. Asch tested adults judging lines, not teenagers under social pressure, and going along isn't always bad. Groups are often right, and following others is how we learn routines. Some pupils go along because they're anxious, or still learning English, or trying to hide that they're lost. Research with autistic people is mixed, so don't assume. Ask yourself: is this what they think? Or is this what they think is safe to say?
 
@@ -293,7 +293,7 @@ Reference numbers point to the source list in `research.md`. “Model file” is
 
 ## Scene 20: In the staffroom
 
-**6:53 to 7:16** (about 22 seconds)
+**7:02 to 7:25** (about 23 seconds)
 
 > And it isn't only pupils. Picture a staff meeting. The head says, “I think the new policy's working. Everyone happy?” Nods all round. If you lead a team, try strategy one on the adults. Ask people to write down one thing that isn't working before anybody speaks, and give your own view last. You may find out what people really think.
 
@@ -308,7 +308,7 @@ Reference numbers point to the source list in `research.md`. “Model file” is
 
 ## Scene 21: Remember this
 
-**7:16 to 7:33** (about 18 seconds)
+**7:25 to 7:44** (about 20 seconds)
 
 > So, remember: a room full of agreement isn't always a room full of understanding. And it may only take one other voice to change it. Next lesson, pick one question. Before anyone answers, say: “Write it down. Don't show anyone yet.” Then look at what you've been missing.
 
@@ -323,7 +323,7 @@ Reference numbers point to the source list in `research.md`. “Model file” is
 
 ## Scene 22: Over to you
 
-**7:33 to 7:59** (about 26 seconds)
+**7:44 to 8:14** (about 29 seconds)
 
 > How do you find out what quieter pupils really think? Tell me in the comments. If this helped, give it a like, subscribe for more evidence-informed behaviour content, and share it with a colleague. And if your class gets louder the moment you do, the Lombard effect video is the place to go next. Next time: why telling pupils that “too many of you are late” could be making it worse.
 

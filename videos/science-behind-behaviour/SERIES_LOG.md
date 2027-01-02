@@ -5,10 +5,11 @@
 | Episode | Stage | Status |
 |---|---|---|
 | 1. The Lombard Effect | Complete | **Approved by John**, January 2027. 4K version not made |
-| 2. The Asch Conformity Effect | 8. Delivery | Script approved. Finished video **waiting for John to check** |
-| 3. Descriptive Norms | – | Not started |
+| 2. The Asch Conformity Effect | Complete | **Approved by John**, January 2027. 4K version not made |
+| 3. Descriptive Norms | 4. Approval | Research, script and storyboard **waiting for John** |
+| 4. Shifting Baseline Syndrome | – | Not started |
 
-Episodes 4 to 21 follow the order in the master brief.
+Episodes 5 to 21 follow the order in the master brief.
 
 ## Visual style: “neon documentary” (approved by John, 2 January 2027)
 
@@ -41,5 +42,5 @@ JONO 3 on ElevenLabs, voice ID `8uzV8ZDiVwOIoM8unY3S`. Recorded in scene-sized p
 ## Keeping episodes apart
 
 - **Episode 2 (Asch)** is about one pupil facing a unanimous group, and what visibility and a single ally change.
-- **Episode 3 (Descriptive norms)** is about what pupils believe most others do. Episode 2 only teases it.
+- **Episode 3 (Descriptive norms)** is about what pupils believe most others do, and how our wording shapes that. It does not cover standards slipping over time (Episode 4) or tipping points (Episode 6).
 - **Episode 10 (In-group conformity)** is about belonging to a particular group. Episode 2 does not cover group identity, friendship groups or seating by group.

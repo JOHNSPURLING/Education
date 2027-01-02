@@ -17,7 +17,7 @@ Checked in January 2027. Three papers were opened in full text, and the passages
 | 89 trials of norm messages: a small effect that all but disappeared after allowing for unpublished studies (d = 0.01) | Review of randomised trials, health behaviour, age 16 and over | Strong; checked in full text | 5 |
 | Surprise attendance awards were followed by more absence | Large randomised trial, California, grades 6 to 12 | Good †; the reason is suggested by separate surveys, not proven | 6 |
 | “Most guests reuse their towels” did no better than an ordinary request (81.9% against 83.7%) | Field experiment, one German hotel, 724 observations | Good; checked in full text | 7 |
-| Low energy users used more after seeing the average, but not when a smiley was added | Field experiment, about 290 homes, California | Good † | 8 |
+| Low energy users used more after seeing the average, but not when a smiley was added | Field experiment, nearly 300 homes, California | Good † | 8 |
 | “People are starting to” doubled meat-free lunches compared with “some people do” (34% against 17%) | One café experiment | Limited †; one source gives the lower figure as about 20% | 9 |
 
 ## What is ours, not research
